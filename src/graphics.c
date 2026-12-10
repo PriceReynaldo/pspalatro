@@ -1,4 +1,5 @@
 #include "global.h"
+#include "font_cn.h"
 #define STBI_NO_THREAD_LOCALS
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
@@ -445,6 +446,53 @@ int graphics_load_small_font()
 int graphics_load_big_font()
 {
     return graphics_load_font_from_1bit_buffer((char*)font_big_data, FONT_BIG_WIDTH, FONT_BIG_HEIGHT, 16, 16);
+}
+
+// ---------------------------------------------------------------- 中文支持
+static int g_cn_font = -1;
+
+// GBK 码 -> 字形槽位（font_cn_gbk 已按 GBK 升序排列）
+static int cn_slot_of(unsigned short gbk)
+{
+    int lo = 0, hi = FONT_CN_COUNT - 1;
+    while (lo <= hi)
+    {
+        int mid = (lo + hi) >> 1;
+        unsigned short v = font_cn_gbk[mid];
+        if (v == gbk) return mid;
+        if (v < gbk) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
+
+int graphics_load_cn_font(void)
+{
+    g_cn_font = graphics_load_font_from_1bit_buffer((char*)font_cn_data,
+        FONT_CN_WIDTH, FONT_CN_HEIGHT, FONT_CN_COLS, FONT_CN_ROWS);
+    return g_cn_font;
+}
+
+// 返回文本在 size 下的像素宽度；GBK 双字节按 12 像素计。
+float graphics_text_width(int font, const char *text, float size)
+{
+    float w = 0.0f;
+    int i = 0;
+    while (text[i])
+    {
+        unsigned char c = (unsigned char)text[i];
+        if (c >= 0x81 && text[i + 1])
+        {
+            w += FONT_CN_WIDTH * size;
+            i += 2;
+        }
+        else
+        {
+            w += g_fonts[font].width * size;
+            i += 1;
+        }
+    }
+    return w;
 }
 
 int get_closest_power_of_2(int x)
@@ -971,30 +1019,51 @@ void graphics_draw_solid_quad(float x, float y, float w, float h, uint32_t color
 
 void graphics_draw_text_center(int font, const char *text, float x, float y, float size, uint32_t color)
 {
-    int length = strlen(text);
-    graphics_draw_text(font, text, x - ((float)length / 2.0f * g_fonts[font].width * size), y - (g_fonts[font].height * size / 2.0f), size, color);
+    float width = graphics_text_width(font, text, size);
+    graphics_draw_text(font, text, x - width / 2.0f, y - (g_fonts[font].height * size / 2.0f), size, color);
 }
 
 void graphics_draw_text(int font, const char *text, float x, float y, float size, uint32_t color)
 {
-    graphics_set_texture(g_fonts[font].texture, GRAPHICS_TEXTURE_FILTER_NEAREST);
-
-    int count = 0;
-    unsigned char c = text[0];
-    while (c != 0)
+    float cx = floorf(x);
+    int i = 0;
+    unsigned char c;
+    while ((c = (unsigned char)text[i]) != 0)
     {
-        graphics_draw_quad(floorf(x) + (size * g_fonts[font].width) * count, floorf(y),
-            (size * g_fonts[font].width), (size * g_fonts[font].height),
-            ((int)c % g_fonts[font].length_x) * g_fonts[font].width, ((int)c / g_fonts[font].length_x) * g_fonts[font].height,
-            g_fonts[font].width, g_fonts[font].height, color);
-        c = text[++count];
+        if (c >= 0x81 && text[i + 1] && g_cn_font >= 0)
+        {
+            unsigned short gbk = (unsigned short)(((unsigned int)c << 8) | (unsigned char)text[i + 1]);
+            int slot = cn_slot_of(gbk);
+            i += 2;
+            if (slot >= 0)
+            {
+                graphics_set_texture(g_fonts[g_cn_font].texture, GRAPHICS_TEXTURE_FILTER_NEAREST);
+                graphics_draw_quad(cx, floorf(y) - size * 2.0f,
+                    size * FONT_CN_WIDTH, size * FONT_CN_HEIGHT,
+                    (slot % FONT_CN_COLS) * FONT_CN_WIDTH,
+                    (slot / FONT_CN_COLS) * FONT_CN_HEIGHT,
+                    FONT_CN_WIDTH, FONT_CN_HEIGHT, color);
+            }
+            cx += size * FONT_CN_WIDTH;
+        }
+        else
+        {
+            graphics_set_texture(g_fonts[font].texture, GRAPHICS_TEXTURE_FILTER_NEAREST);
+            graphics_draw_quad(cx, floorf(y),
+                size * g_fonts[font].width, size * g_fonts[font].height,
+                ((int)c % g_fonts[font].length_x) * g_fonts[font].width,
+                ((int)c / g_fonts[font].length_x) * g_fonts[font].height,
+                g_fonts[font].width, g_fonts[font].height, color);
+            cx += size * g_fonts[font].width;
+            i += 1;
+        }
     }
 }
 
-int graphics_get_formatted_text_length(const char *text, void *item)
+float graphics_get_formatted_text_length(int font, const char *text, void *item)
 {
     int count = 0;
-    int length = 0;
+    float width = 0.0f;
     unsigned char c = text[0];
     while (c != 0)
     {
@@ -1010,31 +1079,35 @@ int graphics_get_formatted_text_length(const char *text, void *item)
                     char str[32];
                     if (c == 'j') game_util_get_joker_hint_value((struct Joker*)item, str);
                     if (c == 't') game_util_get_tarot_hint_value((struct Tarot*)item, str);
-                    char c2 = str[0];
                     int count2 = 0;
-                    while (c2 != 0)
+                    while (str[count2] != 0)
                     {
-                        c2 = str[++count2];
-                        length++;
+                        width += g_fonts[font].width;
+                        count2++;
                     }
                     break;
                 }
             }
         }
+        else if (c >= 0x81 && text[count + 1])
+        {
+            width += FONT_CN_WIDTH;
+            count++;
+        }
         else
         {
-            length++;
+            width += g_fonts[font].width;
         }
         c = text[++count];
     }
 
-    return length;
+    return width;
 }
 
 void graphics_draw_text_formatted_center(int font, const char *text, void *item, float x, float y, float size, uint32_t color)
 {
-    int length = graphics_get_formatted_text_length(text, item);
-    graphics_draw_text_formatted(font, text, item, x - ((float)length / 2.0f * g_fonts[font].width * size), y - (g_fonts[font].height * size / 2.0f), size, color);
+    float width = graphics_get_formatted_text_length(font, text, item) * size;
+    graphics_draw_text_formatted(font, text, item, x - width / 2.0f, y - (g_fonts[font].height * size / 2.0f), size, color);
 }
 
 void graphics_draw_text_formatted(int font, const char *text, void *item, float x, float y, float size, uint32_t color)
@@ -1047,14 +1120,15 @@ void graphics_draw_text_formatted(int font, const char *text, void *item, float 
     char str[32];
     bool background_start = false;
 
+    float px = floorf(x);
     int count = 0;
-    int length = 0;
-    unsigned char c = text[0];
-    while (c != 0)
+    while (text[count] != 0)
     {
+        unsigned char c = (unsigned char)text[count];
         if (c == '#')
         {
-            c = text[++count];
+            count++;
+            c = (unsigned char)text[count];
             if (c == 0) break;
             switch(c)
             {
@@ -1077,46 +1151,71 @@ void graphics_draw_text_formatted(int font, const char *text, void *item, float 
                 {
                     if (c == 'j') game_util_get_joker_hint_value((struct Joker*)item, str);
                     if (c == 't') game_util_get_tarot_hint_value((struct Tarot*)item, str);
-                    char c2 = str[0];
                     int count2 = 0;
-                    while (c2 != 0)
+                    while (str[count2] != 0)
                     {
+                        unsigned char c2 = (unsigned char)str[count2];
                         if (current_background_color != 0)
                         {
-                            graphics_draw_solid_quad(floorf(x) + (size * g_fonts[font].width) * length, floorf(y),
+                            graphics_draw_solid_quad(px, floorf(y),
                                 (size * g_fonts[font].width), (size * g_fonts[font].height),
                                 current_background_color);
                             graphics_set_texture(g_fonts[font].texture, GRAPHICS_TEXTURE_FILTER_NEAREST);
                         }
-                        graphics_draw_quad(floorf(x) + (size * g_fonts[font].width) * length, floorf(y),
+                        graphics_draw_quad(px, floorf(y),
                             (size * g_fonts[font].width), (size * g_fonts[font].height),
-                            ((int)c2 % g_fonts[font].length_x) * g_fonts[font].width, ((int)c2 / g_fonts[font].length_x) * g_fonts[font].height,
+                            ((int)c2 % g_fonts[font].length_x) * g_fonts[font].width,
+                            ((int)c2 / g_fonts[font].length_x) * g_fonts[font].height,
                             g_fonts[font].width, g_fonts[font].height, current_color);
-                        c2 = str[++count2];
-                        length++;
+                        px += size * g_fonts[font].width;
+                        count2++;
                     }
                     break;
                 }
             }
+            count++;
+        }
+        else if (c >= 0x81 && text[count + 1] && g_cn_font >= 0)
+        {
+            unsigned short gbk = (unsigned short)(((unsigned int)c << 8) | (unsigned char)text[count + 1]);
+            int slot = cn_slot_of(gbk);
+            if (current_background_color != 0)
+            {
+                graphics_draw_solid_quad(px, floorf(y) - size * 2.0f,
+                    size * FONT_CN_WIDTH, size * FONT_CN_HEIGHT, current_background_color);
+                graphics_set_texture(g_fonts[font].texture, GRAPHICS_TEXTURE_FILTER_NEAREST);
+                background_start = false;
+            }
+            if (slot >= 0)
+            {
+                graphics_set_texture(g_fonts[g_cn_font].texture, GRAPHICS_TEXTURE_FILTER_NEAREST);
+                graphics_draw_quad(px, floorf(y) - size * 2.0f,
+                    size * FONT_CN_WIDTH, size * FONT_CN_HEIGHT,
+                    (slot % FONT_CN_COLS) * FONT_CN_WIDTH,
+                    (slot / FONT_CN_COLS) * FONT_CN_HEIGHT,
+                    FONT_CN_WIDTH, FONT_CN_HEIGHT, current_color);
+            }
+            px += size * FONT_CN_WIDTH;
+            count += 2;
         }
         else
         {
             if (current_background_color != 0)
             {
-                graphics_draw_solid_quad(floorf(x) + (size * g_fonts[font].width) * length - (background_start ? 1.0f : 0.0f), floorf(y),
-                    (size * g_fonts[font].width) + (background_start ? 1.0f : 0.0f), (size * g_fonts[font].height),
-                    current_background_color);
+                graphics_draw_solid_quad(px - (background_start ? 1.0f : 0.0f), floorf(y),
+                    (size * g_fonts[font].width) + (background_start ? 1.0f : 0.0f),
+                    (size * g_fonts[font].height), current_background_color);
                 graphics_set_texture(g_fonts[font].texture, GRAPHICS_TEXTURE_FILTER_NEAREST);
-
                 background_start = false;
             }
-            graphics_draw_quad(floorf(x) + (size * g_fonts[font].width) * length, floorf(y),
+            graphics_draw_quad(px, floorf(y),
                 (size * g_fonts[font].width), (size * g_fonts[font].height),
-                ((int)c % g_fonts[font].length_x) * g_fonts[font].width, ((int)c / g_fonts[font].length_x) * g_fonts[font].height,
+                ((int)c % g_fonts[font].length_x) * g_fonts[font].width,
+                ((int)c / g_fonts[font].length_x) * g_fonts[font].height,
                 g_fonts[font].width, g_fonts[font].height, current_color);
-            length++;            
+            px += size * g_fonts[font].width;
+            count++;
         }
-        c = text[++count];        
     }
 }
 

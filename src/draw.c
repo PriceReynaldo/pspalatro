@@ -1,4 +1,5 @@
 #include "global.h"
+#include "font_cn.h"
 
 #define TEXTURE_CARD_WIDTH  69
 #define TEXTURE_CARD_HEIGHT 93
@@ -121,6 +122,7 @@ void game_init_draw_load_fonts()
     // font_small = graphics_load_font("font_small.png", 6, 8, 16, 16);
     font_big = graphics_load_big_font();
     font_small = graphics_load_small_font();
+    graphics_load_cn_font();
 }
 
 bool game_init_draw()
@@ -259,14 +261,14 @@ void game_draw_card_hint(struct Card *card)
     game_set_card_name(card, str);
     graphics_draw_text_center(font_small, str, left + CARD_HINT_WIDTH / 2.0f, top + 10.0f, 1.0f, COLOR_WHITE);
 
-    sprintf(str, "#3+%d#- chips", game_util_get_card_original_chips(card));
+    sprintf(str, "#3+%d#- \xB3\xEF\xC2\xEB", game_util_get_card_original_chips(card));
     float text_y = top + 14.0f + 12.0f;
     graphics_draw_text_formatted_center(font_small, str, NULL, left + CARD_HINT_WIDTH / 2.0f, text_y, 1.0f, COLOR_BLACK);
     text_y += 8.0f;
 
     if (card->extra_chips > 0)
     {
-        sprintf(str, "#3+%d#- extra chips", card->extra_chips);
+        sprintf(str, "#3+%d#- \xB6\xEE\xCD\xE2\xB3\xEF\xC2\xEB", card->extra_chips);
         graphics_draw_text_formatted_center(font_small, str, NULL, left + CARD_HINT_WIDTH / 2.0f, text_y, 1.0f, COLOR_BLACK);
         text_y += 8.0f;
     }
@@ -285,7 +287,7 @@ void game_draw_card_hint(struct Card *card)
 
     if (card->seal != CARD_SEAL_NONE)
     {
-        const char *seal_hints[] = { "", "#5Gold Seal#-: earn #5$3#-", "#5Red Seal#-: retrigger card", "#5Blue Seal#-: creates Planet", "#5Purple Seal#-: discard for Tarot" };
+        const char *seal_hints[] = { "", "#5\xBD\xF0\xC0\xAF\xB7\xE2#-:\xBB\xF1\xB5\xC3#5$3#-", "#5\xBA\xEC\xC0\xAF\xB7\xE2#-:\xD4\xD9\xB4\xA5\xB7\xA2\xD2\xBB\xB4\xCE", "#5\xC0\xB6\xC0\xAF\xB7\xE2#-:\xC9\xFA\xB3\xC9\xD0\xC7\xC7\xF2\xC5\xC6", "#5\xD7\xCF\xC0\xAF\xB7\xE2#-:\xC6\xFA\xD6\xC3\xBB\xBB\xCB\xFE\xC2\xDE" };
         graphics_draw_text_formatted_center(font_small, seal_hints[card->seal], NULL, left + CARD_HINT_WIDTH / 2.0f, text_y, 1.0f, COLOR_BLACK);
     }
 }
@@ -381,7 +383,7 @@ void game_draw_tarot_hint(struct Tarot *tarot)
     if (money_preview >= 0)
     {
         char str[32];
-        sprintf(str, "(Currently #5$%d#-)", money_preview);
+        sprintf(str, "(\xB5\xB1\xC7\xB0 #5$%d#-)", money_preview);
         graphics_draw_text_formatted_center(font_small, str, (void*)tarot, left + CARD_HINT_WIDTH / 2.0f, top + 14.0f + 12.0f + (8.0f * line_count), 1.0f, COLOR_BLACK);
     }
 }
@@ -450,16 +452,16 @@ void game_draw_planet_hint(struct Planet *planet)
     struct PlanetType *planet_type = &(g_planet_types[planet->type]);
 
     float text_y = top + 14.0f + 12.0f;
-    sprintf(str, "[lvl.%d] Level Up", g_game_state.poker_hand_level[planet_type->poker_hand]);
+    sprintf(str, "[\xB5\xC8\xBC\xB6%d] \xC9\xFD\xBC\xB6", g_game_state.poker_hand_level[planet_type->poker_hand]);
     graphics_draw_text_formatted_center(font_small, str, (void*)planet, left + CARD_HINT_WIDTH / 2.0f, text_y, 1.0f, COLOR_BLACK);
     text_y += 8.0f;
     sprintf(str, "#5%s", g_poker_hand_names[planet_type->poker_hand]);
     graphics_draw_text_formatted_center(font_small, str, (void*)planet, left + CARD_HINT_WIDTH / 2.0f, text_y, 1.0f, COLOR_BLACK);
     text_y += 8.0f;
-    sprintf(str, "#2+%d#- Mult and", planet_type->mult);
+    sprintf(str, "#2+%d#- \xB1\xB6\xC2\xCA\xD3\xEB", planet_type->mult);
     graphics_draw_text_formatted_center(font_small, str, NULL, left + CARD_HINT_WIDTH / 2.0f, text_y, 1.0f, COLOR_BLACK);
     text_y += 8.0f;
-    sprintf(str, "#3+%d#- chips", planet_type->chips);
+    sprintf(str, "#3+%d#- \xB3\xEF\xC2\xEB", planet_type->chips);
     graphics_draw_text_formatted_center(font_small, str, NULL, left + CARD_HINT_WIDTH / 2.0f, text_y, 1.0f, COLOR_BLACK);
 }
 
@@ -1109,12 +1111,12 @@ void game_draw_shop_selected_single()
         }
 
         game_draw_card_frame(draw);
-        game_draw_item_button(draw, GAMEPAD_UI_RIGHT_TRIGGER, "Buy", NULL, COLOR_RED_BUTTON, false);
+        game_draw_item_button(draw, GAMEPAD_UI_RIGHT_TRIGGER, "\xB9\xBA\xC2\xF2", NULL, COLOR_RED_BUTTON, false);
         if (g_game_state.shop.items[g_game_state.highlighted_item].type == ITEM_TYPE_PLANET ||
             g_game_state.shop.items[g_game_state.highlighted_item].type == ITEM_TYPE_TAROT ||
             g_game_state.shop.items[g_game_state.highlighted_item].type == ITEM_TYPE_SPECTRAL)
         {
-            game_draw_item_button(draw, GAMEPAD_UI_LEFT_TRIGGER, "Buy", "&Use", COLOR_GREEN_BUTTON, true);
+            game_draw_item_button(draw, GAMEPAD_UI_LEFT_TRIGGER, "\xB9\xBA\xC2\xF2", "&\xCA\xB9\xD3\xC3", COLOR_GREEN_BUTTON, true);
         }
     }
 }
@@ -1126,7 +1128,7 @@ void game_draw_shop_selected_booster()
         struct DrawObject *draw = &(g_game_state.shop.boosters[g_game_state.highlighted_item].booster.draw);
 
         game_draw_booster_frame(draw);
-        game_draw_item_button(draw, GAMEPAD_UI_RIGHT_TRIGGER, "Open", NULL, COLOR_GREEN_BUTTON, false);
+        game_draw_item_button(draw, GAMEPAD_UI_RIGHT_TRIGGER, "\xB4\xF2\xBF\xAA", NULL, COLOR_GREEN_BUTTON, false);
         game_draw_booster_hint(&(g_game_state.shop.boosters[g_game_state.highlighted_item].booster));
     }
 }
@@ -1155,8 +1157,8 @@ void game_draw_consumables()
             game_draw_card_frame(&selected_planet->draw);
             game_draw_planet(selected_planet);
             sprintf(str, "$%d", game_util_get_planet_sell_price(selected_planet));
-            game_draw_item_button(&selected_planet->draw, GAMEPAD_UI_LEFT_TRIGGER, "Sell", str, COLOR_GREEN_BUTTON, true);
-            game_draw_item_button(&selected_planet->draw, GAMEPAD_UI_RIGHT_TRIGGER, "Use", NULL, COLOR_RED_BUTTON, false);
+            game_draw_item_button(&selected_planet->draw, GAMEPAD_UI_LEFT_TRIGGER, "\xB3\xF6\xCA\xDB", str, COLOR_GREEN_BUTTON, true);
+            game_draw_item_button(&selected_planet->draw, GAMEPAD_UI_RIGHT_TRIGGER, "\xCA\xB9\xD3\xC3", NULL, COLOR_RED_BUTTON, false);
             game_draw_planet_hint(selected_planet);
         }
         else if (g_game_state.consumables.items[g_game_state.highlighted_item].type == ITEM_TYPE_TAROT)
@@ -1165,8 +1167,8 @@ void game_draw_consumables()
             game_draw_card_frame(&selected_tarot->draw);
             game_draw_tarot(selected_tarot);
             sprintf(str, "$%d", game_util_get_tarot_sell_price(selected_tarot));
-            game_draw_item_button(&selected_tarot->draw, GAMEPAD_UI_LEFT_TRIGGER, "Sell", str, COLOR_GREEN_BUTTON, true);
-            game_draw_item_button(&selected_tarot->draw, GAMEPAD_UI_RIGHT_TRIGGER, "Use", NULL, COLOR_RED_BUTTON, false);
+            game_draw_item_button(&selected_tarot->draw, GAMEPAD_UI_LEFT_TRIGGER, "\xB3\xF6\xCA\xDB", str, COLOR_GREEN_BUTTON, true);
+            game_draw_item_button(&selected_tarot->draw, GAMEPAD_UI_RIGHT_TRIGGER, "\xCA\xB9\xD3\xC3", NULL, COLOR_RED_BUTTON, false);
             game_draw_tarot_hint(selected_tarot);
         }
         else if (g_game_state.consumables.items[g_game_state.highlighted_item].type == ITEM_TYPE_SPECTRAL)
@@ -1175,8 +1177,8 @@ void game_draw_consumables()
             game_draw_card_frame(&selected_spectral->draw);
             game_draw_spectral(selected_spectral);
             sprintf(str, "$%d", game_util_get_spectral_sell_price(selected_spectral));
-            game_draw_item_button(&selected_spectral->draw, GAMEPAD_UI_LEFT_TRIGGER, "Sell", str, COLOR_GREEN_BUTTON, true);
-            game_draw_item_button(&selected_spectral->draw, GAMEPAD_UI_RIGHT_TRIGGER, "Use", NULL, COLOR_RED_BUTTON, false);
+            game_draw_item_button(&selected_spectral->draw, GAMEPAD_UI_LEFT_TRIGGER, "\xB3\xF6\xCA\xDB", str, COLOR_GREEN_BUTTON, true);
+            game_draw_item_button(&selected_spectral->draw, GAMEPAD_UI_RIGHT_TRIGGER, "\xCA\xB9\xD3\xC3", NULL, COLOR_RED_BUTTON, false);
             game_draw_spectral_hint(selected_spectral);
         }
     }
@@ -1202,7 +1204,7 @@ void game_draw_top_jokers()
         game_draw_card_frame(&selected_joker->draw);
         game_draw_joker(selected_joker);
         sprintf(str, "$%d", game_util_get_joker_sell_price(selected_joker));
-        game_draw_item_button(&selected_joker->draw, GAMEPAD_UI_LEFT_TRIGGER, "Sell", str, COLOR_GREEN_BUTTON, true);
+        game_draw_item_button(&selected_joker->draw, GAMEPAD_UI_LEFT_TRIGGER, "\xB3\xF6\xCA\xDB", str, COLOR_GREEN_BUTTON, true);
         game_draw_joker_hint(&(g_game_state.jokers.jokers[g_game_state.highlighted_item]));
     }
 }
@@ -1228,7 +1230,7 @@ void game_draw_hand_not_allowed()
     float y = DRAW_SCORING_CARDS_Y - 30.0f;
     graphics_set_no_texture();
     graphics_draw_solid_quad(center_x - 64.0f, y - 2.0f, 128.0f, 22.0f, COLOR_DARK_GREY);
-    graphics_draw_text_center(font_big, "Not Allowed!", center_x, y + 9.0f, 1.0f, COLOR_TEXT_RED);
+    graphics_draw_text_center(font_big, "\xB2\xBB\xD4\xCA\xD0\xED!", center_x, y + 9.0f, 1.0f, COLOR_TEXT_RED);
 }
 
 void game_draw_ingame_hand()
@@ -1273,21 +1275,21 @@ void game_draw_ingame_hand()
         float x = DRAW_HAND_X + (DRAW_HAND_WIDTH / 2.0f) - 40.0f;
         float y = DRAW_HAND_Y + CARD_HEIGHT;
         graphics_draw_quad(x, y, 80.0f, 30.0f, 0, 0, 0, 0, COLOR_DARK_GREY);
-        graphics_draw_text_center(font_small, "Sort Hand", x + 40.0f, y + 7.0f, 1.0f, COLOR_WHITE);
+        graphics_draw_text_center(font_small, "\xD5\xFB\xC0\xED\xCA\xD6\xC5\xC6", x + 40.0f, y + 7.0f, 1.0f, COLOR_WHITE);
         graphics_set_no_texture();
         if (g_game_state.input_focused_zone == INPUT_FOCUSED_ZONE_SORT_HAND_RANK)
         {
             graphics_draw_quad(x + 1.0f, y + 13.0f, 37.0f, 16.0f, 0, 0, 0, 0, COLOR_WHITE);
         }
         graphics_draw_quad(x + 3.0f, y + 14.0f, 34.0f, 14.0f, 0, 0, 0, 0, 0xFF0097FC);
-        graphics_draw_text_center(font_small, "Rank", x + 20.0f, y + 20.0f, 1.0f, COLOR_WHITE);
+        graphics_draw_text_center(font_small, "\xB5\xE3\xCA\xFD", x + 20.0f, y + 20.0f, 1.0f, COLOR_WHITE);
         graphics_set_no_texture();
         if (g_game_state.input_focused_zone == INPUT_FOCUSED_ZONE_SORT_HAND_SUIT)
         {
             graphics_draw_quad(x + 41.0f, y + 13.0f, 37.0f, 16.0f, 0, 0, 0, 0, COLOR_WHITE);
         }
         graphics_draw_quad(x + 43.0f, y + 14.0f, 34.0f, 14.0f, 0, 0, 0, 0, 0xFF0097FC);
-        graphics_draw_text_center(font_small, "Suit", x + 62.0f, y + 20.0f, 1.0f, COLOR_WHITE);
+        graphics_draw_text_center(font_small, "\xBB\xA8\xC9\xAB", x + 62.0f, y + 20.0f, 1.0f, COLOR_WHITE);
 
         // Play Hand
         x = DRAW_HAND_X + (DRAW_HAND_WIDTH / 2.0f) - 120.0f;
@@ -1298,7 +1300,7 @@ void game_draw_ingame_hand()
             graphics_draw_quad(x - 2.0f, y - 2.0f, 82.0f, 30.0f, 0, 0, 0, 0, COLOR_WHITE);
         }
         graphics_draw_quad(x, y, 78.0f, 26.0f, 0, 0, 0, 0, COLOR_LIGHT_BLUE);
-        graphics_draw_text_center(font_small, "Play Hand", x + 48.0f, y + 12.0f, 1.0f, COLOR_WHITE);
+        graphics_draw_text_center(font_small, "\xB3\xF6\xC5\xC6", x + 48.0f, y + 12.0f, 1.0f, COLOR_WHITE);
         graphics_set_texture(tex_gamepad_ui, GRAPHICS_TEXTURE_FILTER_LINEAR);
         graphics_draw_quad(x + 2.0f, y + 4.0f, 16.0f, 16.0f,
             g_gamepad_ui_text_coords[GAMEPAD_UI_SQUARE].x,
@@ -1313,7 +1315,7 @@ void game_draw_ingame_hand()
             graphics_draw_quad(x - 2.0f, y - 2.0f, 82.0f, 30.0f, 0, 0, 0, 0, COLOR_WHITE);
         }
         graphics_draw_quad(x, y, 78.0f, 26.0f, 0, 0, 0, 0, COLOR_LIGHT_RED);
-        graphics_draw_text_center(font_small, "Discard", x + 30.0f, y + 12.0f, 1.0f, COLOR_WHITE);
+        graphics_draw_text_center(font_small, "\xC6\xFA\xC5\xC6", x + 30.0f, y + 12.0f, 1.0f, COLOR_WHITE);
         graphics_set_texture(tex_gamepad_ui, GRAPHICS_TEXTURE_FILTER_LINEAR);
         graphics_draw_quad(x + 60.0f, y + 4.0f, 16.0f, 16.0f,
             g_gamepad_ui_text_coords[GAMEPAD_UI_TRIANGLE].x,
@@ -1385,75 +1387,89 @@ static float game_draw_get_font_char_width(int font)
 
 static void game_draw_text_fit(int font, const char *text, float x, float y, float max_width, float size, uint32_t color)
 {
-    float width = strlen(text) * game_draw_get_font_char_width(font) * size;
+    float base_width = graphics_text_width(font, text, 1.0f);
+    float width = base_width * size;
     float scale = size;
     if (width > max_width && width > 0.0f)
     {
-        scale = MAX(0.60f, max_width / (strlen(text) * game_draw_get_font_char_width(font)));
+        scale = MAX(0.60f, max_width / base_width);
     }
     graphics_draw_text(font, text, x, y, scale, color);
 }
 
 static void game_draw_text_fit_min(int font, const char *text, float x, float y, float max_width, float size, float min_scale, uint32_t color)
 {
-    float width = strlen(text) * game_draw_get_font_char_width(font) * size;
+    float base_width = graphics_text_width(font, text, 1.0f);
+    float width = base_width * size;
     float scale = size;
     if (width > max_width && width > 0.0f)
     {
-        scale = MAX(min_scale, max_width / (strlen(text) * game_draw_get_font_char_width(font)));
+        scale = MAX(min_scale, max_width / base_width);
     }
     graphics_draw_text(font, text, x, y, scale, color);
 }
 
 static void game_draw_text_fit_center(int font, const char *text, float x, float y, float max_width, float size, uint32_t color)
 {
-    float width = strlen(text) * game_draw_get_font_char_width(font) * size;
+    float base_width = graphics_text_width(font, text, 1.0f);
+    float width = base_width * size;
     float scale = size;
     if (width > max_width && width > 0.0f)
     {
-        scale = MAX(0.60f, max_width / (strlen(text) * game_draw_get_font_char_width(font)));
+        scale = MAX(0.60f, max_width / base_width);
     }
     graphics_draw_text_center(font, text, x, y, scale, color);
 }
 
 static void game_draw_text_fit_center_min(int font, const char *text, float x, float y, float max_width, float size, float min_scale, uint32_t color)
 {
-    float width = strlen(text) * game_draw_get_font_char_width(font) * size;
+    float base_width = graphics_text_width(font, text, 1.0f);
+    float width = base_width * size;
     float scale = size;
     if (width > max_width && width > 0.0f)
     {
-        scale = MAX(min_scale, max_width / (strlen(text) * game_draw_get_font_char_width(font)));
+        scale = MAX(min_scale, max_width / base_width);
     }
     graphics_draw_text_center(font, text, x, y, scale, color);
 }
 
 // Word-wraps `text` at full size inside `max_width` instead of shrinking it
 // (shrunk small-font text drops pixel columns and becomes unreadable).
+// GBK double-byte characters advance by two bytes / 12 pixels.
 // Returns the number of lines drawn.
 static int game_draw_text_wrapped(int font, const char *text, float x, float y, float max_width, float line_height, int max_lines, bool center, uint32_t color)
 {
-    int max_chars = (int)(max_width / game_draw_get_font_char_width(font));
-    if (max_chars < 1) max_chars = 1;
     int lines = 0;
     const char *p = text;
-    char line[64];
+    char line[128];
     while (*p != '\0' && lines < max_lines)
     {
         while (*p == ' ') p++;
-        int len = strlen(p);
-        int take = len;
-        if (len > max_chars)
+        if (*p == '\0') break;
+
+        int take = 0;
+        int last_space = -1;
+        float w = 0.0f;
+        while (p[take] != '\0')
         {
-            take = max_chars;
-            while (take > 0 && p[take] != ' ') take--;
-            if (take == 0) take = max_chars;
+            unsigned char c = (unsigned char)p[take];
+            int step = (c >= 0x81 && p[take + 1] != '\0') ? 2 : 1;
+            float cw = (step == 2) ? (float)FONT_CN_WIDTH : game_draw_get_font_char_width(font);
+            if (w + cw > max_width) break;
+            if (c == ' ') last_space = take;
+            w += cw;
+            take += step;
         }
+        if (p[take] != '\0' && last_space > 0) take = last_space;
+        if (take <= 0) take = 1;
         if (take > (int)sizeof(line) - 1) take = sizeof(line) - 1;
+
         memcpy(line, p, take);
         line[take] = '\0';
         if (center) graphics_draw_text_center(font, line, x, y + lines * line_height, 1.0f, color);
         else graphics_draw_text(font, line, x, y + lines * line_height, 1.0f, color);
         p += take;
+        while (*p == ' ') p++;
         lines++;
     }
     return lines;
@@ -1575,9 +1591,9 @@ void game_draw_left_info()
     {
         case GAME_STAGE_BLINDS:
         {
-            graphics_draw_text(font_big, "Choose your", 6, y, 1.0f, COLOR_WHITE);
+            graphics_draw_text(font_big, "\xD1\xA1\xD4\xF1\xC4\xE3\xB5\xC4", 6, y, 1.0f, COLOR_WHITE);
             y += 16;
-            graphics_draw_text(font_big, "next Blind", 6, y, 1.0f, COLOR_WHITE);
+            graphics_draw_text(font_big, "\xCF\xC2\xD2\xBB\xB8\xF6\xC3\xA4\xD7\xA2", 6, y, 1.0f, COLOR_WHITE);
             y += 28;
             break;
         }
@@ -1608,7 +1624,7 @@ void game_draw_left_info()
                     break;
             }
             y += 12;
-            graphics_draw_text(font_small, "Score at least", 6, y, 1.0f, COLOR_WHITE);
+            graphics_draw_text(font_small, "\xD6\xC1\xC9\xD9\xB5\xC3\xB7\xD6", 6, y, 1.0f, COLOR_WHITE);
             y += 8;
             graphics_set_texture(tex_ui_assets, GRAPHICS_TEXTURE_FILTER_NEAREST);
             graphics_draw_quad(6, y - 1, 10, 10, g_ui_assets_tex_coords[UI_ASSETS_CHIP].x, g_ui_assets_tex_coords[UI_ASSETS_CHIP].y, 18, 18, COLOR_WHITE);
@@ -1638,7 +1654,7 @@ void game_draw_left_info()
     graphics_set_no_texture();
     graphics_draw_quad(4, y - 2, DRAW_LEFT_INFO_WIDTH - 4, 30, 0, 0, 0, 0, COLOR_DARK_GREY_2);
 
-    graphics_draw_text(font_big, "Round Score", 6, y, 1.0f, COLOR_WHITE);
+    graphics_draw_text(font_big, "\xC2\xD6\xB4\xCE\xB5\xC3\xB7\xD6", 6, y, 1.0f, COLOR_WHITE);
 
     y += 12;
     graphics_set_no_texture();
@@ -1658,7 +1674,7 @@ void game_draw_left_info()
     y += 10;
     if (g_game_state.current_poker_hand != GAME_POKER_HAND_NONE)
     {
-        sprintf(str, "Level %d", g_game_state.poker_hand_level[g_game_state.current_poker_hand]);
+        sprintf(str, "\xB5\xC8\xBC\xB6 %d", g_game_state.poker_hand_level[g_game_state.current_poker_hand]);
         graphics_draw_text_center(font_small, str, DRAW_LEFT_INFO_WIDTH / 2.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     }
 
@@ -1693,8 +1709,8 @@ void game_draw_left_info()
     graphics_set_no_texture();
     graphics_draw_quad(4, y - 4, DRAW_LEFT_INFO_WIDTH - 4, 32, 0, 0, 0, 0, COLOR_DARK_GREY_2);
 
-    game_draw_text_fit_center(font_small, "Hands", 2.0f + DRAW_LEFT_INFO_WIDTH / 4.0f, y + 4, 42.0f, 1.0f, COLOR_WHITE);
-    game_draw_text_fit_center_min(font_small, "Discards", 3.0f * (DRAW_LEFT_INFO_WIDTH / 4.0f), y + 4, 46.0f, 1.0f, 0.90f, COLOR_WHITE);
+    game_draw_text_fit_center(font_small, "\xB3\xF6\xC5\xC6", 2.0f + DRAW_LEFT_INFO_WIDTH / 4.0f, y + 4, 42.0f, 1.0f, COLOR_WHITE);
+    game_draw_text_fit_center_min(font_small, "\xC6\xFA\xC5\xC6", 3.0f * (DRAW_LEFT_INFO_WIDTH / 4.0f), y + 4, 46.0f, 1.0f, 0.90f, COLOR_WHITE);
     y += 15;
     graphics_set_no_texture();
     graphics_draw_quad(8, y - 2, (DRAW_LEFT_INFO_WIDTH / 2.0f) - 8, 11, 0, 0, 0, 0, COLOR_DARK_GREY);
@@ -1717,8 +1733,8 @@ void game_draw_left_info()
     graphics_set_no_texture();
     graphics_draw_quad(4, y - 4, DRAW_LEFT_INFO_WIDTH - 4, 32, 0, 0, 0, 0, COLOR_DARK_GREY_2);
 
-    graphics_draw_text_center(font_small, "Ante", 2.0f + DRAW_LEFT_INFO_WIDTH / 4.0f, y + 4, 1.0f, COLOR_WHITE);
-    graphics_draw_text_center(font_small, "Round", 3.0f * (DRAW_LEFT_INFO_WIDTH / 4.0f), y + 4, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xB5\xD7\xD7\xA2", 2.0f + DRAW_LEFT_INFO_WIDTH / 4.0f, y + 4, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xC2\xD6\xB4\xCE", 3.0f * (DRAW_LEFT_INFO_WIDTH / 4.0f), y + 4, 1.0f, COLOR_WHITE);
     y += 15;
     graphics_set_no_texture();
     graphics_draw_quad(8, y - 2, (DRAW_LEFT_INFO_WIDTH / 2.0f) - 8, 11, 0, 0, 0, 0, COLOR_DARK_GREY);
@@ -1735,7 +1751,7 @@ void game_draw_left_info()
         graphics_draw_solid_quad(4, y - 2, DRAW_LEFT_INFO_WIDTH - 4, 24.0f, COLOR_WHITE);
     }
     graphics_draw_solid_quad(6, y, DRAW_LEFT_INFO_WIDTH - 8, 20.0f, COLOR_LIGHT_RED);
-    graphics_draw_text_center(font_small, "Run Info", (DRAW_LEFT_INFO_WIDTH / 2.0f) + 4, y + 10, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xB1\xBE\xBE\xD6\xD0\xC5\xCF\xA2", (DRAW_LEFT_INFO_WIDTH / 2.0f) + 4, y + 10, 1.0f, COLOR_WHITE);
 }
 
 void game_draw_cash_out_panel()
@@ -1750,7 +1766,7 @@ void game_draw_cash_out_panel()
     y += 16;
     if (g_game_state.cash_out_done)
     {
-        sprintf(str, "Cash Out: $%d", g_game_state.cash_out_value);
+        sprintf(str, "\xBD\xE1\xCB\xE3:$%d", g_game_state.cash_out_value);
         float str_size = (float)strlen(str) * 8.0f;
         graphics_draw_solid_quad((140.0f + 125.0f) - (str_size / 2.0f) - 6.0f, y - 10.0f, str_size + 12.0f, 20.0f, COLOR_WHITE);
         graphics_draw_solid_quad((140.0f + 125.0f) - (str_size / 2.0f) - 4.0f, y - 8.0f, str_size + 8.0f, 16.0f, COLOR_TEXT_ORANGE);
@@ -1770,7 +1786,7 @@ void game_draw_cash_out_panel()
     {
         sprintf(str, "%d", g_game_state.cash_out_hands);
 		graphics_draw_text(font_big, str, x+4, y, 1.0f, COLOR_TEXT_BLUE);
-        graphics_draw_text(font_small, "Remaining hands ($1 each)", x + 4 + 16, y, 1.0f, COLOR_WHITE);
+        graphics_draw_text(font_small, "\xCA\xA3\xD3\xE0\xB3\xF6\xC5\xC6(\xB8\xF7$1)", x + 4 + 16, y, 1.0f, COLOR_WHITE);
         sprintf(str, "$%d", g_game_state.cash_out_hands);
         graphics_draw_text(font_small, str, x + 200, y, 1.0f, COLOR_SCORE_NUMBER_TEXT_MONEY);
         y += 16;
@@ -1779,7 +1795,7 @@ void game_draw_cash_out_panel()
     {
         sprintf(str, "%d", g_game_state.cash_out_interest);
 	graphics_draw_text(font_big, str, x + 4, y, 1.0f, COLOR_SCORE_NUMBER_TEXT_MONEY);
-        graphics_draw_text(font_small, g_game_state.deck_type == DECK_TYPE_GREEN ? "Discards" : "Interest", x + 4 + 16, y, 1.0f, COLOR_WHITE);
+        graphics_draw_text(font_small, g_game_state.deck_type == DECK_TYPE_GREEN ? "\xC6\xFA\xC5\xC6" : "\xC0\xFB\xCF\xA2", x + 4 + 16, y, 1.0f, COLOR_WHITE);
         sprintf(str, "$%d", g_game_state.cash_out_interest);
         graphics_draw_text(font_small, str, x + 200, y, 1.0f, COLOR_SCORE_NUMBER_TEXT_MONEY);
         y += 16;
@@ -1787,7 +1803,7 @@ void game_draw_cash_out_panel()
     if (g_game_state.cash_out_jokers > 0)
     {
         sprintf(str, "%d", g_game_state.cash_out_jokers);
-        graphics_draw_text(font_small, "Jokers", x + 4, y, 1.0f, COLOR_WHITE);
+        graphics_draw_text(font_small, "\xD0\xA1\xB3\xF3", x + 4, y, 1.0f, COLOR_WHITE);
         sprintf(str, "$%d", g_game_state.cash_out_jokers);
         graphics_draw_text(font_small, str, x + 200, y, 1.0f, COLOR_SCORE_NUMBER_TEXT_MONEY);
     }
@@ -1829,7 +1845,7 @@ void game_draw_booster_items()
         {
             struct DrawObject *draw = &(g_game_state.shop.booster_items[g_game_state.highlighted_item].info.card.draw);
             game_draw_card_frame(draw);
-            game_draw_item_button(draw, GAMEPAD_UI_RIGHT_TRIGGER, "Select", NULL, COLOR_RED_BUTTON, false);
+            game_draw_item_button(draw, GAMEPAD_UI_RIGHT_TRIGGER, "\xD1\xA1\xD4\xF1", NULL, COLOR_RED_BUTTON, false);
             switch(g_game_state.shop.booster_items[g_game_state.highlighted_item].type)
             {
                 case ITEM_TYPE_CARD:
@@ -1873,14 +1889,14 @@ void game_draw_shop()
                 graphics_draw_solid_quad(x + 2.0f, y + 2.0f, 84.0f, 34.0f, COLOR_WHITE);
             }
             graphics_draw_solid_quad(x + 4.0f, y + 4.0f, 80.0f, 30.0f, COLOR_RED_BUTTON);
-            graphics_draw_text_center(font_small, "Next Round", x + 4.0f + 40.0f, y + 4.0f + 15.0f, 1.0f, COLOR_WHITE);
+            graphics_draw_text_center(font_small, "\xCF\xC2\xD2\xBB\xC2\xD6", x + 4.0f + 40.0f, y + 4.0f + 15.0f, 1.0f, COLOR_WHITE);
 
             if (g_game_state.input_focused_zone == INPUT_FOCUSED_ZONE_SHOP_REROLL)
             {
                 graphics_draw_solid_quad(x + 2.0f, y + 36.0f, 84.0f, 34.0f, COLOR_WHITE);
             }
             graphics_draw_solid_quad(x + 4.0f, y + 38.0f, 80.0f, 30.0f, COLOR_GREEN_BUTTON);
-            graphics_draw_text_center(font_small, "Reroll", x + 4.0f + 40.0f, y + 8.0f + 30.0f + 10.0f, 1.0f, COLOR_WHITE);
+            graphics_draw_text_center(font_small, "\xD6\xD8\xD6\xC0", x + 4.0f + 40.0f, y + 8.0f + 30.0f + 10.0f, 1.0f, COLOR_WHITE);
             char str[16];
             sprintf(str, "$%d", game_util_get_reroll_cost());
             graphics_draw_text_center(font_small, str, x + 4.0f + 40.0f, y + 8.0f + 30.0f + 15.0f + 8.0f, 1.0f, COLOR_WHITE);
@@ -1906,7 +1922,7 @@ void game_draw_shop()
         case GAME_SUBSTAGE_SHOP_BOOSTER_NO_HAND:
         {
             graphics_draw_solid_quad(DRAW_BOOSTER_ITEMS_X + (DRAW_BOOSTER_ITEMS_WIDTH / 2.0f) - 50.0f, DRAW_BOOSTER_ITEMS_Y + CARD_HEIGHT, 100.0f, 30.0f, COLOR_DARK_GREY_2);
-            graphics_draw_text_center(font_big, g_game_state.shop.opened_booster.size == BOOSTER_PACK_SIZE_MEGA ? "Choose 2" : "Choose 1",
+            graphics_draw_text_center(font_big, g_game_state.shop.opened_booster.size == BOOSTER_PACK_SIZE_MEGA ? "\xD1\xA12\xD5\xC5" : "\xD1\xA11\xD5\xC5",
                 DRAW_BOOSTER_ITEMS_X + (DRAW_BOOSTER_ITEMS_WIDTH / 2.0f), DRAW_BOOSTER_ITEMS_Y + CARD_HEIGHT + 15.0f, 1.0f, COLOR_WHITE);
 
             // Triangle skips the pack: show it like the Play Hand / Discard prompts
@@ -1915,7 +1931,7 @@ void game_draw_shop()
                 float skip_y = DRAW_BOOSTER_ITEMS_Y + CARD_HEIGHT + 2.0f;
                 graphics_set_no_texture();
                 graphics_draw_solid_quad(skip_x, skip_y, 62.0f, 26.0f, COLOR_DARK_GREY_2);
-                graphics_draw_text_center(font_small, "Skip", skip_x + 22.0f, skip_y + 12.0f, 1.0f, COLOR_WHITE);
+                graphics_draw_text_center(font_small, "\xCC\xF8\xB9\xFD", skip_x + 22.0f, skip_y + 12.0f, 1.0f, COLOR_WHITE);
                 graphics_set_texture(tex_gamepad_ui, GRAPHICS_TEXTURE_FILTER_LINEAR);
                 graphics_draw_quad(skip_x + 42.0f, skip_y + 5.0f, 16.0f, 16.0f,
                     g_gamepad_ui_text_coords[GAMEPAD_UI_TRIANGLE].x,
@@ -2004,63 +2020,63 @@ void game_draw_end_game_info(const char *title, int color)
     y += 20.0f;
     graphics_draw_solid_quad(x + 6.0f,  y - 6.0f, (END_GAME_WIDTH / 2.0f) - 12.0f, 20.0f, COLOR_DARK_GREY_2);
     graphics_draw_solid_quad(x + 70.0f, y - 2.0f, (END_GAME_WIDTH / 4.0f) - 24.0f, 12.0f, COLOR_DARK_GREY);
-    graphics_draw_text_center(font_small, "Ante", x + 28.0f, y + 4.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xB5\xD7\xD7\xA2", x + 28.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     sprintf(str, "%d", g_game_state.ante);
     graphics_draw_text_center(font_small, str, x + (END_GAME_WIDTH / 4.0f) + 28.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     graphics_draw_solid_quad((END_GAME_WIDTH / 2.0f) + x + 6.0f, y - 6.0f, (END_GAME_WIDTH / 2.0f) - 12.0f, 20.0f, COLOR_DARK_GREY_2);
     graphics_draw_solid_quad((END_GAME_WIDTH / 2.0f) + x + 70.0f, y - 2.0f, (END_GAME_WIDTH / 4.0f) - 24.0f, 12.0f, COLOR_DARK_GREY);
-    graphics_draw_text_center(font_small, "Round", (END_GAME_WIDTH / 2.0f) + x + 28.0f, y + 4.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xC2\xD6\xB4\xCE", (END_GAME_WIDTH / 2.0f) + x + 28.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     sprintf(str, "%d", g_game_state.round);
     graphics_draw_text_center(font_small, str, (END_GAME_WIDTH / 2.0f) + x + (END_GAME_WIDTH / 4.0f) + 28.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     y += 22.0f;
     graphics_draw_solid_quad(x + 6.0f, y - 6.0f, END_GAME_WIDTH - 12.0f, 20.0f, COLOR_DARK_GREY_2);
     graphics_draw_solid_quad(x + (END_GAME_WIDTH / 2.0f), y - 2.0f, (END_GAME_WIDTH / 2.0f) - 14.0f, 12.0f, COLOR_DARK_GREY);
-    graphics_draw_text_center(font_small, "Best Hand", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xD7\xEE\xBC\xD1\xC5\xC6\xD0\xCD", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     sprintf(str, "%g", g_game_state.stats.max_score);
     graphics_draw_text_center(font_small, str, x + (END_GAME_WIDTH / 2.0f) + 54.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     y += 22.0f;
     graphics_draw_solid_quad(x + 6.0f, y - 6.0f, END_GAME_WIDTH - 12.0f, 20.0f, COLOR_DARK_GREY_2);
     graphics_draw_solid_quad(x + (END_GAME_WIDTH / 2.0f), y - 2.0f, (END_GAME_WIDTH / 2.0f) - 14.0f, 12.0f, COLOR_DARK_GREY);
-    graphics_draw_text_center(font_small, "Most Played Hand", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xD7\xEE\xB3\xA3\xC5\xC6\xD0\xCD", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     graphics_draw_text_center(font_small, g_poker_hand_names[g_game_state.stats.most_played_poker_hand], x + (END_GAME_WIDTH / 2.0f) + 54.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     y += 22.0f;
     graphics_draw_solid_quad(x + 6.0f, y - 6.0f, END_GAME_WIDTH - 12.0f, 20.0f, COLOR_DARK_GREY_2);
     graphics_draw_solid_quad(x + (END_GAME_WIDTH / 2.0f), y - 2.0f, (END_GAME_WIDTH / 2.0f) - 14.0f, 12.0f, COLOR_DARK_GREY);
-    graphics_draw_text_center(font_small, "Cards Played", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xB3\xF6\xC5\xC6\xCA\xFD", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     sprintf(str, "%d", g_game_state.stats.cards_played);
     graphics_draw_text_center(font_small, str, x + (END_GAME_WIDTH / 2.0f) + 54.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     y += 22.0f;
     graphics_draw_solid_quad(x + 6.0f, y - 6.0f, END_GAME_WIDTH - 12.0f, 20.0f, COLOR_DARK_GREY_2);
     graphics_draw_solid_quad(x + (END_GAME_WIDTH / 2.0f), y - 2.0f, (END_GAME_WIDTH / 2.0f) - 14.0f, 12.0f, COLOR_DARK_GREY);
-    graphics_draw_text_center(font_small, "Cards Discarded", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xC6\xFA\xC5\xC6\xCA\xFD", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     sprintf(str, "%d", g_game_state.stats.cards_discarded);
     graphics_draw_text_center(font_small, str, x + (END_GAME_WIDTH / 2.0f) + 54.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     y += 22.0f;
     graphics_draw_solid_quad(x + 6.0f, y - 6.0f, END_GAME_WIDTH - 12.0f, 20.0f, COLOR_DARK_GREY_2);
     graphics_draw_solid_quad(x + (END_GAME_WIDTH / 2.0f), y - 2.0f, (END_GAME_WIDTH / 2.0f) - 14.0f, 12.0f, COLOR_DARK_GREY);
-    graphics_draw_text_center(font_small, "Cards Purchased", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xB9\xBA\xC2\xF2\xCA\xFD", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     sprintf(str, "%d", g_game_state.stats.cards_purchased);
     graphics_draw_text_center(font_small, str, x + (END_GAME_WIDTH / 2.0f) + 54.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     y += 22.0f;
     graphics_draw_solid_quad(x + 6.0f, y - 6.0f, END_GAME_WIDTH - 12.0f, 20.0f, COLOR_DARK_GREY_2);
     graphics_draw_solid_quad(x + (END_GAME_WIDTH / 2.0f), y - 2.0f, (END_GAME_WIDTH / 2.0f) - 14.0f, 12.0f, COLOR_DARK_GREY);
-    graphics_draw_text_center(font_small, "Times Rerolled", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xD6\xD8\xD6\xC0\xB4\xCE\xCA\xFD", x + 58.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     sprintf(str, "%d", g_game_state.stats.times_rerolled);
     graphics_draw_text_center(font_small, str, x + (END_GAME_WIDTH / 2.0f) + 54.0f, y + 4.0f, 1.0f, COLOR_WHITE);
     y += 30.0f;
     graphics_draw_solid_quad(x + (END_GAME_WIDTH - 100.0f) / 2.0f - 2.0f, y - 6.0f - 2.0f, 100.0f + 4.0f, 24.0f, COLOR_WHITE);
     graphics_draw_solid_quad(x + (END_GAME_WIDTH - 100.0f) / 2.0f, y - 6.0f, 100.0f, 20.0f, COLOR_RED_BUTTON);
-    graphics_draw_text_center(font_small, "Start New Game", x + (END_GAME_WIDTH / 2.0f), y + 4.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xBF\xAA\xCA\xBC\xD0\xC2\xD3\xCE\xCF\xB7", x + (END_GAME_WIDTH / 2.0f), y + 4.0f, 1.0f, COLOR_WHITE);
 }
 
 void game_draw_you_win_panel()
 {
-    game_draw_end_game_info("YOU WIN", COLOR_LIGHT_BLUE);
+    game_draw_end_game_info("\xC4\xE3\xD3\xAE\xC1\xCB", COLOR_LIGHT_BLUE);
 }
 
 void game_draw_game_over_panel()
 {
-    game_draw_end_game_info("GAME OVER", COLOR_LIGHT_RED);
+    game_draw_end_game_info("\xD3\xCE\xCF\xB7\xBD\xE1\xCA\xF8", COLOR_LIGHT_RED);
 }
 
 void game_draw_ingame()
@@ -2205,7 +2221,7 @@ void game_draw_blind_select()
         game_draw_text_fit(font_small, game_util_get_blind_name(i), x + 2, y, 84.0f, i == GAME_BLIND_BOSS ? 1.1f : 1.0f, COLOR_WHITE);
 
         y += 11;
-        graphics_draw_text(font_small, "Score at least", x + 2, y, 1.0f, COLOR_WHITE);
+        graphics_draw_text(font_small, "\xD6\xC1\xC9\xD9\xB5\xC3\xB7\xD6", x + 2, y, 1.0f, COLOR_WHITE);
 
         y += 9;
         graphics_set_texture(tex_ui_assets, GRAPHICS_TEXTURE_FILTER_NEAREST);
@@ -2214,7 +2230,7 @@ void game_draw_blind_select()
         game_draw_text_fit(font_small, str, x + 14, y, 72.0f, 1.0f, COLOR_LIGHT_RED);
 
         y += 14;
-        sprintf(str, "Reward $%d", game_draw_get_blind_reward(i));
+        sprintf(str, "\xBD\xB1\xC0\xF8 $%d", game_draw_get_blind_reward(i));
         game_draw_text_fit(font_small, str, x + 2, y, 84.0f, 1.0f, COLOR_YELLOW);
 
         y += 16;
@@ -2241,7 +2257,7 @@ void game_draw_blind_select()
                 bool enabled = i == g_game_state.blind;
                 float action_y = 233.0f;
 
-                graphics_draw_text_center(font_small, "or", x + 45.0f, action_y - 8.0f, 1.0f, enabled ? COLOR_WHITE : COLOR_LIGHT_GREY_2);
+                graphics_draw_text_center(font_small, "\xBB\xF2", x + 45.0f, action_y - 8.0f, 1.0f, enabled ? COLOR_WHITE : COLOR_LIGHT_GREY_2);
 
                 if (current && g_game_state.blind_focused_action == BLIND_ACTION_TAG)
                 {
@@ -2256,7 +2272,7 @@ void game_draw_blind_select()
                     x + 34.0f,
                     action_y + 3.0f,
                     48.0f,
-                    "Skip",
+                    "\xCC\xF8\xB9\xFD",
                     current && g_game_state.blind_focused_action == BLIND_ACTION_SKIP,
                     enabled);
             }
@@ -2460,11 +2476,11 @@ void game_draw_deck_info()
     graphics_draw_solid_quad(left + 4.0f, top + 6.0f, 80.0f, 14.0f, COLOR_DARK_GREY_2);
     if (g_game_state.deck_info.partial)
     {
-        graphics_draw_text_center(font_small, "Remaining", left + 35.0f, top + 7.0f + 6.0f, 1.0f, COLOR_WHITE);
+        graphics_draw_text_center(font_small, "\xCA\xA3\xD3\xE0", left + 35.0f, top + 7.0f + 6.0f, 1.0f, COLOR_WHITE);
     }
     else
     {
-        graphics_draw_text_center(font_small, "Full", left + 35.0f, top + 7.0f + 6.0f, 1.0f, COLOR_WHITE);
+        graphics_draw_text_center(font_small, "\xC8\xAB\xB2\xBF", left + 35.0f, top + 7.0f + 6.0f, 1.0f, COLOR_WHITE);
     }
     graphics_set_texture(tex_gamepad_ui, GRAPHICS_TEXTURE_FILTER_LINEAR);
     graphics_draw_quad(left + 4.0f + 60.0f, top + 5.0f, 18.0f, 18.0f, g_gamepad_ui_text_coords[GAMEPAD_UI_LEFT_TRIGGER].x, g_gamepad_ui_text_coords[GAMEPAD_UI_LEFT_TRIGGER].y, 32, 32, COLOR_WHITE);
@@ -2472,11 +2488,11 @@ void game_draw_deck_info()
     graphics_draw_solid_quad(left + 4.0f, top + 4.0f + 20.0f, 80.0f, 14.0f, COLOR_DARK_GREY_2);
     if (g_game_state.deck_info.effective)
     {
-        graphics_draw_text_center(font_small, "Effective", left + 35.0f, top + 20.0f + 4.0f + 7.0f, 1.0f, COLOR_LIGHT_BLUE);
+        graphics_draw_text_center(font_small, "\xCA\xB5\xBC\xCA", left + 35.0f, top + 20.0f + 4.0f + 7.0f, 1.0f, COLOR_LIGHT_BLUE);
     }
     else
     {
-        graphics_draw_text_center(font_small, "Base", left + 35.0f, top + 20.0f + 4.0f + 7.0f, 1.0f, COLOR_WHITE);
+        graphics_draw_text_center(font_small, "\xBB\xF9\xB4\xA1", left + 35.0f, top + 20.0f + 4.0f + 7.0f, 1.0f, COLOR_WHITE);
     }
     graphics_set_texture(tex_gamepad_ui, GRAPHICS_TEXTURE_FILTER_LINEAR);
     graphics_draw_quad(left + 4.0f + 60.0f, top + 5.0f + 18.0f, 18.0f, 18.0f, g_gamepad_ui_text_coords[GAMEPAD_UI_RIGHT_TRIGGER].x, g_gamepad_ui_text_coords[GAMEPAD_UI_RIGHT_TRIGGER].y, 32, 32, COLOR_WHITE);
@@ -2545,7 +2561,7 @@ void game_draw_deck_info()
         graphics_draw_solid_quad((SCREEN_WIDTH - 50.0f) / 2.0f - 2.0f, 237.0f - 2.0f, 50.0f + 4.0f, 15.0f + 4.0f, COLOR_WHITE);
     }
     graphics_draw_solid_quad((SCREEN_WIDTH - 50.0f) / 2.0f, 237.0f, 50.0f, 15.0f, COLOR_RED_BUTTON);
-    graphics_draw_text_center(font_small, "Close", (SCREEN_WIDTH) / 2.0f, 244.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xB9\xD8\xB1\xD5", (SCREEN_WIDTH) / 2.0f, 244.0f, 1.0f, COLOR_WHITE);
 
 }
 
@@ -2557,7 +2573,7 @@ void game_draw_run_info()
     graphics_draw_solid_quad(left, top, DRAW_RUN_INFO_WIDTH, DRAW_RUN_INFO_HEIGHT, COLOR_DARK_GREY_2);
     graphics_draw_solid_quad(left + 2, top + 2, DRAW_RUN_INFO_WIDTH - 4.0f, DRAW_RUN_INFO_HEIGHT - 4.0f, COLOR_DARK_GREY);
 
-    graphics_draw_text_center(font_big, "Poker Hands", SCREEN_WIDTH / 2.0f, top + 12.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_big, "\xC5\xC6\xD0\xCD\xD2\xBB\xC0\xC0", SCREEN_WIDTH / 2.0f, top + 12.0f, 1.0f, COLOR_WHITE);
 
     float y = 8.0f;
     char str[16];
@@ -2572,7 +2588,7 @@ void game_draw_run_info()
 
         graphics_draw_solid_quad(left + 285.0f, top + y - 1.0f, 20.0f, 10.0f, COLOR_DARK_GREY_2);
 
-        graphics_draw_text_center(font_small, "Lvl.", left + 20.0f, top + y + 4.0f, 1.0f, COLOR_WHITE);
+        graphics_draw_text_center(font_small, "\xB5\xC8\xBC\xB6", left + 20.0f, top + y + 4.0f, 1.0f, COLOR_WHITE);
 
         sprintf(str, "%d", g_game_state.poker_hand_level[i]);
         graphics_draw_text_center(font_small, str, left + 40.0f, top + y + 4.0f, 1.0f, COLOR_WHITE);
@@ -2599,7 +2615,7 @@ void game_draw_run_info()
         graphics_draw_solid_quad((SCREEN_WIDTH - 50.0f) / 2.0f - 2.0f, 240.0f - 2.0f, 50.0f + 4.0f, 15.0f + 4.0f, COLOR_WHITE);
     }
     graphics_draw_solid_quad((SCREEN_WIDTH - 50.0f) / 2.0f, 240.0f, 50.0f, 15.0f, COLOR_RED_BUTTON);
-    graphics_draw_text_center(font_small, "Close", (SCREEN_WIDTH) / 2.0f, 247.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_small, "\xB9\xD8\xB1\xD5", (SCREEN_WIDTH) / 2.0f, 247.0f, 1.0f, COLOR_WHITE);
 }
 
 uint64_t last_tick = 0;
@@ -2663,7 +2679,7 @@ void game_draw_pause_menu()
     graphics_draw_solid_quad(box_x - 2.0f, box_y, 2.0f, box_h, COLOR_WHITE);
     graphics_draw_solid_quad(box_x + box_w, box_y, 2.0f, box_h, COLOR_WHITE);
 
-    graphics_draw_text_center(font_big, "PAUSED", 240.0f, box_y + 10.0f, 1.5f, COLOR_WHITE);
+    graphics_draw_text_center(font_big, "\xD4\xDD\xCD\xA3", 240.0f, box_y + 10.0f, 1.5f, COLOR_WHITE);
 
     // Menu options
     uint32_t color_continue = (g_game_state.highlighted_item == 0) ? COLOR_TEXT_YELLOW : COLOR_WHITE;
@@ -2672,11 +2688,11 @@ void game_draw_pause_menu()
     uint32_t color_settings = (g_game_state.highlighted_item == 3) ? COLOR_TEXT_YELLOW : COLOR_WHITE;
     uint32_t color_main_menu = (g_game_state.highlighted_item == 4) ? COLOR_TEXT_YELLOW : COLOR_WHITE;
 
-    graphics_draw_text_center(font_small, "Continue", 240.0f, box_y + 40.0f, 1.0f, color_continue);
-    graphics_draw_text_center(font_small, "Save", 240.0f, box_y + 64.0f, 1.0f, color_savequit);
-    graphics_draw_text_center(font_small, "Load", 240.0f, box_y + 88.0f, 1.0f, color_load);
-    graphics_draw_text_center(font_small, "Settings", 240.0f, box_y + 112.0f, 1.0f, color_settings);
-    graphics_draw_text_center(font_small, "Main Menu", 240.0f, box_y + 136.0f, 1.0f, color_main_menu);
+    graphics_draw_text_center(font_small, "\xBC\xCC\xD0\xF8", 240.0f, box_y + 40.0f, 1.0f, color_continue);
+    graphics_draw_text_center(font_small, "\xB1\xA3\xB4\xE6", 240.0f, box_y + 64.0f, 1.0f, color_savequit);
+    graphics_draw_text_center(font_small, "\xB6\xC1\xC8\xA1", 240.0f, box_y + 88.0f, 1.0f, color_load);
+    graphics_draw_text_center(font_small, "\xC9\xE8\xD6\xC3", 240.0f, box_y + 112.0f, 1.0f, color_settings);
+    graphics_draw_text_center(font_small, "\xD6\xF7\xB2\xCB\xB5\xA5", 240.0f, box_y + 136.0f, 1.0f, color_main_menu);
 }
 
 void game_draw_settings_menu()
@@ -2694,18 +2710,18 @@ void game_draw_settings_menu()
     graphics_draw_solid_quad(box_x - 2.0f, box_y, 2.0f, box_h, COLOR_WHITE);
     graphics_draw_solid_quad(box_x + box_w, box_y, 2.0f, box_h, COLOR_WHITE);
 
-    graphics_draw_text_center(font_big, "SETTINGS", 240.0f, box_y + 10.0f, 1.2f, COLOR_WHITE);
+    graphics_draw_text_center(font_big, "\xC9\xE8\xD6\xC3", 240.0f, box_y + 10.0f, 1.2f, COLOR_WHITE);
 
-    const char *labels[] = { "Audio", "Music Vol", "SFX Vol", "Card Motion", "Debug Tools", "Score Speed", "Ante Scaling", "Overclock", "Back" };
+    const char *labels[] = { "\xD2\xF4\xC6\xB5", "\xD2\xF4\xC0\xD6\xD2\xF4\xC1\xBF", "\xD2\xF4\xD0\xA7\xD2\xF4\xC1\xBF", "\xBF\xA8\xC5\xC6\xB6\xAF\xD0\xA7", "\xB5\xF7\xCA\xD4\xB9\xA4\xBE\xDF", "\xBC\xC6\xB7\xD6\xCB\xD9\xB6\xC8", "\xB5\xD7\xD7\xA2\xCB\xF5\xB7\xC5", "\xB3\xAC\xC6\xB5", "\xB7\xB5\xBB\xD8" };
     char values[9][24];
-    strcpy(values[0], g_settings.audio ? "On" : "Off");
+    strcpy(values[0], g_settings.audio ? "\xBF\xAA" : "\xB9\xD8");
     sprintf(values[1], "%d", g_settings.music_volume);
     sprintf(values[2], "%d", g_settings.sfx_volume);
-    strcpy(values[3], g_settings.move_cards ? "On" : "Off");
-    strcpy(values[4], g_settings.debug_tools ? "On" : "Off");
+    strcpy(values[3], g_settings.move_cards ? "\xBF\xAA" : "\xB9\xD8");
+    strcpy(values[4], g_settings.debug_tools ? "\xBF\xAA" : "\xB9\xD8");
     sprintf(values[5], "%d", g_settings.speed);
     sprintf(values[6], "%d", g_settings.ante_score_scaling);
-    strcpy(values[7], g_settings.overclock ? "333 MHz" : "Default");
+    strcpy(values[7], g_settings.overclock ? "333 MHz" : "\xC4\xAC\xC8\xCF");
     values[8][0] = '\0';
 
     for (int i = 0; i < 9; i++)
@@ -2729,13 +2745,13 @@ void game_draw_title_menu()
     graphics_draw_solid_quad(30.0f, 24.0f, SCREEN_WIDTH - 60.0f, SCREEN_HEIGHT - 48.0f, COLOR_BLACK);
 
     graphics_draw_text_center(font_big, "PSPalatro", SCREEN_WIDTH / 2.0f, 48.0f, 1.8f, COLOR_WHITE);
-    graphics_draw_text_center(font_small, "Balatro PSP Port", SCREEN_WIDTH / 2.0f, 78.0f, 1.0f, COLOR_LIGHT_GREY_2);
+    graphics_draw_text_center(font_small, "Balatro PSP \xB0\xE6", SCREEN_WIDTH / 2.0f, 78.0f, 1.0f, COLOR_LIGHT_GREY_2);
 
     const char *labels[] = {
-        "Continue Autosave",
-        "Load Manual Save",
-        "New Run",
-        "Settings"
+        "\xBC\xCC\xD0\xF8\xD7\xD4\xB6\xAF\xB4\xE6\xB5\xB5",
+        "\xB6\xC1\xC8\xA1\xCA\xD6\xB6\xAF\xB4\xE6\xB5\xB5",
+        "\xD0\xC2\xD3\xCE\xCF\xB7",
+        "\xC9\xE8\xD6\xC3"
     };
 
     bool autosave_available = save_autosave_exists();
@@ -2759,7 +2775,7 @@ void game_draw_title_menu()
         graphics_draw_text_center(font_small, labels[i], SCREEN_WIDTH / 2.0f, y, 1.0f, color);
     }
 
-    graphics_draw_text_center(font_small, "X Select", SCREEN_WIDTH / 2.0f, 238.0f, 1.0f, COLOR_LIGHT_GREY);
+    graphics_draw_text_center(font_small, "X \xD1\xA1\xD4\xF1", SCREEN_WIDTH / 2.0f, 238.0f, 1.0f, COLOR_LIGHT_GREY);
 }
 
 static void game_draw_deck_back_preview(int deck_type, float x, float y, float w, float h, uint32_t color)
@@ -2789,7 +2805,7 @@ static void game_get_deck_progress_text(int deck_type, char *dst)
     switch (deck_type)
     {
         case DECK_TYPE_RED:
-            strcpy(dst, "Unlocked");
+            strcpy(dst, "\xD2\xD1\xBD\xE2\xCB\xF8");
             break;
         case DECK_TYPE_BLUE:
             sprintf(dst, "Items %d/20", MIN(discovered, 20));
@@ -2804,19 +2820,19 @@ static void game_get_deck_progress_text(int deck_type, char *dst)
             sprintf(dst, "Items %d/100", MIN(discovered, 100));
             break;
         case DECK_TYPE_MAGIC:
-            sprintf(dst, "Red win %d/1", (g_profile.won_decks & (1u << DECK_TYPE_RED)) ? 1 : 0);
+            sprintf(dst, "\xBA\xEC\xD7\xA2\xCA\xA4\xC0\xFB %d/1", (g_profile.won_decks & (1u << DECK_TYPE_RED)) ? 1 : 0);
             break;
         case DECK_TYPE_NEBULA:
-            sprintf(dst, "Blue win %d/1", (g_profile.won_decks & (1u << DECK_TYPE_BLUE)) ? 1 : 0);
+            sprintf(dst, "\xC0\xB6\xD7\xA2\xCA\xA4\xC0\xFB %d/1", (g_profile.won_decks & (1u << DECK_TYPE_BLUE)) ? 1 : 0);
             break;
         case DECK_TYPE_GHOST:
-            sprintf(dst, "Yellow win %d/1", (g_profile.won_decks & (1u << DECK_TYPE_YELLOW)) ? 1 : 0);
+            sprintf(dst, "\xBB\xC6\xD7\xA2\xCA\xA4\xC0\xFB %d/1", (g_profile.won_decks & (1u << DECK_TYPE_YELLOW)) ? 1 : 0);
             break;
         case DECK_TYPE_ABANDONED:
-            sprintf(dst, "Green win %d/1", (g_profile.won_decks & (1u << DECK_TYPE_GREEN)) ? 1 : 0);
+            sprintf(dst, "\xC2\xCC\xD7\xA2\xCA\xA4\xC0\xFB %d/1", (g_profile.won_decks & (1u << DECK_TYPE_GREEN)) ? 1 : 0);
             break;
         case DECK_TYPE_CHECKERED:
-            sprintf(dst, "Black win %d/1", (g_profile.won_decks & (1u << DECK_TYPE_BLACK)) ? 1 : 0);
+            sprintf(dst, "\xBA\xDA\xD7\xA2\xCA\xA4\xC0\xFB %d/1", (g_profile.won_decks & (1u << DECK_TYPE_BLACK)) ? 1 : 0);
             break;
         case DECK_TYPE_ZODIAC:
             sprintf(dst, "Stake %d/1", MIN(g_profile.highest_stake_win, 1));
@@ -2844,7 +2860,7 @@ void game_draw_deck_select()
     graphics_clear(COLOR_BACKGROUND);
 
     graphics_draw_solid_quad(0.0f, 0.0f, SCREEN_WIDTH, SCREEN_HEIGHT, COLOR_BACKGROUND_2);
-    graphics_draw_text_center(font_big, "Choose Deck", SCREEN_WIDTH / 2.0f, 10.0f, 1.0f, COLOR_WHITE);
+    graphics_draw_text_center(font_big, "\xD1\xA1\xD4\xF1\xC5\xC6\xD7\xE9", SCREEN_WIDTH / 2.0f, 10.0f, 1.0f, COLOR_WHITE);
     char summary[32];
     sprintf(summary, "Items %d", profile_get_discovered_items_count());
     graphics_draw_text(font_small, summary, 390.0f, 12.0f, 1.0f, COLOR_LIGHT_GREY);
@@ -2872,7 +2888,7 @@ void game_draw_deck_select()
         graphics_draw_text_center(font_small, g_deck_types[i].name, x + 64.0f, y + 5.0f, 1.0f, text_color);
         if (!unlocked)
         {
-            graphics_draw_text_center(font_small, "Locked", x + 64.0f, y + 15.0f, 1.0f, COLOR_LIGHT_RED);
+            graphics_draw_text_center(font_small, "\xCE\xB4\xBD\xE2\xCB\xF8", x + 64.0f, y + 15.0f, 1.0f, COLOR_LIGHT_RED);
         }
     }
 
@@ -2895,7 +2911,7 @@ void game_draw_deck_select()
     }
 
     graphics_draw_text(font_small, progress, info_x + 238.0f, info_y + 8.0f, 1.0f, unlocked ? COLOR_LIGHT_BLUE : COLOR_LIGHT_RED);
-    graphics_draw_text(font_small, unlocked ? "X Start  O Back" : g_deck_types[selected].unlock_line, info_x + 238.0f, info_y + 30.0f, 1.0f, unlocked ? COLOR_LIGHT_GREY : COLOR_LIGHT_RED);
+    graphics_draw_text(font_small, unlocked ? "X \xBF\xAA\xCA\xBC  O \xB7\xB5\xBB\xD8" : g_deck_types[selected].unlock_line, info_x + 238.0f, info_y + 30.0f, 1.0f, unlocked ? COLOR_LIGHT_GREY : COLOR_LIGHT_RED);
     if (g_settings.debug_tools)
     {
         graphics_draw_text(font_small, "DBG L+R+X tier  L+R+O reset", 186.0f, 254.0f, 1.0f, COLOR_LIGHT_GREY);

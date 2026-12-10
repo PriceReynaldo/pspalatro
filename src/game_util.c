@@ -441,15 +441,15 @@ char *game_util_get_blind_name(int blind)
     switch(blind)
     {
         case GAME_BLIND_SMALL:
-            return "Small Blind";
+            return "\xD0\xA1\xC3\xA4\xD7\xA2";
         case GAME_BLIND_LARGE:
-            return "Big Blind";
+            return "\xB4\xF3\xC3\xA4\xD7\xA2";
         case GAME_BLIND_BOSS:
             if (g_game_state.boss_blind_type >= 0 && g_game_state.boss_blind_type < BOSS_BLIND_COUNT)
             {
                 return (char *)g_boss_blind_types[g_game_state.boss_blind_type].name;
             }
-            return "Boss Blind";
+            return "\xCA\xD7\xC1\xEC\xC3\xA4\xD7\xA2";
     }
 
     return "";

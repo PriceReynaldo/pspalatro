@@ -112,18 +112,18 @@ struct BlindTagType g_blind_tag_types[BLIND_TAG_COUNT] = {
 char *g_poker_hand_names[GAME_POKER_HAND_COUNT] =
 {
     "",                 // GAME_POKER_HAND_NONE
-    "High card",        // GAME_POKER_HAND_HIGH_CARD
-    "Pair",             // GAME_POKER_HAND_PAIR
-    "Two pair",         // GAME_POKER_HAND_TWO_PAIR
-    "Three of a kind",  // GAME_POKER_HAND_THREE_OF_A_KIND
-    "Straight",         // GAME_POKER_HAND_STRAIGHT
-    "Flush",            // GAME_POKER_HAND_FLUSH
-    "Full house",       // GAME_POKER_HAND_FULL_HOUSE
-    "Four of a kind",   // GAME_POKER_HAND_FOUR_OF_A_KIND
-    "Straight flush",   // GAME_POKER_HAND_STRAIGHT_FLUSH
-    "Five of a kind",   // GAME_POKER_HAND_FIVE_OF_A_KIND
-    "Flush house",      // GAME_POKER_HAND_FLUSH_HOUSE
-    "Flush five"        // GAME_POKER_HAND_FLUSH_FIVE
+    "\xB8\xDF\xC5\xC6",        // GAME_POKER_HAND_HIGH_CARD
+    "\xB6\xD4\xD7\xD3",             // GAME_POKER_HAND_PAIR
+    "\xC1\xBD\xB6\xD4",         // GAME_POKER_HAND_TWO_PAIR
+    "\xC8\xFD\xCC\xF5",  // GAME_POKER_HAND_THREE_OF_A_KIND
+    "\xCB\xB3\xD7\xD3",         // GAME_POKER_HAND_STRAIGHT
+    "\xCD\xAC\xBB\xA8",            // GAME_POKER_HAND_FLUSH
+    "\xBA\xF9\xC2\xAB",       // GAME_POKER_HAND_FULL_HOUSE
+    "\xCB\xC4\xCC\xF5",   // GAME_POKER_HAND_FOUR_OF_A_KIND
+    "\xCD\xAC\xBB\xA8\xCB\xB3",   // GAME_POKER_HAND_STRAIGHT_FLUSH
+    "\xCE\xE5\xCC\xF5",   // GAME_POKER_HAND_FIVE_OF_A_KIND
+    "\xCD\xAC\xBB\xA8\xBA\xF9\xC2\xAB",      // GAME_POKER_HAND_FLUSH_HOUSE
+    "\xCD\xAC\xBB\xA8\xCE\xE5\xCC\xF5"        // GAME_POKER_HAND_FLUSH_FIVE
 };
 
 struct JokerType g_joker_types[JOKER_TYPE_COUNT] = {

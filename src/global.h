@@ -1331,6 +1331,8 @@ void graphics_set_texture(int texture, int filter);
 void graphics_draw_rotated_quad(float x, float y, float w, float h, int16_t u, int16_t v, int16_t uw, int16_t vh, uint32_t color, float angle);
 void graphics_draw_quad(float x, float y, float w, float h, int16_t u, int16_t v, int16_t uw, int16_t vh, uint32_t color);
 void graphics_draw_solid_quad(float x, float y, float w, float h, uint32_t color);
+int graphics_load_cn_font(void);
+float graphics_text_width(int font, const char *text, float size);
 void graphics_draw_text_center(int font, const char *text, float x, float y, float size, uint32_t color);
 void graphics_draw_text(int font, const char *text, float x, float y, float size, uint32_t color);
 void graphics_draw_text_formatted_center(int font, const char *text, void *item, float x, float y, float size, uint32_t color);
