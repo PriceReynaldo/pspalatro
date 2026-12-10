@@ -459,7 +459,7 @@ const char *game_util_get_blind_effect(int blind)
 {
     if (blind == GAME_BLIND_SMALL || blind == GAME_BLIND_LARGE)
     {
-        return "No special effects";
+        return "\xCE\xDE\xCC\xD8\xCA\xE2\xD0\xA7\xB9\xFB";
     }
 
     if (blind == GAME_BLIND_BOSS &&
@@ -1194,7 +1194,7 @@ void game_util_get_tarot_hint_value(struct Tarot *tarot, char *dst)
             }
             default:
             {
-                sprintf(dst, "none");
+                sprintf(dst, "\xCE\xDE");
                 break;
             }
         }

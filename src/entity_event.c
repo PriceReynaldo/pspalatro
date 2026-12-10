@@ -497,13 +497,13 @@ void event_init_show_number(int index)
             sprintf(g_game_state.score_number.text, "+%g MULT", event->number);
             break;
         case SCORE_NUMBER_MULT_MULT:
-            sprintf(g_game_state.score_number.text, "x%g MULT", event->number);
+            sprintf(g_game_state.score_number.text, "x%g \xB1\xB6\xC2\xCA", event->number);
             break;
         case SCORE_NUMBER_ADD_MONEY:
             sprintf(g_game_state.score_number.text, "$%g", event->number);
             break;
         case SCORE_NUMBER_AGAIN:
-            strcpy(g_game_state.score_number.text, "AGAIN");
+            strcpy(g_game_state.score_number.text, "\xD4\xD9\xC0\xB4\xD2\xBB\xB4\xCE");
             break;
     }
     g_game_state.score_number.back_quad_scale = 0.0;    

@@ -25,88 +25,88 @@ struct GameState g_game_state;
 struct Profile g_profile;
 
 struct DeckType g_deck_types[DECK_TYPE_COUNT] = {
-    { DECK_TYPE_RED,       "Red Deck",       0, 0, { "+1 discard", "every round", "" }, "Unlocked from start" },
-    { DECK_TYPE_BLUE,      "Blue Deck",      0, 2, { "+1 hand", "every round", "" }, "Discover 20 items" },
-    { DECK_TYPE_YELLOW,    "Yellow Deck",    1, 2, { "Start with", "extra $10", "" }, "Discover 50 items" },
-    { DECK_TYPE_GREEN,     "Green Deck",     2, 2, { "$2/hand, $1/discard", "no interest", "" }, "Discover 75 items" },
-    { DECK_TYPE_BLACK,     "Black Deck",     3, 2, { "+1 Joker slot", "-1 hand", "" }, "Discover 100 items" },
-    { DECK_TYPE_MAGIC,     "Magic Deck",     0, 3, { "+1 consumable slot", "2 Fool cards", "" }, "Win with Red Deck" },
-    { DECK_TYPE_NEBULA,    "Nebula Deck",    3, 0, { "Telescope effect", "-1 consumable slot", "" }, "Win with Blue Deck" },
-    { DECK_TYPE_GHOST,     "Ghost Deck",     6, 2, { "Start with Hex", "Spectrals in shop", "" }, "Win with Yellow Deck" },
-    { DECK_TYPE_ABANDONED, "Abandoned Deck", 3, 3, { "No face cards", "in deck", "" }, "Win with Green Deck" },
-    { DECK_TYPE_CHECKERED, "Checkered Deck", 1, 3, { "26 Spades", "26 Hearts", "" }, "Win with Black Deck" },
-    { DECK_TYPE_ZODIAC,    "Zodiac Deck",    3, 4, { "Merchant vouchers", "not yet ported", "" }, "Win on Red Stake" },
-    { DECK_TYPE_PAINTED,   "Painted Deck",   4, 3, { "+2 hand size", "-1 Joker slot", "" }, "Win on Green Stake" },
-    { DECK_TYPE_ANAGLYPH,  "Anaglyph Deck",  2, 4, { "Double Tags", "not yet ported", "" }, "Win on Black Stake" },
-    { DECK_TYPE_PLASMA,    "Plasma Deck",    4, 2, { "Balance Chips/Mult", "x2 Blind size", "" }, "Win on Blue Stake" },
-    { DECK_TYPE_ERRATIC,   "Erratic Deck",   2, 3, { "Random ranks", "and suits", "" }, "Win on Orange Stake" }
+    { DECK_TYPE_RED,       "\xBA\xEC\xC5\xC6\xD7\xE9",       0, 0, { "+1 discard", "\xC3\xBF\xBB\xD8\xBA\xCF", "" }, "\xB3\xF5\xCA\xBC\xBD\xE2\xCB\xF8" },
+    { DECK_TYPE_BLUE,      "\xC0\xB6\xC5\xC6\xD7\xE9",      0, 2, { "+1 hand", "\xC3\xBF\xBB\xD8\xBA\xCF", "" }, "\xB7\xA2\xCF\xD6 20 \xBC\xFE\xCE\xEF\xC6\xB7" },
+    { DECK_TYPE_YELLOW,    "\xBB\xC6\xC5\xC6\xD7\xE9",    1, 2, { "\xB3\xF5\xCA\xBC\xD3\xB5\xD3\xD0", "\xB6\xEE\xCD\xE2 $10", "" }, "\xB7\xA2\xCF\xD6 50 \xBC\xFE\xCE\xEF\xC6\xB7" },
+    { DECK_TYPE_GREEN,     "\xC2\xCC\xC5\xC6\xD7\xE9",     2, 2, { "$2/hand, $1/discard", "\xC3\xBB\xD3\xD0\xC0\xFB\xCF\xA2", "" }, "\xB7\xA2\xCF\xD6 75 \xBC\xFE\xCE\xEF\xC6\xB7" },
+    { DECK_TYPE_BLACK,     "\xBA\xDA\xC5\xC6\xD7\xE9",     3, 2, { "+1 Joker slot", "-1 hand", "" }, "\xB7\xA2\xCF\xD6 100 \xBC\xFE\xCE\xEF\xC6\xB7" },
+    { DECK_TYPE_MAGIC,     "\xC4\xA7\xB7\xA8\xC5\xC6\xD7\xE9",     0, 3, { "+1 consumable slot", "2 \xD5\xC5\xD3\xDE\xD5\xDF\xC5\xC6", "" }, "\xD3\xC3\xBA\xEC\xC5\xC6\xD7\xE9\xBB\xF1\xCA\xA4" },
+    { DECK_TYPE_NEBULA,    "\xD0\xC7\xD4\xC6\xC5\xC6\xD7\xE9",    3, 0, { "\xCD\xFB\xD4\xB6\xBE\xB5\xD0\xA7\xB9\xFB", "-1 consumable slot", "" }, "\xD3\xC3\xC0\xB6\xC5\xC6\xD7\xE9\xBB\xF1\xCA\xA4" },
+    { DECK_TYPE_GHOST,     "\xD3\xC4\xC1\xE9\xC5\xC6\xD7\xE9",     6, 2, { "\xBF\xAA\xBE\xD6\xB4\xF8\xD6\xE4\xCA\xF5", "\xC9\xCC\xB5\xEA\xD6\xD0\xB5\xC4\xBB\xC3\xC1\xE9\xC5\xC6", "" }, "\xD3\xC3\xBB\xC6\xC5\xC6\xD7\xE9\xBB\xF1\xCA\xA4" },
+    { DECK_TYPE_ABANDONED, "\xB7\xCF\xC6\xFA\xC5\xC6\xD7\xE9", 3, 3, { "\xC3\xBB\xD3\xD0\xC8\xCB\xCD\xB7\xC5\xC6", "\xD4\xDA\xC5\xC6\xD7\xE9\xD6\xD0", "" }, "\xD3\xC3\xC2\xCC\xC5\xC6\xD7\xE9\xBB\xF1\xCA\xA4" },
+    { DECK_TYPE_CHECKERED, "\xC6\xE5\xC5\xCC\xC5\xC6\xD7\xE9", 1, 3, { "26 \xD5\xC5\xBA\xDA\xCC\xD2", "26 \xD5\xC5\xBA\xEC\xCC\xD2", "" }, "\xD3\xC3\xBA\xDA\xC5\xC6\xD7\xE9\xBB\xF1\xCA\xA4" },
+    { DECK_TYPE_ZODIAC,    "\xD0\xC7\xD7\xF9\xC5\xC6\xD7\xE9",    3, 4, { "\xC9\xCC\xC8\xCB\xD3\xC5\xBB\xDD\xC8\xAF", "\xC9\xD0\xCE\xB4\xD2\xC6\xD6\xB2", "" }, "\xD4\xDA\xBA\xEC\xB6\xC4\xD7\xA2\xBB\xF1\xCA\xA4" },
+    { DECK_TYPE_PAINTED,   "\xB2\xCA\xBB\xE6\xC5\xC6\xD7\xE9",   4, 3, { "+2 hand size", "-1 Joker slot", "" }, "\xD4\xDA\xC2\xCC\xB6\xC4\xD7\xA2\xBB\xF1\xCA\xA4" },
+    { DECK_TYPE_ANAGLYPH,  "\xC1\xA2\xCC\xE5\xC5\xC6\xD7\xE9",  2, 4, { "\xCB\xAB\xB1\xB6\xB1\xEA\xC7\xA9", "\xC9\xD0\xCE\xB4\xD2\xC6\xD6\xB2", "" }, "\xD4\xDA\xBA\xDA\xB6\xC4\xD7\xA2\xBB\xF1\xCA\xA4" },
+    { DECK_TYPE_PLASMA,    "\xB5\xC8\xC0\xEB\xD7\xD3\xC5\xC6\xD7\xE9",    4, 2, { "Balance Chips/Mult", "\xC3\xA4\xD7\xA2\xB9\xE6\xC4\xA3 x2", "" }, "\xD3\xC3\xC0\xB6\xB6\xC4\xD7\xA2\xBB\xF1\xCA\xA4" },
+    { DECK_TYPE_ERRATIC,   "\xBB\xEC\xC2\xD2\xC5\xC6\xD7\xE9",   2, 3, { "\xCB\xE6\xBB\xFA\xB5\xE3\xCA\xFD", "\xBA\xCD\xBB\xA8\xC9\xAB", "" }, "\xD4\xDA\xB3\xC8\xB6\xC4\xD7\xA2\xBB\xF1\xCA\xA4" }
 };
 
 static int g_new_run_deck_type = DECK_TYPE_RED;
 
 char *g_card_suits[4] = {
-    "Hearts",
-    "Clubs",
-    "Diamonds",
-    "Spades"
+    "\xBA\xEC\xCC\xD2",
+    "\xC3\xB7\xBB\xA8",
+    "\xB7\xBD\xBF\xE9",
+    "\xBA\xDA\xCC\xD2"
 };
 
 struct BossBlindType g_boss_blind_types[BOSS_BLIND_COUNT] = {
-    { BOSS_BLIND_HOOK,          "The Hook",       "Discards 2 random cards after hand", "Discards 2 random", "cards after hand", 1, 2.0f, 5, false },
-    { BOSS_BLIND_OX,            "The Ox",         "Most played hand sets money to $0", "Most played hand", "sets money to $0", 6, 2.0f, 5, false },
-    { BOSS_BLIND_HOUSE,         "The House",      "First hand is drawn face down", "First hand drawn", "face down", 2, 2.0f, 5, false },
-    { BOSS_BLIND_WALL,          "The Wall",       "Extra large blind", "Extra large", "blind", 2, 4.0, 5, false },
-    { BOSS_BLIND_WHEEL,         "The Wheel",      "1 in 7 cards drawn face down", "1 in 7 cards", "drawn face down", 2, 2.0f, 5, false },
-    { BOSS_BLIND_ARM,           "The Arm",        "Decrease played hand level by 1", "Played hand", "loses 1 level", 2, 2.0f, 5, false },
-    { BOSS_BLIND_CLUB,          "The Club",       "All Club cards are debuffed", "All Club cards", "are debuffed", 1, 2.0f, 5, false },
-    { BOSS_BLIND_FISH,          "The Fish",       "Cards drawn face down after hand", "Drawn face down", "after each hand", 2, 2.0f, 5, false },
-    { BOSS_BLIND_PSYCHIC,       "The Psychic",    "Must play 5 cards", "Must play", "5 cards", 1, 2.0, 5, false },
-    { BOSS_BLIND_GOAD,          "The Goad",       "All Spade cards are debuffed", "All Spade cards", "are debuffed", 1, 2.0f, 5, false },
-    { BOSS_BLIND_WATER,         "The Water",      "Start with 0 discards", "Start with", "0 discards", 2, 2.0f, 5, false },
-    { BOSS_BLIND_WINDOW,        "The Window",     "All Diamond cards are debuffed", "All Diamond cards", "are debuffed", 1, 2.0f, 5, false },
-    { BOSS_BLIND_MANACLE,       "The Manacle",    "-1 hand size", "-1", "hand size", 1, 2.0f, 5, false },
-    { BOSS_BLIND_EYE,           "The Eye",        "No repeat hand types", "No repeat", "hand types", 3, 2.0f, 5, false },
-    { BOSS_BLIND_MOUTH,         "The Mouth",      "Only one hand type this round", "Only one hand", "type this round", 2, 2.0f, 5, false },
-    { BOSS_BLIND_PLANT,         "The Plant",      "All face cards are debuffed", "All face cards", "are debuffed", 4, 2.0f, 5, false },
-    { BOSS_BLIND_SERPENT,       "The Serpent",    "Always draw 3 cards after hand", "Always draw", "3 cards", 5, 2.0f, 5, false },
-    { BOSS_BLIND_PILLAR,        "The Pillar",     "Cards played this Ante debuffed", "Cards played", "this Ante debuffed", 1, 2.0f, 5, false },
-    { BOSS_BLIND_NEEDLE,        "The Needle",     "Play only 1 hand", "Play only", "1 hand", 2, 1.0f, 5, false },
-    { BOSS_BLIND_HEAD,          "The Head",       "All Heart cards are debuffed", "All Heart cards", "are debuffed", 1, 2.0f, 5, false },
-    { BOSS_BLIND_TOOTH,         "The Tooth",      "Lose $1 per card played", "Lose $1 per", "card played", 3, 2.0f, 5, false },
-    { BOSS_BLIND_FLINT,         "The Flint",      "Base Chips and Mult are halved", "Base Chips/Mult", "are halved", 2, 2.0f, 5, false },
-    { BOSS_BLIND_MARK,          "The Mark",       "Face cards are drawn face down", "Face cards drawn", "face down", 2, 2.0f, 5, false },
-    { BOSS_BLIND_AMBER_ACORN,   "Amber Acorn",    "Flips and shuffles all Jokers", "Flips/shuffles", "all Jokers", 8, 2.0f, 8, true },
-    { BOSS_BLIND_VERDANT_LEAF,  "Verdant Leaf",   "All cards debuffed until Joker sold", "All cards debuffed", "until Joker sold", 8, 2.0f, 8, true },
-    { BOSS_BLIND_VIOLET_VESSEL, "Violet Vessel",  "Very large blind", "Very large", "blind", 8, 6.0f, 8, true },
-    { BOSS_BLIND_CRIMSON_HEART, "Crimson Heart",  "Random Joker disabled every hand", "Random Joker", "disabled each hand", 8, 2.0f, 8, true },
-    { BOSS_BLIND_CERULEAN_BELL, "Cerulean Bell",  "Forces 1 card selected", "Forces 1 card", "selected", 8, 2.0f, 8, true }
+    { BOSS_BLIND_HOOK,          "\xB9\xB3\xD7\xD3",       "\xC3\xBF\xCA\xD6\xC5\xC6\xBA\xF3\xCB\xE6\xBB\xFA\xC6\xFA\xB5\xF4 2 \xD5\xC5\xC5\xC6", "\xCB\xE6\xBB\xFA\xC6\xFA\xB5\xF4 2 \xD5\xC5", "\xCA\xD6\xC5\xC6\xBA\xF3\xB5\xC4\xC5\xC6", 1, 2.0f, 5, false },
+    { BOSS_BLIND_OX,            "\xB9\xAB\xC5\xA3",         "\xD7\xEE\xB3\xA3\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xD0\xCD\xBD\xAB\xBD\xF0\xC7\xAE\xC9\xE8\xCE\xAA $0", "\xD7\xEE\xB3\xA3\xD3\xC3\xB5\xC4\xCA\xD6\xC5\xC6", "\xBD\xAB\xBD\xF0\xC7\xAE\xC9\xE8\xCE\xAA $0", 6, 2.0f, 5, false },
+    { BOSS_BLIND_HOUSE,         "\xB7\xBF\xD7\xD3",      "\xB5\xDA\xD2\xBB\xCA\xD6\xC5\xC6\xB1\xB3\xC3\xE6\xB3\xAF\xC9\xCF\xB3\xE9\xC8\xA1", "\xCA\xD7\xB4\xCE\xB3\xE9\xB5\xBD\xB5\xC4\xCA\xD6\xC5\xC6", "\xB1\xB3\xC3\xE6\xB3\xAF\xC9\xCF", 2, 2.0f, 5, false },
+    { BOSS_BLIND_WALL,          "\xC7\xBD",       "\xB3\xAC\xB4\xF3\xC3\xA4\xD7\xA2", "\xB3\xAC\xB4\xF3", "\xC3\xA4\xD7\xA2", 2, 4.0, 5, false },
+    { BOSS_BLIND_WHEEL,         "\xC2\xD6\xC5\xCC",      "\xC3\xBF 7 \xD5\xC5\xC5\xC6\xD3\xD0 1 \xD5\xC5\xB1\xB3\xC3\xE6\xB3\xAF\xC9\xCF\xB3\xE9\xB3\xF6", "\xC3\xBF 7 \xD5\xC5\xC5\xC6\xD3\xD0 1 \xD5\xC5", "\xB1\xB3\xC3\xE6\xB3\xAF\xC9\xCF\xB3\xE9\xC8\xA1", 2, 2.0f, 5, false },
+    { BOSS_BLIND_ARM,           "\xCA\xD6\xB1\xDB",        "\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xD0\xCD\xB5\xC8\xBC\xB6\xBD\xB5\xB5\xCD 1", "\xD2\xD1\xB4\xF2\xB3\xF6\xB5\xC4\xCA\xD6\xC5\xC6", "\xCA\xA7\xC8\xA5 1 \xBC\xB6", 2, 2.0f, 5, false },
+    { BOSS_BLIND_CLUB,          "\xB9\xF7\xB0\xF4",       "\xCB\xF9\xD3\xD0\xC3\xB7\xBB\xA8\xC5\xC6\xB1\xBB\xCF\xF7\xC8\xF5", "\xCB\xF9\xD3\xD0\xC3\xB7\xBB\xA8\xC5\xC6", "\xB1\xBB\xCF\xF7\xC8\xF5", 1, 2.0f, 5, false },
+    { BOSS_BLIND_FISH,          "\xD3\xE3",       "\xB3\xF6\xC5\xC6\xBA\xF3\xB3\xE9\xB5\xBD\xB5\xC4\xC5\xC6\xB1\xB3\xC3\xE6\xB3\xAF\xC9\xCF", "\xB1\xB3\xC3\xE6\xB3\xAF\xC9\xCF\xB3\xE9\xC8\xA1", "\xC3\xBF\xCA\xD6\xC5\xC6\xBA\xF3", 2, 2.0f, 5, false },
+    { BOSS_BLIND_PSYCHIC,       "\xCD\xA8\xC1\xE9\xD5\xDF",    "\xB1\xD8\xD0\xEB\xB4\xF2\xB3\xF6 5 \xD5\xC5\xC5\xC6", "\xB1\xD8\xD0\xEB\xB4\xF2\xB3\xF6", "5 \xD5\xC5\xC5\xC6", 1, 2.0, 5, false },
+    { BOSS_BLIND_GOAD,          "\xBC\xA4\xBD\xAB",       "\xCB\xF9\xD3\xD0\xBA\xDA\xCC\xD2\xC5\xC6\xB1\xBB\xCF\xF7\xC8\xF5", "\xCB\xF9\xD3\xD0\xBA\xDA\xCC\xD2\xC5\xC6", "\xB1\xBB\xCF\xF7\xC8\xF5", 1, 2.0f, 5, false },
+    { BOSS_BLIND_WATER,         "\xCB\xAE",      "\xB3\xF5\xCA\xBC 0 \xB4\xCE\xC6\xFA\xC5\xC6", "\xB3\xF5\xCA\xBC\xD3\xB5\xD3\xD0", "0 \xB4\xCE\xC6\xFA\xC5\xC6", 2, 2.0f, 5, false },
+    { BOSS_BLIND_WINDOW,        "\xB4\xB0\xBB\xA7",     "\xCB\xF9\xD3\xD0\xB7\xBD\xBF\xE9\xC5\xC6\xB1\xBB\xCF\xF7\xC8\xF5", "\xCB\xF9\xD3\xD0\xB7\xBD\xBF\xE9\xC5\xC6", "\xB1\xBB\xCF\xF7\xC8\xF5", 1, 2.0f, 5, false },
+    { BOSS_BLIND_MANACLE,       "\xC1\xCD\xEE\xED",    "-1 hand size", "-1", "\xCA\xD6\xC5\xC6\xC9\xCF\xCF\xDE", 1, 2.0f, 5, false },
+    { BOSS_BLIND_EYE,           "\xD1\xDB\xBE\xA6",        "\xB2\xBB\xC4\xDC\xD6\xD8\xB8\xB4\xC5\xC6\xD0\xCD", "\xB2\xBB\xBF\xC9\xD6\xD8\xB8\xB4", "\xC5\xC6\xD0\xCD", 3, 2.0f, 5, false },
+    { BOSS_BLIND_MOUTH,         "\xD7\xEC",      "\xB1\xBE\xBB\xD8\xBA\xCF\xD6\xBB\xC4\xDC\xB4\xF2\xB3\xF6\xD2\xBB\xD6\xD6\xC5\xC6\xD0\xCD", "\xD6\xBB\xB3\xF6\xD2\xBB\xCA\xD6\xC5\xC6", "\xB1\xBE\xBB\xD8\xBA\xCF\xC0\xE0\xD0\xCD", 2, 2.0f, 5, false },
+    { BOSS_BLIND_PLANT,         "\xD6\xB2\xCE\xEF",      "\xCB\xF9\xD3\xD0\xC8\xCB\xCD\xB7\xC5\xC6\xB1\xBB\xCF\xF7\xC8\xF5", "\xCB\xF9\xD3\xD0\xC8\xCB\xCD\xB7\xC5\xC6", "\xB1\xBB\xCF\xF7\xC8\xF5", 4, 2.0f, 5, false },
+    { BOSS_BLIND_SERPENT,       "\xBE\xDE\xC9\xDF",    "\xC3\xBF\xCA\xD6\xC5\xC6\xBA\xF3\xD7\xDC\xCA\xC7\xB3\xE9 3 \xD5\xC5\xC5\xC6", "\xCA\xBC\xD6\xD5\xB3\xE9\xC8\xA1", "3 \xD5\xC5\xC5\xC6", 5, 2.0f, 5, false },
+    { BOSS_BLIND_PILLAR,        "\xCA\xAF\xD6\xF9",     "\xB1\xBE\xB5\xD7\xD7\xA2\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xB1\xBB\xCF\xF7\xC8\xF5", "\xD2\xD1\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6", "\xB1\xBE\xB5\xD7\xD7\xA2\xB1\xBB\xCF\xF7\xC8\xF5", 1, 2.0f, 5, false },
+    { BOSS_BLIND_NEEDLE,        "\xD5\xEB",     "\xD6\xBB\xC4\xDC\xB4\xF2\xB3\xF6 1 \xCA\xD6\xC5\xC6", "\xBD\xF6\xBF\xC9\xB4\xF2\xB3\xF6", "1 \xCA\xD6\xC5\xC6", 2, 1.0f, 5, false },
+    { BOSS_BLIND_HEAD,          "\xCD\xB7\xC2\xAD",       "\xCB\xF9\xD3\xD0\xBA\xEC\xCC\xD2\xC5\xC6\xB1\xBB\xCF\xF7\xC8\xF5", "\xCB\xF9\xD3\xD0\xBA\xEC\xCC\xD2\xC5\xC6", "\xB1\xBB\xCF\xF7\xC8\xF5", 1, 2.0f, 5, false },
+    { BOSS_BLIND_TOOTH,         "\xD1\xC0\xB3\xDD",      "\xC3\xBF\xB4\xF2\xB3\xF6\xD2\xBB\xD5\xC5\xC5\xC6\xCA\xA7\xC8\xA5 $1", "\xC3\xBF\xCA\xA7\xC8\xA5 $1", "\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6", 3, 2.0f, 5, false },
+    { BOSS_BLIND_FLINT,         "\xEC\xDD\xCA\xAF",      "\xBB\xF9\xB4\xA1\xB3\xEF\xC2\xEB\xBA\xCD\xB1\xB6\xC2\xCA\xBC\xF5\xB0\xEB", "Base Chips/Mult", "\xBC\xF5\xB0\xEB", 2, 2.0f, 5, false },
+    { BOSS_BLIND_MARK,          "\xB1\xEA\xBC\xC7",       "\xC8\xCB\xCD\xB7\xC5\xC6\xB1\xB3\xC3\xE6\xB3\xAF\xC9\xCF\xB3\xE9\xC8\xA1", "\xB3\xE9\xB5\xBD\xB5\xC4\xC8\xCB\xCD\xB7\xC5\xC6", "\xB1\xB3\xC3\xE6\xB3\xAF\xC9\xCF", 2, 2.0f, 5, false },
+    { BOSS_BLIND_AMBER_ACORN,   "\xE7\xFA\xE7\xEA\xCF\xF0\xB9\xFB",    "\xB7\xAD\xD7\xAA\xB2\xA2\xCF\xB4\xC5\xC6\xCB\xF9\xD3\xD0\xD0\xA1\xB3\xF3", "Flips/shuffles", "\xCB\xF9\xD3\xD0\xD0\xA1\xB3\xF3", 8, 2.0f, 8, true },
+    { BOSS_BLIND_VERDANT_LEAF,  "\xB4\xE4\xD2\xB6",   "\xCB\xF9\xD3\xD0\xC5\xC6\xB1\xBB\xCF\xF7\xC8\xF5\xD6\xB1\xB5\xBD\xD0\xA1\xB3\xF3\xB1\xBB\xB3\xF6\xCA\xDB", "\xCB\xF9\xD3\xD0\xC5\xC6\xB1\xBB\xCF\xF7\xC8\xF5", "\xD6\xB1\xB5\xBD\xD0\xA1\xB3\xF3\xB1\xBB\xB3\xF6\xCA\xDB", 8, 2.0f, 8, true },
+    { BOSS_BLIND_VIOLET_VESSEL, "\xD7\xCF\xC2\xDE\xC0\xBC\xC8\xDD\xC6\xF7",  "\xB3\xAC\xB4\xF3\xC3\xA4\xD7\xA2", "\xB7\xC7\xB3\xA3\xB4\xF3", "\xC3\xA4\xD7\xA2", 8, 6.0f, 8, true },
+    { BOSS_BLIND_CRIMSON_HEART, "\xE7\xB3\xBA\xEC\xD6\xAE\xD0\xC4",  "\xC3\xBF\xCA\xD6\xC5\xC6\xCB\xE6\xBB\xFA\xBD\xFB\xD3\xC3\xD2\xBB\xB8\xF6\xD0\xA1\xB3\xF3", "\xCB\xE6\xBB\xFA\xD0\xA1\xB3\xF3", "\xC3\xBF\xCA\xD6\xC5\xC6\xBD\xFB\xD3\xC3", 8, 2.0f, 8, true },
+    { BOSS_BLIND_CERULEAN_BELL, "\xC7\xE0\xC1\xE5",  "\xC7\xBF\xD6\xC6\xD1\xA1\xD4\xF1 1 \xD5\xC5\xC5\xC6", "\xC7\xBF\xD6\xC6\xD1\xA1\xD4\xF1 1 \xD5\xC5\xC5\xC6", "\xD2\xD1\xD1\xA1\xD4\xF1", 8, 2.0f, 8, true }
 };
 
 struct BlindTagType g_blind_tag_types[BLIND_TAG_COUNT] = {
-    { "Uncommon Tag",     { "Shop has a free", "Uncommon Joker", "" }, 0, 0, 1 },
-    { "Rare Tag",         { "Shop has a free", "Rare Joker", "" }, 1, 0, 1 },
-    { "Negative Tag",     { "Next base edition shop", "Joker is free and", "becomes Negative" }, 2, 0, 2 },
-    { "Foil Tag",         { "Next base edition shop", "Joker is free and", "becomes Foil" }, 3, 0, 1 },
-    { "Holographic Tag",  { "Next base edition shop", "Joker is free and", "becomes Holographic" }, 0, 1, 1 },
-    { "Polychrome Tag",   { "Next base edition shop", "Joker is free and", "becomes Polychrome" }, 1, 1, 1 },
-    { "Investment Tag",   { "After defeating", "the Boss Blind,", "gain $25" }, 2, 1, 1 },
-    { "Voucher Tag",      { "Adds one Voucher", "to the next shop", "" }, 3, 1, 1 },
-    { "Boss Tag",         { "Rerolls the", "Boss Blind", "" }, 0, 2, 1 },
-    { "Standard Tag",     { "Gives a free", "Mega Standard Pack", "" }, 1, 2, 2 },
-    { "Charm Tag",        { "Gives a free", "Mega Arcana Pack", "" }, 2, 2, 1 },
-    { "Meteor Tag",       { "Gives a free", "Mega Celestial Pack", "" }, 3, 2, 2 },
-    { "Buffoon Tag",      { "Gives a free", "Mega Buffoon Pack", "" }, 4, 2, 2 },
-    { "Handy Tag",        { "Gives $1 per played", "hand this run", "" }, 1, 3, 2 },
-    { "Garbage Tag",      { "Gives $1 per unused", "discard this run", "" }, 2, 3, 2 },
-    { "Ethereal Tag",     { "Gives a free", "Spectral Pack", "" }, 3, 3, 2 },
-    { "Coupon Tag",       { "Initial cards and", "booster packs in next", "shop are free" }, 4, 0, 1 },
-    { "Double Tag",       { "Gives a copy of the", "next selected Tag", "Double Tag excluded" }, 5, 0, 1 },
-    { "Juggle Tag",       { "+3 hand size", "next round", "" }, 5, 1, 1 },
-    { "D6 Tag",           { "Rerolls in next shop", "start at $0", "" }, 5, 3, 1 },
-    { "Top-up Tag",       { "Create up to 2", "Common Jokers", "Must have room" }, 4, 1, 2 },
-    { "Speed Tag",        { "Gives $5 per skipped", "Blind this run", "" }, 0, 3, 1 },
-    { "Orbital Tag",      { "Upgrade a poker hand", "by 3 levels", "" }, 5, 2, 2 },
-    { "Economy Tag",      { "Doubles your money", "Max of $40", "" }, 4, 3, 1 }
+    { "\xBA\xB1\xBC\xFB\xB1\xEA\xC7\xA9",     { "\xC9\xCC\xB5\xEA\xD3\xD0\xD2\xBB\xB8\xF6\xC3\xE2\xB7\xD1\xB5\xC4", "\xBA\xB1\xBC\xFB\xD0\xA1\xB3\xF3", "" }, 0, 0, 1 },
+    { "\xCF\xA1\xD3\xD0\xB1\xEA\xC7\xA9",         { "\xC9\xCC\xB5\xEA\xD3\xD0\xD2\xBB\xB8\xF6\xC3\xE2\xB7\xD1\xB5\xC4", "\xCF\xA1\xD3\xD0 \xD0\xA1\xB3\xF3", "" }, 1, 0, 1 },
+    { "\xB8\xBA\xC6\xAC\xB1\xEA\xC7\xA9",     { "\xCF\xC2\xB8\xF6\xC9\xCC\xB5\xEA\xBB\xF9\xB4\xA1\xB0\xE6", "\xD0\xA1\xB3\xF3\xC3\xE2\xB7\xD1\xC7\xD2", "\xB1\xE4\xCE\xAA\xB8\xBA\xC6\xAC" }, 2, 0, 2 },
+    { "\xC9\xC1\xB2\xAD\xB1\xEA\xC7\xA9",         { "\xCF\xC2\xB8\xF6\xC9\xCC\xB5\xEA\xBB\xF9\xB4\xA1\xB0\xE6", "\xD0\xA1\xB3\xF3\xC3\xE2\xB7\xD1\xC7\xD2", "\xB1\xE4\xCE\xAA\xC9\xC1\xB2\xAD" }, 3, 0, 1 },
+    { "\xC8\xAB\xCF\xA2\xB1\xEA\xC7\xA9",  { "\xCF\xC2\xB8\xF6\xC9\xCC\xB5\xEA\xBB\xF9\xB4\xA1\xB0\xE6", "\xD0\xA1\xB3\xF3\xC3\xE2\xB7\xD1\xC7\xD2", "\xB1\xE4\xCE\xAA\xC8\xAB\xCF\xA2" }, 0, 1, 1 },
+    { "\xB6\xE0\xB2\xCA\xB1\xEA\xC7\xA9",   { "\xCF\xC2\xB8\xF6\xC9\xCC\xB5\xEA\xBB\xF9\xB4\xA1\xB0\xE6", "\xD0\xA1\xB3\xF3\xC3\xE2\xB7\xD1\xC7\xD2", "\xB1\xE4\xCE\xAA\xB6\xE0\xB2\xCA" }, 1, 1, 1 },
+    { "\xCD\xB6\xD7\xCA\xB1\xEA\xC7\xA9",   { "\xBB\xF7\xB0\xDC\xBA\xF3", "Boss \xC3\xA4\xD7\xA2,", "\xBB\xF1\xB5\xC3 $25" }, 2, 1, 1 },
+    { "\xD3\xC5\xBB\xDD\xC8\xAF\xB1\xEA\xC7\xA9",      { "\xCC\xED\xBC\xD3\xD2\xBB\xD5\xC5\xD3\xC5\xBB\xDD\xC8\xAF", "\xD6\xC1\xCF\xC2\xD2\xBB\xBC\xD2\xC9\xCC\xB5\xEA", "" }, 3, 1, 1 },
+    { "Boss \xB1\xEA\xC7\xA9",         { "\xD6\xD8\xD6\xC0", "Boss Blind", "" }, 0, 2, 1 },
+    { "\xB1\xEA\xD7\xBC\xB1\xEA\xC7\xA9",     { "\xB8\xF8\xD3\xE8\xD2\xBB\xB8\xF6\xC3\xE2\xB7\xD1", "\xBE\xDE\xD0\xCD\xB1\xEA\xD7\xBC\xB0\xFC", "" }, 1, 2, 2 },
+    { "\xF7\xC8\xC1\xA6\xB1\xEA\xC7\xA9",        { "\xB8\xF8\xD3\xE8\xD2\xBB\xB8\xF6\xC3\xE2\xB7\xD1", "\xBE\xDE\xD0\xCD\xCB\xFE\xC2\xDE\xB0\xFC", "" }, 2, 2, 1 },
+    { "\xC1\xF7\xD0\xC7\xB1\xEA\xC7\xA9",       { "\xB8\xF8\xD3\xE8\xD2\xBB\xB8\xF6\xC3\xE2\xB7\xD1", "\xBE\xDE\xD0\xCD\xCC\xEC\xBD\xE7\xB0\xFC", "" }, 3, 2, 2 },
+    { "\xD0\xA1\xB3\xF3\xB1\xEA\xC7\xA9",      { "\xB8\xF8\xD3\xE8\xD2\xBB\xB8\xF6\xC3\xE2\xB7\xD1", "\xBE\xDE\xD0\xCD\xD0\xA1\xB3\xF3\xB0\xFC", "" }, 4, 2, 2 },
+    { "\xCB\xB3\xCA\xD6\xB1\xEA\xC7\xA9",        { "\xC3\xBF\xB4\xF2\xB3\xF6\xB8\xF8\xD3\xE8 $1", "\xB1\xBE\xBE\xD6\xB5\xC4\xCA\xD6\xC5\xC6", "" }, 1, 3, 2 },
+    { "\xC0\xAC\xBB\xF8\xB1\xEA\xC7\xA9",      { "\xC3\xBF\xD5\xC5\xCE\xB4\xCA\xB9\xD3\xC3\xB5\xC4\xB8\xF8 $1", "\xB1\xBE\xBE\xD6\xC6\xFA\xC5\xC6", "" }, 2, 3, 2 },
+    { "\xBF\xD5\xC1\xE9\xB1\xEA\xC7\xA9",     { "\xB8\xF8\xD3\xE8\xD2\xBB\xB8\xF6\xC3\xE2\xB7\xD1", "\xBB\xC3\xC1\xE9\xB0\xFC", "" }, 3, 3, 2 },
+    { "\xD3\xC5\xBB\xDD\xC8\xAF\xB1\xEA\xC7\xA9",       { "\xB3\xF5\xCA\xBC\xC5\xC6\xD3\xEB", "\xBD\xD3\xCF\xC2\xC0\xB4\xB5\xC4\xB2\xB9\xB3\xE4\xB0\xFC", "\xC9\xCC\xB5\xEA\xC3\xE2\xB7\xD1" }, 4, 0, 1 },
+    { "\xCB\xAB\xB1\xB6\xB1\xEA\xC7\xA9",       { "\xB8\xF8\xD3\xE8\xD2\xBB\xD5\xC5\xB8\xB1\xB1\xBE", "\xCF\xC2\xD2\xBB\xB8\xF6\xD1\xA1\xD6\xD0\xB5\xC4\xB1\xEA\xC7\xA9", "\xB2\xBB\xBA\xAC\xCB\xAB\xB1\xB6\xB1\xEA\xC7\xA9" }, 5, 0, 1 },
+    { "\xD4\xD3\xCB\xA3\xB1\xEA\xC7\xA9",       { "+3 hand size", "\xCF\xC2\xBB\xD8\xBA\xCF", "" }, 5, 1, 1 },
+    { "D6 \xB1\xEA\xC7\xA9",           { "\xCF\xC2\xBC\xD2\xC9\xCC\xB5\xEA\xB5\xC4\xD6\xD8\xD6\xC0\xB4\xCE\xCA\xFD", "\xC6\xF0\xCA\xBC\xCE\xAA $0", "" }, 5, 3, 1 },
+    { "\xB2\xB9\xBB\xF5\xB1\xEA\xC7\xA9",       { "\xD7\xEE\xB6\xE0\xB4\xB4\xBD\xA8 2", "\xC6\xD5\xCD\xA8\xD0\xA1\xB3\xF3", "\xB1\xD8\xD0\xEB\xD3\xD0\xBF\xD5\xCE\xBB" }, 4, 1, 2 },
+    { "\xCB\xD9\xB6\xC8\xB1\xEA\xC7\xA9",        { "\xC3\xBF\xB4\xCE\xCC\xF8\xB9\xFD\xB8\xF8\xD3\xE8 $5", "\xB1\xBE\xBE\xD6\xB5\xC4\xC3\xA4\xD7\xA2", "" }, 0, 3, 1 },
+    { "\xB9\xEC\xB5\xC0\xB1\xEA\xC7\xA9",      { "\xC9\xFD\xBC\xB6\xD2\xBB\xB8\xF6\xC5\xC6\xD0\xCD", "\xCC\xE1\xC9\xFD 3 \xBC\xB6", "" }, 5, 2, 2 },
+    { "\xBE\xAD\xBC\xC3\xB1\xEA\xC7\xA9",      { "\xBD\xF0\xC7\xAE\xB7\xAD\xB1\xB6", "\xD7\xEE\xB6\xE0 $40", "" }, 4, 3, 1 }
 };
 
 char *g_poker_hand_names[GAME_POKER_HAND_COUNT] =
@@ -343,102 +343,102 @@ struct SpectralType g_spectral_types[SPECTRAL_TYPE_COUNT] = {
 struct BoosterPackType g_booster_types[BOOSTER_PACK_TYPE_COUNT][BOOSTER_PACK_SIZE_COUNT][BOOSTER_PACK_MAX_IMAGES] = {
     {
         {
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 6, "Standard Pack", { "Choose 1 of up to 3", "Playing cards to", "add to your deck" }},
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 6, "Standard Pack", { "Choose 1 of up to 3", "Playing cards to", "add to your deck" }},
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_NORMAL, 2, 2, 6, "Standard Pack", { "Choose 1 of up to 3", "Playing cards to", "add to your deck" }},
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_NORMAL, 3, 3, 6, "Standard Pack", { "Choose 1 of up to 3", "Playing cards to", "add to your deck" }}
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 6, "\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 3 \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1 1 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }},
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 6, "\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 3 \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1 1 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }},
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_NORMAL, 2, 2, 6, "\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 3 \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1 1 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }},
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_NORMAL, 3, 3, 6, "\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 3 \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1 1 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }}
         },
         {
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_JUMBO, 0, 0, 7, "Jumbo Standard Pack", { "Choose 1 of up to 5", "Playing cards to", "add to your deck" }},
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_JUMBO, 1, 1, 7, "Jumbo Standard Pack", { "Choose 1 of up to 5", "Playing cards to", "add to your deck" }},
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_JUMBO, 2, 0, 7, "Jumbo Standard Pack", { "Choose 1 of up to 5", "Playing cards to", "add to your deck" }},
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_JUMBO, 3, 1, 7, "Jumbo Standard Pack", { "Choose 1 of up to 5", "Playing cards to", "add to your deck" }}
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_JUMBO, 0, 0, 7, "\xBE\xDE\xD0\xCD\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 5 \xB8\xF6\xD6\xD0\xD1\xA1 1 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }},
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_JUMBO, 1, 1, 7, "\xBE\xDE\xD0\xCD\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 5 \xB8\xF6\xD6\xD0\xD1\xA1 1 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }},
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_JUMBO, 2, 0, 7, "\xBE\xDE\xD0\xCD\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 5 \xB8\xF6\xD6\xD0\xD1\xA1 1 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }},
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_JUMBO, 3, 1, 7, "\xBE\xDE\xD0\xCD\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 5 \xB8\xF6\xD6\xD0\xD1\xA1 1 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }}
         },
         {
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_MEGA, 0, 2, 7, "Mega Standard Pack", { "Choose 2 of up to 5", "Playing cards to", "add to your deck" }},
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_MEGA, 1, 3, 7, "Mega Standard Pack", { "Choose 2 of up to 5", "Playing cards to", "add to your deck" }},
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_MEGA, 2, 2, 7, "Mega Standard Pack", { "Choose 2 of up to 5", "Playing cards to", "add to your deck" }},
-            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_MEGA, 3, 3, 7, "Mega Standard Pack", { "Choose 2 of up to 5", "Playing cards to", "add to your deck" }}
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_MEGA, 0, 2, 7, "\xBE\xDE\xD0\xCD\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 5 \xB8\xF6\xD6\xD0\xD1\xA1 2 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }},
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_MEGA, 1, 3, 7, "\xBE\xDE\xD0\xCD\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 5 \xB8\xF6\xD6\xD0\xD1\xA1 2 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }},
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_MEGA, 2, 2, 7, "\xBE\xDE\xD0\xCD\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 5 \xB8\xF6\xD6\xD0\xD1\xA1 2 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }},
+            {BOOSTER_PACK_TYPE_STANDARD, BOOSTER_PACK_SIZE_MEGA, 3, 3, 7, "\xBE\xDE\xD0\xCD\xB1\xEA\xD7\xBC\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 5 \xB8\xF6\xD6\xD0\xD1\xA1 2 \xB8\xF6", "\xC6\xCB\xBF\xCB\xC5\xC6\xD6\xC1", "\xBC\xD3\xC8\xEB\xC4\xE3\xB5\xC4\xC5\xC6\xD7\xE9" }}
         }
     },
     {
         {
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 0, "Arcana Pack", { "Choose #51#- of up", "to #53#- #6Tarot#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 0, "Arcana Pack", { "Choose #51#- of up", "to #53#- #6Tarot#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_NORMAL, 2, 2, 0, "Arcana Pack", { "Choose #51#- of up", "to #53#- #6Tarot#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_NORMAL, 3, 3, 0, "Arcana Pack", { "Choose #51#- of up", "to #53#- #6Tarot#- cards", "to be used immediately" }}
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 0, "\xCB\xFE\xC2\xDE\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #53#- \xD5\xC5 #6\xCB\xFE\xC2\xDE#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 0, "\xCB\xFE\xC2\xDE\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #53#- \xD5\xC5 #6\xCB\xFE\xC2\xDE#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_NORMAL, 2, 2, 0, "\xCB\xFE\xC2\xDE\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #53#- \xD5\xC5 #6\xCB\xFE\xC2\xDE#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_NORMAL, 3, 3, 0, "\xCB\xFE\xC2\xDE\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #53#- \xD5\xC5 #6\xCB\xFE\xC2\xDE#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }}
         },
         {
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_JUMBO, 0, 0, 2, "Jumbo Arcana Pack", { "Choose #51#- of up", "to #55#- #6Tarot#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_JUMBO, 1, 1, 2, "Jumbo Arcana Pack", { "Choose #51#- of up", "to #55#- #6Tarot#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_JUMBO, 2, 0, 2, "Jumbo Arcana Pack", { "Choose #51#- of up", "to #55#- #6Tarot#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_JUMBO, 3, 1, 2, "Jumbo Arcana Pack", { "Choose #51#- of up", "to #55#- #6Tarot#- cards", "to be used immediately" }}
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_JUMBO, 0, 0, 2, "\xCC\xD8\xB4\xF3\xCB\xFE\xC2\xDE\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "#55#- \xD5\xC5 #6Tarot#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_JUMBO, 1, 1, 2, "\xCC\xD8\xB4\xF3\xCB\xFE\xC2\xDE\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "#55#- \xD5\xC5 #6Tarot#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_JUMBO, 2, 0, 2, "\xCC\xD8\xB4\xF3\xCB\xFE\xC2\xDE\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "#55#- \xD5\xC5 #6Tarot#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_JUMBO, 3, 1, 2, "\xCC\xD8\xB4\xF3\xCB\xFE\xC2\xDE\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "#55#- \xD5\xC5 #6Tarot#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }}
         },
         {
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_MEGA, 0, 2, 2, "Mega Arcana Pack", { "Choose #52#- of up", "to #55#- #6Tarot#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_MEGA, 1, 3, 2, "Mega Arcana Pack", { "Choose #52#- of up", "to #55#- #6Tarot#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_MEGA, 2, 2, 2, "Mega Arcana Pack", { "Choose #52#- of up", "to #55#- #6Tarot#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_MEGA, 3, 3, 2, "Mega Arcana Pack", { "Choose #52#- of up", "to #55#- #6Tarot#- cards", "to be used immediately" }}
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_MEGA, 0, 2, 2, "\xBE\xDE\xD0\xCD\xCB\xFE\xC2\xDE\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "#55#- \xD5\xC5 #6Tarot#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_MEGA, 1, 3, 2, "\xBE\xDE\xD0\xCD\xCB\xFE\xC2\xDE\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "#55#- \xD5\xC5 #6Tarot#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_MEGA, 2, 2, 2, "\xBE\xDE\xD0\xCD\xCB\xFE\xC2\xDE\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "#55#- \xD5\xC5 #6Tarot#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_ARCANA, BOOSTER_PACK_SIZE_MEGA, 3, 3, 2, "\xBE\xDE\xD0\xCD\xCB\xFE\xC2\xDE\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "#55#- \xD5\xC5 #6Tarot#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }}
         }
     },
     {
         {
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 1, "Celestial Pack", { "Choose #51#- of up", "to #53#- #7Planet#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 1, "Celestial Pack", { "Choose #51#- of up", "to #53#- #7Planet#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_NORMAL, 2, 2, 1, "Celestial Pack", { "Choose #51#- of up", "to #53#- #7Planet#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_NORMAL, 3, 3, 1, "Celestial Pack", { "Choose #51#- of up", "to #53#- #7Planet#- cards", "to be used immediately" }}
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 1, "\xCC\xEC\xBD\xE7\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xB5\xBD #53#- \xD5\xC5 #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 1, "\xCC\xEC\xBD\xE7\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xB5\xBD #53#- \xD5\xC5 #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_NORMAL, 2, 2, 1, "\xCC\xEC\xBD\xE7\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xB5\xBD #53#- \xD5\xC5 #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_NORMAL, 3, 3, 1, "\xCC\xEC\xBD\xE7\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xB5\xBD #53#- \xD5\xC5 #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }}
         },
         {
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_JUMBO, 0, 0, 3, "Jumbo Celestial Pack", { "Choose #51#- of up", "to #55#- #7Planet#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_JUMBO, 1, 1, 3, "Jumbo Celestial Pack", { "Choose #51#- of up", "to #55#- #7Planet#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_JUMBO, 2, 0, 3, "Jumbo Celestial Pack", { "Choose #51#- of up", "to #55#- #7Planet#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_JUMBO, 3, 1, 3, "Jumbo Celestial Pack", { "Choose #51#- of up", "to #55#- #7Planet#- cards", "to be used immediately" }}
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_JUMBO, 0, 0, 3, "\xB4\xF3\xD0\xCD\xCC\xEC\xCC\xE5\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #55#- #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_JUMBO, 1, 1, 3, "\xB4\xF3\xD0\xCD\xCC\xEC\xCC\xE5\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #55#- #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_JUMBO, 2, 0, 3, "\xB4\xF3\xD0\xCD\xCC\xEC\xCC\xE5\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #55#- #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_JUMBO, 3, 1, 3, "\xB4\xF3\xD0\xCD\xCC\xEC\xCC\xE5\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #55#- #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }}
         },
         {
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_MEGA, 0, 2, 3, "Mega Celestial Pack", { "Choose #52#- of up", "to #55#- #7Planet#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_MEGA, 1, 3, 3, "Mega Celestial Pack", { "Choose #52#- of up", "to #55#- #7Planet#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_MEGA, 2, 2, 3, "Mega Celestial Pack", { "Choose #52#- of up", "to #55#- #7Planet#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_MEGA, 3, 3, 3, "Mega Celestial Pack", { "Choose #52#- of up", "to #55#- #7Planet#- cards", "to be used immediately" }}
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_MEGA, 0, 2, 3, "\xBE\xDE\xD0\xCD\xCC\xEC\xBD\xE7\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "\xD6\xC1 #55#- #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_MEGA, 1, 3, 3, "\xBE\xDE\xD0\xCD\xCC\xEC\xBD\xE7\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "\xD6\xC1 #55#- #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_MEGA, 2, 2, 3, "\xBE\xDE\xD0\xCD\xCC\xEC\xBD\xE7\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "\xD6\xC1 #55#- #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_CELESTIAL, BOOSTER_PACK_SIZE_MEGA, 3, 3, 3, "\xBE\xDE\xD0\xCD\xCC\xEC\xBD\xE7\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "\xD6\xC1 #55#- #7\xD0\xD0\xD0\xC7#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }}
         }
     },
     {
         {
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 8, "Buffoon Pack", { "Choose #51#- of up", "to #52#- Joker cards", "" }},
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 8, "Buffoon Pack", { "Choose #51#- of up", "to #52#- Joker cards", "" }},
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_NORMAL, 2, 0, 8, "Buffoon Pack", { "Choose #51#- of up", "to #52#- Joker cards", "" }},
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_NORMAL, 3, 1, 8, "Buffoon Pack", { "Choose #51#- of up", "to #52#- Joker cards", "" }}
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 8, "\xD0\xA1\xB3\xF3\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #52#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }},
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 8, "\xD0\xA1\xB3\xF3\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #52#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }},
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_NORMAL, 2, 0, 8, "\xD0\xA1\xB3\xF3\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #52#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }},
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_NORMAL, 3, 1, 8, "\xD0\xA1\xB3\xF3\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #52#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }}
         },
         {
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_JUMBO, 0, 2, 8, "Jumbo Buffoon Pack", { "Choose #51#- of up", "to #54#- Joker cards", "" }},
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_JUMBO, 1, 2, 8, "Jumbo Buffoon Pack", { "Choose #51#- of up", "to #54#- Joker cards", "" }},
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_JUMBO, 2, 2, 8, "Jumbo Buffoon Pack", { "Choose #51#- of up", "to #54#- Joker cards", "" }},
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_JUMBO, 3, 2, 8, "Jumbo Buffoon Pack", { "Choose #51#- of up", "to #54#- Joker cards", "" }}
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_JUMBO, 0, 2, 8, "\xB4\xF3\xD0\xCD\xD0\xA1\xB3\xF3\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "#54#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }},
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_JUMBO, 1, 2, 8, "\xB4\xF3\xD0\xCD\xD0\xA1\xB3\xF3\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "#54#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }},
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_JUMBO, 2, 2, 8, "\xB4\xF3\xD0\xCD\xD0\xA1\xB3\xF3\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "#54#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }},
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_JUMBO, 3, 2, 8, "\xB4\xF3\xD0\xCD\xD0\xA1\xB3\xF3\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "#54#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }}
         },
         {
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_MEGA, 0, 3, 8, "Mega Buffoon Pack", { "Choose #52#- of up", "to #54#- Joker cards", "" }},
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_MEGA, 1, 3, 8, "Mega Buffoon Pack", { "Choose #52#- of up", "to #54#- Joker cards", "" }},
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_MEGA, 2, 3, 8, "Mega Buffoon Pack", { "Choose #52#- of up", "to #54#- Joker cards", "" }},
-            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_MEGA, 3, 3, 8, "Mega Buffoon Pack", { "Choose #52#- of up", "to #54#- Joker cards", "" }}
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_MEGA, 0, 3, 8, "\xBE\xDE\xD0\xCD\xD0\xA1\xB3\xF3\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "#54#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }},
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_MEGA, 1, 3, 8, "\xBE\xDE\xD0\xCD\xD0\xA1\xB3\xF3\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "#54#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }},
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_MEGA, 2, 3, 8, "\xBE\xDE\xD0\xCD\xD0\xA1\xB3\xF3\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "#54#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }},
+            {BOOSTER_PACK_TYPE_BUFFOON, BOOSTER_PACK_SIZE_MEGA, 3, 3, 8, "\xBE\xDE\xD0\xCD\xD0\xA1\xB3\xF3\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "#54#- \xD5\xC5\xD0\xA1\xB3\xF3\xC5\xC6", "" }}
         }
     },
     {
         {
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 4, "Spectral Pack", { "Choose #51#- of up", "to #52#- #3Spectral#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 4, "Spectral Pack", { "Choose #51#- of up", "to #52#- #3Spectral#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_NORMAL, 2, 0, 4, "Spectral Pack", { "Choose #51#- of up", "to #52#- #3Spectral#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_NORMAL, 3, 1, 4, "Spectral Pack", { "Choose #51#- of up", "to #52#- #3Spectral#- cards", "to be used immediately" }}
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_NORMAL, 0, 0, 4, "\xBB\xC3\xC1\xE9\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xB5\xBD #52#- \xD5\xC5 #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_NORMAL, 1, 1, 4, "\xBB\xC3\xC1\xE9\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xB5\xBD #52#- \xD5\xC5 #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_NORMAL, 2, 0, 4, "\xBB\xC3\xC1\xE9\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xB5\xBD #52#- \xD5\xC5 #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_NORMAL, 3, 1, 4, "\xBB\xC3\xC1\xE9\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xB5\xBD #52#- \xD5\xC5 #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }}
         },
         {
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_JUMBO, 0, 2, 4, "Jumbo Spectral Pack", { "Choose #51#- of up", "to #54#- #3Spectral#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_JUMBO, 1, 2, 4, "Jumbo Spectral Pack", { "Choose #51#- of up", "to #54#- #3Spectral#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_JUMBO, 2, 2, 4, "Jumbo Spectral Pack", { "Choose #51#- of up", "to #54#- #3Spectral#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_JUMBO, 3, 2, 4, "Jumbo Spectral Pack", { "Choose #51#- of up", "to #54#- #3Spectral#- cards", "to be used immediately" }}
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_JUMBO, 0, 2, 4, "\xCC\xD8\xB4\xF3\xBB\xC3\xC1\xE9\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #54#- #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_JUMBO, 1, 2, 4, "\xCC\xD8\xB4\xF3\xBB\xC3\xC1\xE9\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #54#- #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_JUMBO, 2, 2, 4, "\xCC\xD8\xB4\xF3\xBB\xC3\xC1\xE9\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #54#- #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_JUMBO, 3, 2, 4, "\xCC\xD8\xB4\xF3\xBB\xC3\xC1\xE9\xB0\xFC", { "\xB4\xD3\xD7\xEE\xB6\xE0 #51#- \xB8\xF6\xD6\xD0\xD1\xA1\xD4\xF1", "\xD6\xC1 #54#- #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }}
         },
         {
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_MEGA, 0, 3, 4, "Mega Spectral Pack", { "Choose #52#- of up", "to #54#- #3Spectral#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_MEGA, 1, 3, 4, "Mega Spectral Pack", { "Choose #52#- of up", "to #54#- #3Spectral#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_MEGA, 2, 3, 4, "Mega Spectral Pack", { "Choose #52#- of up", "to #54#- #3Spectral#- cards", "to be used immediately" }},
-            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_MEGA, 3, 3, 4, "Mega Spectral Pack", { "Choose #52#- of up", "to #54#- #3Spectral#- cards", "to be used immediately" }}
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_MEGA, 0, 3, 4, "\xBE\xDE\xD0\xCD\xBB\xC3\xC1\xE9\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "\xD6\xC1 #54#- #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_MEGA, 1, 3, 4, "\xBE\xDE\xD0\xCD\xBB\xC3\xC1\xE9\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "\xD6\xC1 #54#- #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_MEGA, 2, 3, 4, "\xBE\xDE\xD0\xCD\xBB\xC3\xC1\xE9\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "\xD6\xC1 #54#- #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }},
+            {BOOSTER_PACK_TYPE_SPECTRAL, BOOSTER_PACK_SIZE_MEGA, 3, 3, 4, "\xBE\xDE\xD0\xCD\xBB\xC3\xC1\xE9\xB0\xFC", { "\xD7\xEE\xB6\xE0\xD1\xA1\xD4\xF1 #52#- \xD5\xC5", "\xD6\xC1 #54#- #3\xBB\xC3\xC1\xE9#- \xC5\xC6", "\xC1\xA2\xBC\xB4\xCA\xB9\xD3\xC3" }}
         }
     }
 };
@@ -455,15 +455,15 @@ double g_booster_packs_weights[BOOSTER_PACK_TYPE_COUNT][BOOSTER_PACK_SIZE_COUNT]
 double g_booster_packs_weights_total = 0.0;
 
 const char *g_enhancement_names[CARD_ENHANCEMENT_COUNT] = {
-    "None",
-    "Bonus Card",
-    "Mult Card",
-    "Wild Card",
-    "Glass Card",
-    "Steel Card",
-    "Stone Card",
-    "Gold Card",
-    "Lucky Card"
+    "\xCE\xDE",
+    "\xBD\xB1\xC0\xF8\xC5\xC6",
+    "\xB1\xB6\xC2\xCA\xC5\xC6",
+    "\xCD\xF2\xC4\xDC\xC5\xC6",
+    "\xB2\xA3\xC1\xA7\xC5\xC6",
+    "\xB8\xD6\xCC\xFA\xC5\xC6",
+    "\xCA\xAF\xCD\xB7\xC5\xC6",
+    "\xBB\xC6\xBD\xF0\xC5\xC6",
+    "\xD0\xD2\xD4\xCB\xC5\xC6"
 };
 
 const char *g_enhancement_hint[CARD_ENHANCEMENT_COUNT] = {
@@ -479,11 +479,11 @@ const char *g_enhancement_hint[CARD_ENHANCEMENT_COUNT] = {
 };
 
 const char *g_edition_names[CARD_EDITION_COUNT] = {
-    "Standard",
-    "Foil",
-    "Holographic",
-    "Polychrome",
-    "Negative"
+    "\xB1\xEA\xD7\xBC",
+    "\xC9\xC1\xB2\xAD",
+    "\xC8\xAB\xCF\xA2",
+    "\xB6\xE0\xB2\xCA",
+    "\xB8\xBA\xC6\xAC"
 };
 
 const char *g_edition_hint[CARD_EDITION_COUNT] = {
@@ -587,9 +587,9 @@ static int game_get_next_blind_tag()
     for (int i = 0; i < BLIND_TAG_COUNT; i++)
     {
         if (g_game_state.ante < g_blind_tag_types[i].min_ante) continue;
-        if (strcmp(g_blind_tag_types[i].name, "Speed Tag") &&
-            strcmp(g_blind_tag_types[i].name, "Economy Tag") &&
-            strcmp(g_blind_tag_types[i].name, "Boss Tag"))
+        if (strcmp(g_blind_tag_types[i].name, "\xCB\xD9\xB6\xC8\xB1\xEA\xC7\xA9") &&
+            strcmp(g_blind_tag_types[i].name, "\xBE\xAD\xBC\xC3\xB1\xEA\xC7\xA9") &&
+            strcmp(g_blind_tag_types[i].name, "Boss \xB1\xEA\xC7\xA9"))
         {
             continue;
         }
@@ -610,15 +610,15 @@ static void game_apply_skip_tag(int tag_type)
     if (tag_type < 0 || tag_type >= BLIND_TAG_COUNT) return;
 
     g_game_state.skipped_blinds++;
-    if (!strcmp(g_blind_tag_types[tag_type].name, "Speed Tag"))
+    if (!strcmp(g_blind_tag_types[tag_type].name, "\xCB\xD9\xB6\xC8\xB1\xEA\xC7\xA9"))
     {
         g_game_state.wealth += g_game_state.skipped_blinds * 5;
     }
-    else if (!strcmp(g_blind_tag_types[tag_type].name, "Economy Tag"))
+    else if (!strcmp(g_blind_tag_types[tag_type].name, "\xBE\xAD\xBC\xC3\xB1\xEA\xC7\xA9"))
     {
         g_game_state.wealth += MIN(g_game_state.wealth, 40);
     }
-    else if (!strcmp(g_blind_tag_types[tag_type].name, "Boss Tag"))
+    else if (!strcmp(g_blind_tag_types[tag_type].name, "Boss \xB1\xEA\xC7\xA9"))
     {
         game_select_new_boss_blind();
     }
@@ -689,23 +689,23 @@ void game_set_card_name(struct Card *card, char *name)
 
     if (card->enhancement == CARD_ENHANCEMENT_STONE)
     {
-        strcpy(name, "Stone Card");
+        strcpy(name, "\xCA\xAF\xCD\xB7\xC5\xC6");
         return;
     }
 
     switch (card->rank)
     {
         case CARD_RANK_JACK:
-            strcpy(rank, "Jack");
+            strcpy(rank, "J");
             break;
         case CARD_RANK_QUEEN:
-            strcpy(rank, "Queen");
+            strcpy(rank, "Q");
             break;
         case CARD_RANK_KING:
-            strcpy(rank, "King");
+            strcpy(rank, "K");
             break;
         case CARD_RANK_ACE:
-            strcpy(rank, "Ace");
+            strcpy(rank, "A");
             break;
         default:
             sprintf(rank, "%d", card->rank + 2);
@@ -716,16 +716,16 @@ void game_set_card_name(struct Card *card, char *name)
     switch (card->suit)
     {
         case CARD_SUIT_HEARTS:
-            strcpy(suit, "Hearts");
+            strcpy(suit, "\xBA\xEC\xCC\xD2");
             break;
         case CARD_SUIT_DIAMONDS:
-            strcpy(suit, "Diamonds");
+            strcpy(suit, "\xB7\xBD\xBF\xE9");
             break;
         case CARD_SUIT_CLUBS:
-            strcpy(suit, "Clubs");
+            strcpy(suit, "\xC3\xB7\xBB\xA8");
             break;
         case CARD_SUIT_SPADES:
-            strcpy(suit, "Spades");
+            strcpy(suit, "\xBA\xDA\xCC\xD2");
             break;
     }
 
@@ -1862,21 +1862,21 @@ bool game_init_load_file_values()
                 int value = atoi(buffer);
                 g_settings.hand_size = CLAMP(value, 1, 100);
             }
-            else if (!strcmp(buffer, "hands"))
+            else if (!strcmp(buffer, "\xCA\xD6\xC5\xC6"))
             {
                 token_type = ini_read_token(buffer, 128);
                 if (token_type != INI_TOKEN_VALUE) return false;
                 int value = atoi(buffer);
                 g_settings.hands = CLAMP(value, 1, 100);
             }
-            else if (!strcmp(buffer, "discards"))
+            else if (!strcmp(buffer, "\xC6\xFA\xC5\xC6"))
             {
                 token_type = ini_read_token(buffer, 128);
                 if (token_type != INI_TOKEN_VALUE) return false;
                 int value = atoi(buffer);
                 g_settings.discards = CLAMP(value, 1, 100);
             }
-            else if (!strcmp(buffer, "wealth"))
+            else if (!strcmp(buffer, "\xB2\xC6\xB8\xBB"))
             {
                 token_type = ini_read_token(buffer, 128);
                 if (token_type != INI_TOKEN_VALUE) return false;
@@ -1911,7 +1911,7 @@ bool game_init_load_file_values()
                 int value = atoi(buffer);
                 g_settings.shop_booster_slots = CLAMP(value, 0, MAX_ITEM_TYPES - 1);
             }
-            else if (!strcmp(buffer, "audio"))
+            else if (!strcmp(buffer, "\xD2\xF4\xC6\xB5"))
             {
                 token_type = ini_read_token(buffer, 128);
                 if (token_type != INI_TOKEN_VALUE) return false;
@@ -1942,7 +1942,7 @@ bool game_init_load_file_values()
                 int value = atoi(buffer);
                 g_settings.ante_score_scaling = CLAMP(value, 1, 3);
             }
-            else if (!strcmp(buffer, "speed"))
+            else if (!strcmp(buffer, "\xCB\xD9\xB6\xC8"))
             {
                 token_type = ini_read_token(buffer, 128);
                 if (token_type != INI_TOKEN_VALUE) return false;
