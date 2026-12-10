@@ -1,0 +1,27 @@
+name: Build PSP EBOOT
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+    steps:
+      - name: Install build dependencies
+        run: |
+          psp-pacman -S --noconfirm libzip vorbis liblzma stb mbedtls 2>/dev/null \
+            || psp-pacman -S --noconfirm libzip vorbis liblzma stb 2>/dev/null \
+            || true
+          echo "--- installed ---"
+          psp-pacman -Q 2>/dev/null | grep -Ei 'zip|vorbis|lzma|stb|mbed' || true
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make -j4
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: EBOOT
+          path: EBOOT.PBP
