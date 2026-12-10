@@ -127,217 +127,217 @@ char *g_poker_hand_names[GAME_POKER_HAND_COUNT] =
 };
 
 struct JokerType g_joker_types[JOKER_TYPE_COUNT] = {
-    { JOKER_TYPE_JOKER            ,"Joker",                 2, JOKER_RARITY_COMMON,   true , 0, 0, { "#2+4#- Mult", "", "", "", "", ""}},
-    { JOKER_TYPE_GREEDY_JOKER     ,"Greedy Joker",          5, JOKER_RARITY_COMMON,   true , 6, 1, { "Played cards with #5Diamond#-", "suit give #2+3#- Mult", "when scored", "", "", ""}},
-    { JOKER_TYPE_LUSTY_JOKER      ,"Lusty Joker",           5, JOKER_RARITY_COMMON,   true , 7, 1, { "Played cards with #3Heart#-", "suit give #2+3#- Mult", "when scored", "", "", ""}},
-    { JOKER_TYPE_WRATHFUL_JOKER   ,"Wrathful Joker",        5, JOKER_RARITY_COMMON,   true , 8, 1, { "Played cards with Spade", "suit give #2+3#- Mult", "when scored", "", "", ""}},
-    { JOKER_TYPE_GLUTTONOUS_JOKER ,"Gluttonous Joker",      5, JOKER_RARITY_COMMON,   true , 9, 1, { "Played cards with Club", "suit give #2+3#- Mult", "when scored", "", "", ""}},
-    { JOKER_TYPE_JOLLY_JOKER      ,"Jolly Joker",           3, JOKER_RARITY_COMMON,   true , 2, 0, { "#2+8#- Mult if played", "hand contains a #5Pair#-", "", "", "", ""}},
-    { JOKER_TYPE_ZANY_JOKER       ,"Zany Joker",            4, JOKER_RARITY_COMMON,   true , 3, 0, { "#2+12#- Mult if played", "hand contains a", "#5Three of a Kind#-", "", "", ""}},
-    { JOKER_TYPE_MAD_JOKER        ,"Mad Joker",             4, JOKER_RARITY_COMMON,   true , 4, 0, { "#2+10#- Mult if played", "hand contains a", "#5Two Pair#-", "", "", ""}},
-    { JOKER_TYPE_CRAZY_JOKER      ,"Crazy Joker",           4, JOKER_RARITY_COMMON,   true , 5, 0, { "#2+12#- Mult if played", "hand contains a", "#5Straight#-", "", "", ""}},
-    { JOKER_TYPE_DROLL_JOKER      ,"Droll Joker",           4, JOKER_RARITY_COMMON,   true , 6, 0, { "#2+10#- Mult if played", "hand contains a #5Flush#-", "", "", "", ""}},
-    { JOKER_TYPE_SLY_JOKER        ,"Sly Joker",             3, JOKER_RARITY_COMMON,   true , 0, 14,{ "#3+50#- Chips if played", "hand contains a #5Pair#-", "", "", "", ""}},
-    { JOKER_TYPE_WILY_JOKER       ,"Wily Joker",            4, JOKER_RARITY_COMMON,   true , 1, 14,{ "#3+100#- Chips if played", "hand contains a", "#5Three of a Kind#-", "", "", ""}},
-    { JOKER_TYPE_CLEVER_JOKER     ,"Clever Joker",          4, JOKER_RARITY_COMMON,   true , 2, 14,{ "#3+80#- Chips if played", "hand contains a", "#5Two Pair#-", "", "", ""}},
-    { JOKER_TYPE_DEVIOUS_JOKER    ,"Devious Joker",         4, JOKER_RARITY_COMMON,   true , 3, 14,{ "#3+100#- Chips if played", "hand contains a", "#5Straight#-", "", "", ""}},
-    { JOKER_TYPE_CRAFTY_JOKER     ,"Crafty Joker",          4, JOKER_RARITY_COMMON,   true , 4, 14,{ "#3+80#- Chips if played", "hand contains a #5Flush#-", "", "", "", ""}},
-    { JOKER_TYPE_HALF_JOKER       ,"Half Joker",            5, JOKER_RARITY_COMMON,   true , 7, 0, { "#2+20#- Mult if played", " hand contains #53#- or", "fewer cards", "", "", ""}},
-    { JOKER_TYPE_JOKER_STENCIL    ,"Joker Stencil",         8, JOKER_RARITY_UNCOMMON, true , 2, 5, { "#1#cx1#- Mult for each", "empty #5Joker#- slot.", "Joker Stencil included", "", "(Currently #1#cx#j#-)", ""}},
-    { JOKER_TYPE_FOUR_FINGERS     ,"Four Fingers",          7, JOKER_RARITY_UNCOMMON, false, 6, 6, { "All #5Flushes#- and #5Straights#-", "can be made with 4 cards", "", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_MIME             ,"Mime",                  5, JOKER_RARITY_UNCOMMON, true , 4, 1, { "Retrigger all card", "#5held in hand#- abilities", "", "", "", ""}},
-    { JOKER_TYPE_CREDIT_CARD      ,"Credit Card",           1, JOKER_RARITY_COMMON,   true , 5, 1, { "Go up to #2-$20#- in debt", "", "", "", "", ""}},
-    { JOKER_TYPE_CEREMONIAL_DAGGER,"Ceremonial Dagger",     6, JOKER_RARITY_UNCOMMON, true , 5, 5, { "When #5Blind#- is selected,", "destroy Joker to the", "right and permanently", "add #5double#- its", "sell value to this #2Mult#-", "(Currently #2+#j#- Mult)"}},
-    { JOKER_TYPE_BANNER           ,"Banner",                5, JOKER_RARITY_COMMON,   true , 1, 2, { "#3+30#- Chips for each", "remaining #5discard#-", "", "", "", ""}},
-    { JOKER_TYPE_MYSTIC_SUMMIT    ,"Mystic Summit",         5, JOKER_RARITY_COMMON,   true , 2, 2, { "#2+15#- Mult when", "#50#- discards remaining", "", "", "", ""}},
-    { JOKER_TYPE_MARBLE_JOKER     ,"Marble Joker",          6, JOKER_RARITY_UNCOMMON, true , 3, 2, { "Adds one #5Stone#- card", "to the deck when", "#5Blind#- is selected", "", "", ""}},
-    { JOKER_TYPE_LOYALTY_CARD     ,"Loyalty Card",          5, JOKER_RARITY_UNCOMMON, false, 4, 2, { "#c#1x4#- Mult every", "#56#- hands played", "", "#j remaining", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_8_BALL           ,"8 Ball",                5, JOKER_RARITY_COMMON,   false, 0, 5, { "#41 in 4#- chance for each", "played #58#- to create", "a #6Tarot#- card when scored", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_MISPRINT         ,"Misprint",              4, JOKER_RARITY_COMMON,   true , 6, 2, { "#2+0-23#- Mult", "", "", "", "", ""}},
-    { JOKER_TYPE_DUSK             ,"Dusk",                  5, JOKER_RARITY_UNCOMMON, true , 4, 7, { "Retrigger all played", "cards in #5final#-", "#5hand#- of the round", "", "", ""}},
-    { JOKER_TYPE_RAISED_FIST      ,"Raised Fist",           5, JOKER_RARITY_COMMON,   true , 8, 2, { "Adds #5double#- the rank", "of #5lowest#- ranked", "card held in hand", "to Mult", "", ""}},
-    { JOKER_TYPE_CHAOS_THE_CLOWN  ,"Chaos The Clown",       4, JOKER_RARITY_COMMON,   true , 1, 0, { "#51#- free #4Reroll#- per shop", "", "", "", "", ""}},
-    { JOKER_TYPE_FIBONACCI        ,"Fibonacci",             8, JOKER_RARITY_UNCOMMON, true , 1, 5, { "Each played #5Ace#-, #52#-, #53#-,", "#55#-, or #58#- gives", "#2+8#- Mult when scored", "", "", ""}},
-    { JOKER_TYPE_STEEL_JOKER      ,"Steel Joker",           7, JOKER_RARITY_UNCOMMON, false, 7, 2, { "Gives #c#1x0.2#- Mult for each", "#5Steel Card#- in your", "#5full deck#-", "(Currently #c#1x#j#- Mult)", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_SCARY_FACE       ,"Scary Face",            4, JOKER_RARITY_COMMON,   true , 2, 3, { "Played #5face#- cards give", " #3+30#- Chips when scored", "", "", "", ""}},
-    { JOKER_TYPE_ABSTRACT_JOKER   ,"Abstract Joker",        4, JOKER_RARITY_COMMON,   true , 3, 3, { "#2+3#- Mult for each", "Joker card", "(Currently #2+#j#- Mult)", "", "", ""}},
-    { JOKER_TYPE_DELAYED_GRAT     ,"Delayed Gratification", 4, JOKER_RARITY_COMMON,   false, 4, 3, { "Earn #5$2#- per #5discard#-", "if no discards are used", "by end of the round", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_HACK             ,"Hack",                  6, JOKER_RARITY_UNCOMMON, true,  5, 2, { "Retrigger each played", "#52#-, #53#-, #54#-, or #55#-", "", "", "", ""}},
-    { JOKER_TYPE_PAREIDOLIA       ,"Pareidolia",            5, JOKER_RARITY_UNCOMMON, true , 6, 3, { "All cards are considered", "#5face#- cards", "", "", "", ""}},
-    { JOKER_TYPE_GROS_MICHEL      ,"Gros Michel",           5, JOKER_RARITY_COMMON,   true , 7, 6, { "#2+15#- Mult", "#41 in 6#- chance this", "is destroyed at", "the end of round.", "", ""}},
-    { JOKER_TYPE_EVEN_STEVEN      ,"Even Steven",           4, JOKER_RARITY_COMMON,   true , 8, 3, { "Played cards with", "#5even#- rank give", "#2+4#- Mult when scored", "", "", ""}},
-    { JOKER_TYPE_ODD_TODD         ,"Odd Todd",              4, JOKER_RARITY_COMMON,   true , 9, 3, { "Played cards with", "#5odd#- rank give", "#3+31#- Chips when scored", "", "", ""}},
-    { JOKER_TYPE_SCHOLAR          ,"Scholar",               4, JOKER_RARITY_COMMON,   true , 0, 4, { "Played #5Aces#- give", "#3+20#- Chips and", "#2+4#- Mult when scored", "", "", ""}},
-    { JOKER_TYPE_BUSINESS_CARD    ,"Business Card",         4, JOKER_RARITY_COMMON,   true , 1, 4, { "Played #5face#- cards have", " a #41 in 2#- chance", "to give #5$2#- when scored", "", "", ""}},
-    { JOKER_TYPE_SUPERNOVA        ,"Supernova",             5, JOKER_RARITY_COMMON,   true , 2, 4, { "Adds the number of times", "#5poker hand#- has been", "played this run to Mult", "", "", ""}},
-    { JOKER_TYPE_RIDE_THE_BUS     ,"Ride The Bus",          6, JOKER_RARITY_COMMON,   true,  1, 6, { "This Joker gains", "#2+1#- Mult per #5consecutive#-", "hand played without", "a scoring #5face#- card", "(Currently #2+#j#- Mult)", ""}},
-    { JOKER_TYPE_SPACE_JOKER      ,"Space Joker",           5, JOKER_RARITY_UNCOMMON, true , 3, 5, { "#41 in 4#- chance to", "upgrade level of", "played #5poker hand#-", "", "", ""}},
-    { JOKER_TYPE_EGG              ,"Egg",                   4, JOKER_RARITY_COMMON,   false, 0, 10,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_BURGLAR          ,"Burglar",               6, JOKER_RARITY_UNCOMMON, true , 1, 10,{ "When #5Blind#- is selected,", " gain #3+3#- Hands and", "lose #5all discards#-", "", "", ""}},
-    { JOKER_TYPE_BLACKBOARD       ,"Blackboard",            6, JOKER_RARITY_UNCOMMON, false, 2, 10,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_RUNNER           ,"Runner",                5, JOKER_RARITY_COMMON,   false, 3, 10,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_ICE_CREAM        ,"Ice Cream",             5, JOKER_RARITY_COMMON,   true , 4, 10,{ "#3+#j#- Chips", "#3-5#- Chips for", "every hand played", "", "", ""}},
-    { JOKER_TYPE_DNA              ,"DNA",                   8, JOKER_RARITY_RARE,     true , 5, 10,{ "If #5first hand#- of round has", "only #51#- card, add a", "permanent copy to deck", "and draw it to #5hand#-", "", ""}},
-    { JOKER_TYPE_SPLASH           ,"Splash",                3, JOKER_RARITY_COMMON,   true , 6, 10,{ "Every #5played card#-", "counts in scoring", "", "", "", ""}},
-    { JOKER_TYPE_BLUE_JOKER       ,"Blue Joker",            5, JOKER_RARITY_COMMON,   true,  7, 10,{ "#3+2#- Chips for each", "remaining card in #5deck#-", "", "(Currently #3+#j#- Chips)", "", ""}},
-    { JOKER_TYPE_SIXTH_SENSE      ,"Sixth Sense",           6, JOKER_RARITY_UNCOMMON, false, 8, 10,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_CONSTELLATION    ,"Constellation",         6, JOKER_RARITY_UNCOMMON, false, 9, 10,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_HIKER            ,"Hiker",                 5, JOKER_RARITY_UNCOMMON, true,  0, 11,{ "Every played #5card#-", "permanently gains", "#2+5#- Chips when scored", "", "", ""}},
-    { JOKER_TYPE_FACELESS_JOKER   ,"Faceless Joker",        4, JOKER_RARITY_COMMON,   true , 1, 11,{ "Earn #5$5#- if #53#- or more", "#5face cards#- are", "discarded at", "the same time", "", ""}},
-    { JOKER_TYPE_GREEN_JOKER      ,"Green Joker",           4, JOKER_RARITY_COMMON,   true , 2, 11,{ "#2+1#- Mult per hand played", "#2-1#- Mult per discard", "(Currently #2+#j#- Mult)", "", "", ""}},
-    { JOKER_TYPE_SUPERPOSITION    ,"Superposition",         4, JOKER_RARITY_COMMON,   true , 3, 11,{ "Create a #6Tarot#- card", "if poker hand contains", "an #5Ace#- and a #5Straight#-", "", "", ""}},
-    { JOKER_TYPE_TO_DO_LIST       ,"To Do List",            4, JOKER_RARITY_COMMON,   true , 4, 11,{ "Earn #5$4#- if", " poker hand is a", "#5#j#-", "", "(poker hand changes", "at end of round)"}},
-    { JOKER_TYPE_CAVENDISH        ,"Cavendish",             4, JOKER_RARITY_COMMON,   true , 5, 11,{ "#c#1x3#- Mult", "#41 in 1000#- chance this", "card is destroyed", "at the end of round", "", ""}},
-    { JOKER_TYPE_CARD_SHARP       ,"Card Sharp",            6, JOKER_RARITY_UNCOMMON, false, 6, 11,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_RED_CARD         ,"Red Card",              5, JOKER_RARITY_COMMON,   false, 7, 11,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_MADNESS          ,"Madness",               7, JOKER_RARITY_UNCOMMON, false, 8, 11,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_SQUARE_JOKER     ,"Square Joker",          4, JOKER_RARITY_COMMON,   false, 9, 11,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_SEANCE           ,"Seance",                6, JOKER_RARITY_UNCOMMON, false, 0, 12,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_RIFF_RAFF        ,"Riff Raff",             6, JOKER_RARITY_COMMON,   true , 1, 12,{ "When #5Blind#- is selected,", " create #52#- #3Common#- #5Jokers#-", "", "", "", ""}},
-    { JOKER_TYPE_VAMPIRE          ,"Vampire",               7, JOKER_RARITY_UNCOMMON, false, 2, 12,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_SHORTCUT         ,"Shortcut",              7, JOKER_RARITY_UNCOMMON, false, 3, 12,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_HOLOGRAM         ,"Hologram",              7, JOKER_RARITY_UNCOMMON, false, 4, 12,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_VAGABOND         ,"Vagabond",              8, JOKER_RARITY_RARE,     true , 5, 12,{ "Create a #6Tarot#- card", "if hand is played", "with #5$4#- or less", "", "", ""}},
-    { JOKER_TYPE_BARON            ,"Baron",                 8, JOKER_RARITY_RARE,     true , 6, 12,{ "Each #5King#- held", "in hand gives", "#c#1x1.5#- Mult", "", "", ""}},
-    { JOKER_TYPE_CLOUD_9          ,"Cloud 9",               7, JOKER_RARITY_UNCOMMON, false, 7, 12,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_ROCKET           ,"Rocket",                6, JOKER_RARITY_UNCOMMON, true , 8, 12,{ "Earn #5$#j#- at end", "of round. Payout", "increases by #5$2#-", "when #5Boss Blind#-", "is defeated", ""}},
-    { JOKER_TYPE_OBELISK          ,"Obelisk",               8, JOKER_RARITY_RARE,     false, 9, 12,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_MIDAS_MASK       ,"Midas Mask",            7, JOKER_RARITY_UNCOMMON, true , 0, 13,{ "All played #5face#- cards", "become #5Gold#- cards", "when scored", "", "", ""}},
-    { JOKER_TYPE_LUCHADOR         ,"Luchador",              5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_PHOTOGRAPH       ,"Photograph",            5, JOKER_RARITY_COMMON,   true , 2, 13,{ "First played #5face#-", "card gives #c#1x2#- Mult", "when scored", "", "", ""}},
-    { JOKER_TYPE_GIFT_CARD        ,"Gift Card",             6, JOKER_RARITY_UNCOMMON, false, 3, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_TURTLE_BEAN      ,"Turtle Bean",           6, JOKER_RARITY_UNCOMMON, false, 4, 13,{ "#5+5#- hand size,", "reduces by #21#-", "each round", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_EROSION          ,"Erosion",               6, JOKER_RARITY_UNCOMMON, false, 5, 13,{ "#2+4#- Mult for each", "card below", "#5[the deck's starting size]#-", "in your full deck", "(Currently #2+#j#- Mult)", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_RESERVED_PARKING ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_MAIL_IN_REBATE   ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_TO_THE_MOON      ,"To the Moon",           5, JOKER_RARITY_UNCOMMON, true , 8, 13,{ "Earn an extra #5$1#-", "of interest for", "every #5$5#- you have", "at end of round", "", ""}},
-    { JOKER_TYPE_HALLUCINATION    ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_FORTUNE_TELLER   ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_JUGGLER          ,"Juggler",               4, JOKER_RARITY_COMMON,   true , 0,  1,{ "#5+1#- hand size", "", "", "", "", ""}},
-    { JOKER_TYPE_DRUNKARD         ,"Drunkard",              4, JOKER_RARITY_COMMON,   true , 1,  1,{ "#2+1#- discard", "each round", "", "", "", ""}},
-    { JOKER_TYPE_STONE_JOKER      ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_GOLDEN_JOKER     ,"Golden Joker",          6, JOKER_RARITY_COMMON,   true,  9,  2,{ "Earn #5$4#-", "at end of round", "", "", "", ""}},
-    { JOKER_TYPE_LUCKY_CAT        ,"Lucky Cat",             6, JOKER_RARITY_UNCOMMON, false, 5, 14,{ "This Joker gains", "#c#1x0.25#- Mult every time", "a #5Lucky#- card", "#4successfully#- triggers", "(Currently #c#1x#j#- Mult)", ""}},
-    { JOKER_TYPE_BASEBALL_CARD    ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_BULL             ,"Bull",                  6, JOKER_RARITY_UNCOMMON, true , 7, 14,{ "#3+2#- Chips for each", "#5$1#- you have", "(Currently #3+#j#- Chips)", "", "", ""}},
-    { JOKER_TYPE_DIET_COLA        ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_TRADING_CARD     ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_FLASH_CARD       ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_POPCORN          ,"Popcorn",               5, JOKER_RARITY_COMMON,   true , 1, 15,{ "#2+#j#- Mult", "#2-4#- Mult per", "round played", "", "", ""}},
-    { JOKER_TYPE_SPARE_TROUSERS   ,"Spare Trousers",        6, JOKER_RARITY_UNCOMMON, true , 4, 15,{ "This Joker gains", "#2+2#- Mult if played hand", "contains a #5Two Pair#-", "(Currently #2+#j#- Mult)", "", ""}},
-    { JOKER_TYPE_ANCIENT_JOKER    ,"Ancient Joker",         8, JOKER_RARITY_RARE,     true , 7, 15,{ "Each played card with", "#5#j#- gives", "#c#1x1.5#- Mult when scored", "", "(suit changes at", "end of round)"}},
-    { JOKER_TYPE_RAMEN            ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_WALKIE_TALKIE    ,"Walkie Talkie",         4, JOKER_RARITY_COMMON,   true , 8, 15,{ "Each played #510#- or #54#-", "gives #3+10#- Chips and", "#2+4#- Mult when scored", "", "", ""}},
-    { JOKER_TYPE_SELTZER          ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_CASTLE           ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_SMILEY_FACE      ,"Smiley Face",           4, JOKER_RARITY_COMMON,   true,  6, 15,{ "Played #5face#- cards", "give #2+5#- Mult", "when scored", "", "", ""}},
-    { JOKER_TYPE_CAMPFIRE         ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_GOLDEN_TICKET    ,"Golden Ticket",         5, JOKER_RARITY_COMMON,   false, 5,  3,{ "Played #5Gold#- cards", "earn #5$4#- when scored", "", "", "", ""}},
-    { JOKER_TYPE_MR_BONES         ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_ACROBAT          ,"Acrobat",               6, JOKER_RARITY_UNCOMMON, true,  2,  1,{ "#1#cx3#- Mult on", "#5final hand#-", "of round", "", "", ""}},
-    { JOKER_TYPE_SOCK_AND_BUSKIN  ,"Sock and Buskin",       6, JOKER_RARITY_UNCOMMON, true,  3,  1,{ "Retrigger all played", "#5face#- cards", "", "", "", ""}},
-    { JOKER_TYPE_SWASHBUCKLER     ,"Swashbuckler",          4, JOKER_RARITY_COMMON,   true,  9,  5,{ "Adds the sell value", "of all other owned", "#5Jokers#- to Mult", "", "(Currently #2+#j#- Mult)", ""}},
-    { JOKER_TYPE_TROUBADOUR       ,"Troubador",             6, JOKER_RARITY_UNCOMMON, true,  0,  2,{ "#5+2#- hand size,", "#3-1#- hand per round", "", "", "", ""}},
-    { JOKER_TYPE_CERTIFICATE      ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_SMEARED_JOKER    ,"Smeared Joker",         7, JOKER_RARITY_UNCOMMON, true , 4,  6,{ "#5Hearts#- and #5Diamonds#-", "count as the same suit,", "#5Spades#- and #5Clubs#-", "count as the same suit", "", ""}},
-    { JOKER_TYPE_THROWBACK        ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_HANGING_CHAD     ,"Hanging Chad",          4, JOKER_RARITY_COMMON  , true , 9,  6,{ "Retrigger #5first#- played", "card used in scoring", "#52#- additional times", "", "", ""}},
-    { JOKER_TYPE_ROUGH_GEM        ,"Rough Gem",             7, JOKER_RARITY_UNCOMMON, true , 9,  7,{ "Played cards with", "#5Diamond#- suit earn", "#5$1#- when scored ", "", "", ""}},
-    { JOKER_TYPE_BLOODSTONE       ,"Bloodstone",            7, JOKER_RARITY_UNCOMMON, true , 0,  8,{ "#41 in 2#- chance for", "played cards with", "#5Heart#- suit to give", "#1#cx1.5#- Mult when scored", "", ""}},
-    { JOKER_TYPE_ARROWHEAD        ,"Arrowhead",             7, JOKER_RARITY_UNCOMMON, true , 1,  8,{ "Played cards with", "#5Spade#- suit give", "#3+50#- Chips when scored", "", "", ""}},
-    { JOKER_TYPE_ONYX_AGATE       ,"Onyx Agate",            7, JOKER_RARITY_UNCOMMON, true , 2,  8,{ "Played cards with", "#5Club#- suit give", "#2+7#- Mult when scored", "", "", ""}},
-    { JOKER_TYPE_GLASS_JOKER      ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_SHOWMAN          ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_FLOWERPOT        ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_BLUEPRINT        ,"Blueprint",            10, JOKER_RARITY_RARE,     true , 0,  3,{ "Copies ability of", "#5Joker#- to the right", "", "", "", ""}},
-    { JOKER_TYPE_WEE_JOKER        ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_MERRY_ANDY       ,"Merry Andy",            7, JOKER_RARITY_UNCOMMON, false, 8,  0,{ "#2+3#- discards each", "round,", "#2-1#- hand size", "", "", ""}},
-    { JOKER_TYPE_OOPS_ALL_6S      ,"Oops! All 6s",          4, JOKER_RARITY_UNCOMMON, true , 5,  6,{ "Doubles all #5listed#-", "probabilities", "", "", "", ""}},
-    { JOKER_TYPE_THE_IDOL         ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_SEEING_DOUBLE    ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_MATADOR          ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_HIT_THE_ROAD     ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_THE_DUO          ,"The Duo",               8, JOKER_RARITY_RARE,     true,  5,  4,{ "#1#cx2#- Mult if played", "hand contains a #5Pair#-", "", "", "", ""}},
-    { JOKER_TYPE_THE_TRIO         ,"The Trio",              8, JOKER_RARITY_RARE,     true,  6,  4,{ "#1#cx3#- Mult if played", "hand contains a", "#5Three of a Kind#-", "", "", ""}},
-    { JOKER_TYPE_THE_FAMILY       ,"The Family",            8, JOKER_RARITY_RARE,     true,  7,  4,{ "#1#cx4#- Mult if played", "hand contains a", "#5Four of a Kind#-", "", "", ""}},
-    { JOKER_TYPE_THE_ORDER        ,"The Order",             8, JOKER_RARITY_RARE,     true,  8,  4,{ "#1#cx3#- Mult if played", "hand contains a", "#5Straight#-", "", "", ""}},
-    { JOKER_TYPE_THE_TRIBE        ,"The Tribe",             8, JOKER_RARITY_RARE,     true,  9,  4,{ "#1#cx2#- Mult if played", "hand contains a", "#5Flush#-", "", "", ""}},
-    { JOKER_TYPE_STUNTMAN         ,"Stuntman",              7, JOKER_RARITY_RARE,     true,  8,  6,{ "#3+250#- Chips,", "#5-2#- hand size", "", "", "", ""}},
-    { JOKER_TYPE_INVISIBLE_JOKER  ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_BRAINSTORM       ,"Brainstorm",           10, JOKER_RARITY_RARE,     true,  7,  7,{ "Copies the ability", "of leftmost #5Joker#-", "", "", "", ""}},
-    { JOKER_TYPE_SATELLITE        ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_SHOOT_THE_MOON   ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_DRIVERS_LICENSE  ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_CARTOMANCER      ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_ASTRONOMER       ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_BURNT_JOKER      ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_BOOTSTRAPS       ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_CANIO            ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_TRIBOULET        ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_YORICK           ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_CHICOT           ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}, // NOT IMPLEMENTED
-    { JOKER_TYPE_PARKEO           ,"name",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "test", "test", "test", "", "", ""}}  // NOT IMPLEMENTED
+    { JOKER_TYPE_JOKER            ,"\xD0\xA1\xB3\xF3",                 2, JOKER_RARITY_COMMON,   true , 0, 0, { "#2+4#- \xB1\xB6\xC2\xCA", "", "", "", "", ""}},
+    { JOKER_TYPE_GREEDY_JOKER     ,"\xCC\xB0\xC0\xB7\xD0\xA1\xB3\xF3",          5, JOKER_RARITY_COMMON,   true , 6, 1, { "\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xB4\xF8 #5\xB7\xBD\xBF\xE9#-", "\xBB\xA8\xC9\xAB\xB8\xF8\xD3\xE8 #2+3#- \xB1\xB6\xC2\xCA", "\xBC\xC6\xB7\xD6\xCA\xB1", "", "", ""}},
+    { JOKER_TYPE_LUSTY_JOKER      ,"\xBA\xC3\xC9\xAB\xD0\xA1\xB3\xF3",           5, JOKER_RARITY_COMMON,   true , 7, 1, { "\xB4\xF2\xB3\xF6\xB5\xC4#3\xBA\xEC\xCC\xD2#-\xC5\xC6", "\xBB\xA8\xC9\xAB\xB8\xF8\xD3\xE8 #2+3#- \xB1\xB6\xC2\xCA", "\xBC\xC6\xB7\xD6\xCA\xB1", "", "", ""}},
+    { JOKER_TYPE_WRATHFUL_JOKER   ,"\xB7\xDF\xC5\xAD\xD0\xA1\xB3\xF3",        5, JOKER_RARITY_COMMON,   true , 8, 1, { "\xB4\xF2\xB3\xF6\xB5\xC4\xBA\xDA\xCC\xD2\xC5\xC6", "\xBB\xA8\xC9\xAB\xB8\xF8\xD3\xE8 #2+3#- \xB1\xB6\xC2\xCA", "\xBC\xC6\xB7\xD6\xCA\xB1", "", "", ""}},
+    { JOKER_TYPE_GLUTTONOUS_JOKER ,"\xCC\xB0\xB3\xD4\xD0\xA1\xB3\xF3",      5, JOKER_RARITY_COMMON,   true , 9, 1, { "\xB4\xF2\xB3\xF6\xB5\xC4\xC3\xB7\xBB\xA8\xBF\xA8\xC5\xC6", "\xBB\xA8\xC9\xAB\xB8\xF8\xD3\xE8 #2+3#- \xB1\xB6\xC2\xCA", "\xBC\xC6\xB7\xD6\xCA\xB1", "", "", ""}},
+    { JOKER_TYPE_JOLLY_JOKER      ,"\xBF\xEC\xC0\xD6\xD0\xA1\xB3\xF3",           3, JOKER_RARITY_COMMON,   true , 2, 0, { "#2+8#- \xB1\xB6\xC2\xCA,\xC8\xF4\xB4\xF2\xB3\xF6", "\xCA\xD6\xC5\xC6\xBA\xAC #5\xB6\xD4\xD7\xD3#-", "", "", "", ""}},
+    { JOKER_TYPE_ZANY_JOKER       ,"\xBB\xAC\xBB\xFC\xD0\xA1\xB3\xF3",            4, JOKER_RARITY_COMMON,   true , 3, 0, { "#2+12#- \xB1\xB6\xC2\xCA\xC8\xF4\xB4\xF2\xB3\xF6", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xC8\xFD\xCC\xF5#-", "", "", ""}},
+    { JOKER_TYPE_MAD_JOKER        ,"\xB7\xE8\xBF\xF1\xD0\xA1\xB3\xF3",             4, JOKER_RARITY_COMMON,   true , 4, 0, { "#2+10#- \xB1\xB6\xC2\xCA,\xC8\xF4\xB4\xF2\xB3\xF6\xB5\xC4", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xC1\xBD\xB6\xD4#-", "", "", ""}},
+    { JOKER_TYPE_CRAZY_JOKER      ,"\xB7\xE8\xBF\xF1\xD0\xA1\xB3\xF3",           4, JOKER_RARITY_COMMON,   true , 5, 0, { "#2+12#- \xB1\xB6\xC2\xCA\xC8\xF4\xB4\xF2\xB3\xF6", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xCB\xB3\xD7\xD3#-", "", "", ""}},
+    { JOKER_TYPE_DROLL_JOKER      ,"\xBB\xAC\xBB\xFC\xD0\xA1\xB3\xF3",           4, JOKER_RARITY_COMMON,   true , 6, 0, { "#2+10#- \xB1\xB6\xC2\xCA,\xC8\xF4\xB4\xF2\xB3\xF6\xB5\xC4", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC#5\xCD\xAC\xBB\xA8#-", "", "", "", ""}},
+    { JOKER_TYPE_SLY_JOKER        ,"\xBD\xC6\xF7\xEF\xD0\xA1\xB3\xF3",             3, JOKER_RARITY_COMMON,   true , 0, 14,{ "#3+50#- \xB3\xEF\xC2\xEB,\xC8\xF4\xB4\xF2\xB3\xF6", "\xCA\xD6\xC5\xC6\xBA\xAC #5\xB6\xD4\xD7\xD3#-", "", "", "", ""}},
+    { JOKER_TYPE_WILY_JOKER       ,"\xBD\xC6\xBB\xAB\xD0\xA1\xB3\xF3",            4, JOKER_RARITY_COMMON,   true , 1, 14,{ "#3+100#- \xB3\xEF\xC2\xEB\xC8\xF4\xB4\xF2\xB3\xF6", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xC8\xFD\xCC\xF5#-", "", "", ""}},
+    { JOKER_TYPE_CLEVER_JOKER     ,"\xBB\xFA\xC1\xE9\xD0\xA1\xB3\xF3",          4, JOKER_RARITY_COMMON,   true , 2, 14,{ "\xC8\xF4\xB4\xF2\xB3\xF6\xD4\xF2 #3+80#- \xB3\xEF\xC2\xEB", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xC1\xBD\xB6\xD4#-", "", "", ""}},
+    { JOKER_TYPE_DEVIOUS_JOKER    ,"\xBD\xC6\xD5\xA9\xD0\xA1\xB3\xF3",         4, JOKER_RARITY_COMMON,   true , 3, 14,{ "#3+100#- \xB3\xEF\xC2\xEB\xC8\xF4\xB4\xF2\xB3\xF6", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xCB\xB3\xD7\xD3#-", "", "", ""}},
+    { JOKER_TYPE_CRAFTY_JOKER     ,"\xBD\xC6\xD5\xA9\xD0\xA1\xB3\xF3",          4, JOKER_RARITY_COMMON,   true , 4, 14,{ "\xC8\xF4\xB4\xF2\xB3\xF6\xD4\xF2 #3+80#- \xB3\xEF\xC2\xEB", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC#5\xCD\xAC\xBB\xA8#-", "", "", "", ""}},
+    { JOKER_TYPE_HALF_JOKER       ,"\xB0\xEB\xB8\xF6\xD0\xA1\xB3\xF3",            5, JOKER_RARITY_COMMON,   true , 7, 0, { "\xC8\xF4\xB4\xF2\xB3\xF6 #2+20#- \xB1\xB6\xC2\xCA", "\xCA\xD6\xC5\xC6\xBA\xAC #53#- \xBB\xF2", "\xB8\xFC\xC9\xD9\xBF\xA8\xC5\xC6", "", "", ""}},
+    { JOKER_TYPE_JOKER_STENCIL    ,"\xD0\xA1\xB3\xF3\xC4\xA3\xB0\xE5",         8, JOKER_RARITY_UNCOMMON, true , 2, 5, { "#1#cx1#- \xB1\xB6\xC2\xCA,\xC3\xBF", "\xBF\xD5\xB5\xC4 #5\xD0\xA1\xB3\xF3#- \xB2\xDB\xCE\xBB.", "\xBA\xAC\xD0\xA1\xB3\xF3\xC4\xA3\xB0\xE5", "", "(\xB5\xB1\xC7\xB0 #1#cx#j#-)", ""}},
+    { JOKER_TYPE_FOUR_FINGERS     ,"\xCB\xC4\xD6\xB8",          7, JOKER_RARITY_UNCOMMON, false, 6, 6, { "\xCB\xF9\xD3\xD0 #5\xCD\xAC\xBB\xA8#- \xBA\xCD #5\xCB\xB3\xD7\xD3#-", "\xBF\xC9\xD3\xC34\xD5\xC5\xC5\xC6\xD7\xE9\xB3\xC9", "", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_MIME             ,"\xC4\xA3\xB7\xC2\xD5\xDF",                  5, JOKER_RARITY_UNCOMMON, true , 4, 1, { "\xD6\xD8\xD0\xC2\xB4\xA5\xB7\xA2\xCB\xF9\xD3\xD0\xBF\xA8\xC5\xC6", "#5\xC1\xF4\xD4\xDA\xCA\xD6\xC5\xC6#- \xCA\xB1\xC4\xDC\xC1\xA6", "", "", "", ""}},
+    { JOKER_TYPE_CREDIT_CARD      ,"\xD0\xC5\xD3\xC3\xBF\xA8",           1, JOKER_RARITY_COMMON,   true , 5, 1, { "\xD7\xEE\xB6\xE0\xB8\xBA\xD5\xAE #2-$20#-", "", "", "", "", ""}},
+    { JOKER_TYPE_CEREMONIAL_DAGGER,"\xD2\xC7\xCA\xBD\xD8\xB0\xCA\xD7",     6, JOKER_RARITY_UNCOMMON, true , 5, 5, { "\xD1\xA1\xD6\xD0 #5\xC3\xA4\xD7\xA2#- \xCA\xB1,", "\xB4\xDD\xBB\xD9\xD0\xA1\xB3\xF3\xD6\xC1", "\xD3\xD2\xB2\xE0\xB2\xA2\xD3\xC0\xBE\xC3", "\xD4\xF6\xBC\xD3\xC6\xE4 #5\xCB\xAB\xB1\xB6#-", "\xCA\xDB\xBC\xDB\xBC\xD3\xB5\xBD #2\xB1\xB6\xC2\xCA#-", "\xA3\xA8\xB5\xB1\xC7\xB0 #2+#j#- \xB1\xB6\xC2\xCA\xA3\xA9"}},
+    { JOKER_TYPE_BANNER           ,"\xC6\xEC\xD6\xC4",                5, JOKER_RARITY_COMMON,   true , 1, 2, { "\xC3\xBF\xD5\xC5 #3+30#- \xB3\xEF\xC2\xEB", "\xCA\xA3\xD3\xE0#5\xC6\xFA\xC5\xC6#-", "", "", "", ""}},
+    { JOKER_TYPE_MYSTIC_SUMMIT    ,"\xC9\xF1\xC3\xD8\xE1\xDB\xB7\xE5",         5, JOKER_RARITY_COMMON,   true , 2, 2, { "#2+15#- \xB1\xB6\xC2\xCA\xB5\xB1", "#50#- \xB4\xCE\xC6\xFA\xC5\xC6\xCA\xA3\xD3\xE0", "", "", "", ""}},
+    { JOKER_TYPE_MARBLE_JOKER     ,"\xB4\xF3\xC0\xED\xCA\xAF\xD0\xA1\xB3\xF3",          6, JOKER_RARITY_UNCOMMON, true , 3, 2, { "\xD4\xF6\xBC\xD3\xD2\xBB\xD5\xC5 #5\xCA\xAF\xCD\xB7#- \xBF\xA8\xC5\xC6", "\xB5\xBD\xC5\xC6\xD7\xE9\xCA\xB1", "\xD1\xA1\xD6\xD0 #5\xC3\xA4\xD7\xA2#- \xCA\xB1", "", "", ""}},
+    { JOKER_TYPE_LOYALTY_CARD     ,"\xD6\xD2\xB3\xCF\xBF\xA8",          5, JOKER_RARITY_UNCOMMON, false, 4, 2, { "#c#1x4#- \xB1\xB6\xC2\xCA,\xC3\xBF", "\xD2\xD1\xB3\xF6 #56#- \xCA\xD6\xC5\xC6", "", "#j \xCA\xA3\xD3\xE0", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_8_BALL           ,"8 \xBA\xC5\xC7\xF2",                5, JOKER_RARITY_COMMON,   false, 0, 5, { "#41/4#- \xB8\xC5\xC2\xCA\xC3\xBF\xB8\xF6", "\xB4\xF2\xB3\xF6 #58#- \xC0\xB4\xB4\xB4\xBD\xA8", "\xD2\xBB\xD5\xC5 #6\xCB\xFE\xC2\xDE#- \xBF\xA8\xC5\xC6\xBC\xC6\xB7\xD6\xCA\xB1", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_MISPRINT         ,"\xD3\xA1\xCB\xA2\xB4\xED\xCE\xF3",              4, JOKER_RARITY_COMMON,   true , 6, 2, { "#2+0-23#- \xB1\xB6\xC2\xCA", "", "", "", "", ""}},
+    { JOKER_TYPE_DUSK             ,"\xBB\xC6\xBB\xE8",                  5, JOKER_RARITY_UNCOMMON, true , 4, 7, { "\xD6\xD8\xD0\xC2\xB4\xA5\xB7\xA2\xCB\xF9\xD3\xD0\xB4\xF2\xB3\xF6\xB5\xC4", "#5\xD7\xEE\xD6\xD5#- \xCA\xD6\xC5\xC6\xD6\xD0\xB5\xC4\xC5\xC6", "\xB1\xBE\xBB\xD8\xBA\xCF\xB5\xC4 #5\xCA\xD6\xC5\xC6#-", "", "", ""}},
+    { JOKER_TYPE_RAISED_FIST      ,"\xBE\xD9\xC8\xAD",           5, JOKER_RARITY_COMMON,   true , 8, 2, { "\xD4\xF6\xBC\xD3 #5\xCB\xAB\xB1\xB6#- \xB5\xE3\xCA\xFD", "\xB5\xE3\xCA\xFD#5\xD7\xEE\xB5\xCD#-\xB5\xC4", "\xC1\xF4\xD4\xDA\xCA\xD6\xC5\xC6\xB5\xC4\xC5\xC6", "\xD6\xC1\xB1\xB6\xC2\xCA", "", ""}},
+    { JOKER_TYPE_CHAOS_THE_CLOWN  ,"\xBB\xEC\xE3\xE7\xD0\xA1\xB3\xF3",       4, JOKER_RARITY_COMMON,   true , 1, 0, { "#51#- \xB4\xCE\xC3\xE2\xB7\xD1 #4\xD6\xD8\xD6\xC0#- \xC3\xBF\xC9\xCC\xB5\xEA", "", "", "", "", ""}},
+    { JOKER_TYPE_FIBONACCI        ,"\xEC\xB3\xB2\xA8\xC4\xC7\xC6\xF5",             8, JOKER_RARITY_UNCOMMON, true , 1, 5, { "\xC3\xBF\xD5\xC5\xB4\xF2\xB3\xF6\xB5\xC4#5A#-\xA1\xA2#52#-\xA1\xA2#53#-,", "#55#- \xBB\xF2 #58#- \xCC\xE1\xB9\xA9", "\xBC\xC6\xB7\xD6\xCA\xB1#2+8#- \xB1\xB6\xC2\xCA", "", "", ""}},
+    { JOKER_TYPE_STEEL_JOKER      ,"\xB8\xD6\xCC\xFA\xD0\xA1\xB3\xF3",           7, JOKER_RARITY_UNCOMMON, false, 7, 2, { "\xC3\xBF\xD5\xC5\xB8\xF8\xD3\xE8#c#1x0.2#- \xB1\xB6\xC2\xCA", "#5\xB8\xD6\xCC\xFA\xC5\xC6#-\xD4\xDA\xC4\xE3\xB5\xC4", "#5\xCD\xEA\xD5\xFB\xC5\xC6\xD7\xE9#-", "(\xB5\xB1\xC7\xB0#c#1x#j#- \xB1\xB6\xC2\xCA)", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_SCARY_FACE       ,"\xB9\xED\xC1\xB3",            4, JOKER_RARITY_COMMON,   true , 2, 3, { "\xB4\xF2\xB3\xF6\xB5\xC4 #5\xC8\xCB\xCD\xB7#- \xC5\xC6\xB8\xF8\xD3\xE8", " \xBC\xC6\xB7\xD6\xCA\xB1 #3+30#- \xB3\xEF\xC2\xEB", "", "", "", ""}},
+    { JOKER_TYPE_ABSTRACT_JOKER   ,"\xB3\xE9\xCF\xF3\xD0\xA1\xB3\xF3",        4, JOKER_RARITY_COMMON,   true , 3, 3, { "\xC3\xBF\xD5\xC5 #2+3#- \xB1\xB6\xC2\xCA", "\xD0\xA1\xB3\xF3\xC5\xC6", "\xA3\xA8\xB5\xB1\xC7\xB0 #2+#j#- \xB1\xB6\xC2\xCA\xA3\xA9", "", "", ""}},
+    { JOKER_TYPE_DELAYED_GRAT     ,"\xD1\xD3\xB3\xD9\xC2\xFA\xD7\xE3", 4, JOKER_RARITY_COMMON,   false, 4, 3, { "\xC3\xBF\xB4\xCE #5\xC6\xFA\xC5\xC6#- \xB5\xC3 #5$2#-", "\xC8\xF4\xCE\xB4\xCA\xB9\xD3\xC3\xC6\xFA\xC5\xC6", "\xB5\xBD\xBB\xD8\xBA\xCF\xBD\xE1\xCA\xF8\xCA\xB1", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_HACK             ,"\xBA\xDA\xBF\xCD",                  6, JOKER_RARITY_UNCOMMON, true,  5, 2, { "\xD6\xD8\xD0\xC2\xB4\xA5\xB7\xA2\xC3\xBF\xD5\xC5\xB4\xF2\xB3\xF6\xB5\xC4", "#52#-\xA1\xA2#53#-\xA1\xA2#54#- \xBB\xF2 #55#-", "", "", "", ""}},
+    { JOKER_TYPE_PAREIDOLIA       ,"\xBB\xC3\xCF\xEB\xD0\xD4\xB4\xED\xBE\xF5",            5, JOKER_RARITY_UNCOMMON, true , 6, 3, { "\xCB\xF9\xD3\xD0\xBF\xA8\xC5\xC6\xCA\xD3\xCE\xAA", "#5\xC8\xCB\xCD\xB7#-\xC5\xC6", "", "", "", ""}},
+    { JOKER_TYPE_GROS_MICHEL      ,"\xB4\xF3\xC3\xD7\xD0\xAA\xB6\xFB",           5, JOKER_RARITY_COMMON,   true , 7, 6, { "#2+15#- \xB1\xB6\xC2\xCA", "#4\xC1\xF9\xB7\xD6\xD6\xAE\xD2\xBB#- \xBC\xB8\xC2\xCA,\xB4\xCB", "\xB1\xBB\xB4\xDD\xBB\xD9\xD3\xDA", "\xBB\xD8\xBA\xCF\xBD\xE1\xCA\xF8\xCA\xB1.", "", ""}},
+    { JOKER_TYPE_EVEN_STEVEN      ,"\xC5\xBC\xCA\xFD\xCA\xB7\xB5\xD9\xCE\xC4",           4, JOKER_RARITY_COMMON,   true , 8, 3, { "\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xB4\xF8", "#5\xC5\xBC\xCA\xFD#- \xB5\xE3\xCA\xFD\xB8\xF8\xD3\xE8", "\xBC\xC6\xB7\xD6\xCA\xB1 #2+4#- \xB1\xB6\xC2\xCA", "", "", ""}},
+    { JOKER_TYPE_ODD_TODD         ,"\xB9\xC5\xB9\xD6\xCD\xD0\xB5\xC2",              4, JOKER_RARITY_COMMON,   true , 9, 3, { "\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xB4\xF8", "#5\xC6\xE6\xCA\xFD#- \xB5\xE3\xCA\xFD\xCC\xE1\xB9\xA9", "\xBC\xC6\xB7\xD6\xCA\xB1 #3+31#- \xB3\xEF\xC2\xEB", "", "", ""}},
+    { JOKER_TYPE_SCHOLAR          ,"\xD1\xA7\xD5\xDF",               4, JOKER_RARITY_COMMON,   true , 0, 4, { "\xB4\xF2\xB3\xF6\xB5\xC4 #5A#- \xC5\xC6\xCC\xE1\xB9\xA9", "#3+20#- \xB3\xEF\xC2\xEB\xBA\xCD", "\xBC\xC6\xB7\xD6\xCA\xB1 #2+4#- \xB1\xB6\xC2\xCA", "", "", ""}},
+    { JOKER_TYPE_BUSINESS_CARD    ,"\xC3\xFB\xC6\xAC",         4, JOKER_RARITY_COMMON,   true , 1, 4, { "\xB4\xF2\xB3\xF6\xB5\xC4 #5\xC8\xCB\xCD\xB7#- \xC5\xC6\xD3\xD0", " #41/2#- \xB5\xC4\xBC\xB8\xC2\xCA", "\xBC\xC6\xB7\xD6\xCA\xB1\xB8\xF8 #5$2#-", "", "", ""}},
+    { JOKER_TYPE_SUPERNOVA        ,"\xB3\xAC\xD0\xC2\xD0\xC7",             5, JOKER_RARITY_COMMON,   true , 2, 4, { "\xD4\xF6\xBC\xD3\xB4\xCE\xCA\xFD", "#5\xC5\xC6\xD0\xCD#- \xD2\xD1\xBE\xAD", "\xB1\xBE\xBE\xD6\xB3\xF6\xC5\xC6\xD7\xAA\xCE\xAA\xB1\xB6\xC2\xCA", "", "", ""}},
+    { JOKER_TYPE_RIDE_THE_BUS     ,"\xB4\xEE\xB9\xAB\xBD\xBB",          6, JOKER_RARITY_COMMON,   true,  1, 6, { "\xB1\xBE\xD0\xA1\xB3\xF3\xBB\xF1\xB5\xC3", "\xC3\xBF #5\xC1\xAC\xD0\xF8#- \xCA\xD6\xC5\xC6\xB5\xC3 #2+1#- \xB1\xB6\xC2\xCA", "\xB3\xF6\xC5\xC6\xCA\xB1\xB2\xBB\xB4\xF8", "\xD2\xBB\xD5\xC5\xBC\xC6\xB7\xD6\xB5\xC4 #5\xC8\xCB\xCD\xB7#- \xBF\xA8\xC5\xC6", "\xA3\xA8\xB5\xB1\xC7\xB0 #2+#j#- \xB1\xB6\xC2\xCA\xA3\xA9", ""}},
+    { JOKER_TYPE_SPACE_JOKER      ,"\xCC\xAB\xBF\xD5\xD0\xA1\xB3\xF3",           5, JOKER_RARITY_UNCOMMON, true , 3, 5, { "#41/4#- \xB8\xC5\xC2\xCA", "\xC9\xFD\xBC\xB6\xB5\xC8\xBC\xB6", "\xB4\xF2\xB3\xF6\xB5\xC4#5\xC5\xC6\xD0\xCD#-", "", "", ""}},
+    { JOKER_TYPE_EGG              ,"\xB5\xB0",                   4, JOKER_RARITY_COMMON,   false, 0, 10,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_BURGLAR          ,"\xB5\xC1\xD4\xF4",               6, JOKER_RARITY_UNCOMMON, true , 1, 10,{ "\xD1\xA1\xD6\xD0 #5\xC3\xA4\xD7\xA2#- \xCA\xB1,", " \xBB\xF1\xB5\xC3 #3+3#- \xB3\xF6\xC5\xC6\xB4\xCE\xCA\xFD\xBA\xCD", "\xCA\xA7\xC8\xA5 #5\xCB\xF9\xD3\xD0\xC6\xFA\xC5\xC6#-", "", "", ""}},
+    { JOKER_TYPE_BLACKBOARD       ,"\xBA\xDA\xB0\xE5",            6, JOKER_RARITY_UNCOMMON, false, 2, 10,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_RUNNER           ,"\xC5\xDC\xD5\xDF",                5, JOKER_RARITY_COMMON,   false, 3, 10,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_ICE_CREAM        ,"\xB1\xF9\xE4\xBF\xC1\xDC",             5, JOKER_RARITY_COMMON,   true , 4, 10,{ "#3+#j#- \xB3\xEF\xC2\xEB", "#3-5#- \xB3\xEF\xC2\xEB\xD3\xC3\xD3\xDA", "\xC3\xBF\xD5\xC5\xB4\xF2\xB3\xF6\xB5\xC4\xCA\xD6\xC5\xC6", "", "", ""}},
+    { JOKER_TYPE_DNA              ,"DNA",                   8, JOKER_RARITY_RARE,     true , 5, 10,{ "\xC8\xF4\xB1\xBE\xBB\xD8\xBA\xCF #5\xB5\xDA\xD2\xBB\xCA\xD6\xC5\xC6#- \xD3\xD0", "\xBD\xF6\xD3\xD0 #51#- \xD5\xC5\xC5\xC6,\xCC\xED\xBC\xD3", "\xD3\xC0\xBE\xC3\xB8\xB4\xD6\xC6\xC8\xEB\xC5\xC6\xD7\xE9", "\xB2\xA2\xB3\xE9\xB5\xBD#5\xCA\xD6\xC5\xC6#-", "", ""}},
+    { JOKER_TYPE_SPLASH           ,"\xB7\xC9\xBD\xA6",                3, JOKER_RARITY_COMMON,   true , 6, 10,{ "\xC3\xBF\xD5\xC5 #5\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6#-", "\xBC\xC6\xC8\xEB\xBC\xC6\xB7\xD6", "", "", "", ""}},
+    { JOKER_TYPE_BLUE_JOKER       ,"\xC0\xB6\xC9\xAB\xD0\xA1\xB3\xF3",            5, JOKER_RARITY_COMMON,   true,  7, 10,{ "\xC3\xBF\xB8\xF6\xB5\xC3 #3+2#- \xB3\xEF\xC2\xEB", "\xD4\xDA #5\xC5\xC6\xD7\xE9#- \xD6\xD0\xCA\xA3\xD3\xE0\xBF\xA8\xC5\xC6", "", "(\xB5\xB1\xC7\xB0 #3+#j#- \xB3\xEF\xC2\xEB)", "", ""}},
+    { JOKER_TYPE_SIXTH_SENSE      ,"\xB5\xDA\xC1\xF9\xB8\xD0",           6, JOKER_RARITY_UNCOMMON, false, 8, 10,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_CONSTELLATION    ,"\xD0\xC7\xD7\xF9",         6, JOKER_RARITY_UNCOMMON, false, 9, 10,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_HIKER            ,"\xCD\xBD\xB2\xBD\xD5\xDF",                 5, JOKER_RARITY_UNCOMMON, true,  0, 11,{ "\xC3\xBF\xD5\xC5\xB4\xF2\xB3\xF6\xB5\xC4 #5\xBF\xA8\xC5\xC6#-", "\xD3\xC0\xBE\xC3\xBB\xF1\xB5\xC3", "\xBC\xC6\xB7\xD6\xCA\xB1#2+5#- \xB3\xEF\xC2\xEB", "", "", ""}},
+    { JOKER_TYPE_FACELESS_JOKER   ,"\xCE\xDE\xC1\xB3\xD0\xA1\xB3\xF3",        4, JOKER_RARITY_COMMON,   true , 1, 11,{ "\xC8\xF4#53#-\xD2\xD4\xC9\xCF\xBB\xF1\xB5\xC3#5$5#-", "#5\xC8\xCB\xCD\xB7\xC5\xC6#-\xBE\xF9", "\xC6\xFA\xB5\xF4\xCA\xB1", "\xCD\xAC\xCA\xB1", "", ""}},
+    { JOKER_TYPE_GREEN_JOKER      ,"\xC2\xCC\xC9\xAB\xD0\xA1\xB3\xF3",           4, JOKER_RARITY_COMMON,   true , 2, 11,{ "\xC3\xBF\xCA\xD6\xB3\xF6\xC5\xC6 #2+1#- \xB1\xB6\xC2\xCA", "\xC3\xBF\xB4\xCE\xC6\xFA\xC5\xC6 #2-1#- \xB1\xB6\xC2\xCA", "\xA3\xA8\xB5\xB1\xC7\xB0 #2+#j#- \xB1\xB6\xC2\xCA\xA3\xA9", "", "", ""}},
+    { JOKER_TYPE_SUPERPOSITION    ,"\xB5\xFE\xBC\xD3\xCC\xAC",         4, JOKER_RARITY_COMMON,   true , 3, 11,{ "\xC9\xFA\xB3\xC9\xD2\xBB\xD5\xC5 #6\xCB\xFE\xC2\xDE#- \xBF\xA8", "\xC8\xF4\xC5\xC6\xD0\xCD\xB0\xFC\xBA\xAC", "\xD2\xBB\xD5\xC5 #5A#- \xBA\xCD #5\xCB\xB3\xD7\xD3#-", "", "", ""}},
+    { JOKER_TYPE_TO_DO_LIST       ,"\xB4\xFD\xB0\xEC\xC7\xE5\xB5\xA5",            4, JOKER_RARITY_COMMON,   true , 4, 11,{ "\xBB\xF1\xB5\xC3 #5$4#- \xC8\xF4", " \xC5\xC6\xD0\xCD\xCA\xC7", "#5#j#-", "", "\xA3\xA8\xC6\xCB\xBF\xCB\xC5\xC6\xD0\xCD\xB8\xC4\xB1\xE4", "\xBB\xD8\xBA\xCF\xBD\xE1\xCA\xF8\xCA\xB1\xA3\xA9"}},
+    { JOKER_TYPE_CAVENDISH        ,"\xBF\xA8\xCE\xC4\xB5\xCF\xCA\xB2",             4, JOKER_RARITY_COMMON,   true , 5, 11,{ "#c#1x3#- \xB1\xB6\xC2\xCA", "#41/1000#- \xB8\xC5\xC2\xCA\xB4\xCB", "\xBF\xA8\xC5\xC6\xB1\xBB\xB4\xDD\xBB\xD9", "\xD4\xDA\xBB\xD8\xBA\xCF\xBD\xE1\xCA\xF8\xCA\xB1", "", ""}},
+    { JOKER_TYPE_CARD_SHARP       ,"\xC0\xCF\xC7\xA7",            6, JOKER_RARITY_UNCOMMON, false, 6, 11,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_RED_CARD         ,"\xBA\xEC\xC5\xC6",              5, JOKER_RARITY_COMMON,   false, 7, 11,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_MADNESS          ,"\xB7\xE8\xBF\xF1",               7, JOKER_RARITY_UNCOMMON, false, 8, 11,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_SQUARE_JOKER     ,"\xB7\xBD\xD0\xCE\xD0\xA1\xB3\xF3",          4, JOKER_RARITY_COMMON,   false, 9, 11,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_SEANCE           ,"\xBD\xB5\xC9\xF1\xBB\xE1",                6, JOKER_RARITY_UNCOMMON, false, 0, 12,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_RIFF_RAFF        ,"\xCE\xDA\xBA\xCF\xD6\xAE\xD6\xDA",             6, JOKER_RARITY_COMMON,   true , 1, 12,{ "\xD1\xA1\xD6\xD0 #5\xC3\xA4\xD7\xA2#- \xCA\xB1,", " \xB4\xB4\xBD\xA8 #52#- \xD5\xC5 #3\xC6\xD5\xCD\xA8#- #5\xD0\xA1\xB3\xF3#-", "", "", "", ""}},
+    { JOKER_TYPE_VAMPIRE          ,"\xCE\xFC\xD1\xAA\xB9\xED",               7, JOKER_RARITY_UNCOMMON, false, 2, 12,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_SHORTCUT         ,"\xBD\xDD\xBE\xB6",              7, JOKER_RARITY_UNCOMMON, false, 3, 12,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_HOLOGRAM         ,"\xC8\xAB\xCF\xA2",              7, JOKER_RARITY_UNCOMMON, false, 4, 12,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_VAGABOND         ,"\xC1\xF7\xC0\xCB\xD5\xDF",              8, JOKER_RARITY_RARE,     true , 5, 12,{ "\xC9\xFA\xB3\xC9\xD2\xBB\xD5\xC5 #6\xCB\xFE\xC2\xDE#- \xBF\xA8", "\xC8\xF4\xB4\xF2\xB3\xF6\xB4\xCB\xCA\xD6\xC5\xC6", "\xB3\xD6\xD3\xD0 #5$4#- \xBB\xF2\xB8\xFC\xC9\xD9", "", "", ""}},
+    { JOKER_TYPE_BARON            ,"\xC4\xD0\xBE\xF4",                 8, JOKER_RARITY_RARE,     true , 6, 12,{ "\xC3\xBF\xD5\xC5\xB3\xD6\xD3\xD0\xB5\xC4 #5\xB9\xFA\xCD\xF5#-", "\xCA\xD6\xC5\xC6\xD6\xD0\xB8\xF8", "#c#1x1.5#- \xB1\xB6\xC2\xCA", "", "", ""}},
+    { JOKER_TYPE_CLOUD_9          ,"\xBE\xC5\xCF\xF6",               7, JOKER_RARITY_UNCOMMON, false, 7, 12,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_ROCKET           ,"\xBB\xF0\xBC\xFD",                6, JOKER_RARITY_UNCOMMON, true , 8, 12,{ "\xBB\xD8\xBA\xCF\xBD\xE1\xCA\xF8\xBB\xF1\xB5\xC3 #5$#j#-", "\xBB\xD8\xBA\xCF\xBD\xE1\xCA\xF8\xCA\xB1.\xCA\xD5\xD2\xE6", "\xD4\xF6\xBC\xD3 #5$2#-", "\xB5\xB1 #5Boss \xC3\xA4\xD7\xA2#- \xCA\xB1", "\xB1\xBB\xBB\xF7\xB0\xDC", ""}},
+    { JOKER_TYPE_OBELISK          ,"\xB7\xBD\xBC\xE2\xB1\xAE",               8, JOKER_RARITY_RARE,     false, 9, 12,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_MIDAS_MASK       ,"\xC2\xF5\xB4\xEF\xCB\xB9\xC3\xE6\xBE\xDF",            7, JOKER_RARITY_UNCOMMON, true , 0, 13,{ "\xCB\xF9\xD3\xD0\xB4\xF2\xB3\xF6\xB5\xC4 #5\xC8\xCB\xCD\xB7#- \xBF\xA8\xC5\xC6", "\xB1\xE4\xCE\xAA #5\xBB\xC6\xBD\xF0#- \xBF\xA8\xC5\xC6", "\xBC\xC6\xB7\xD6\xCA\xB1", "", "", ""}},
+    { JOKER_TYPE_LUCHADOR         ,"\xCB\xA4\xBD\xC7\xCA\xD6",              5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_PHOTOGRAPH       ,"\xD5\xD5\xC6\xAC",            5, JOKER_RARITY_COMMON,   true , 2, 13,{ "\xCA\xD7\xB4\xCE\xB4\xF2\xB3\xF6\xB5\xC4#5\xC8\xCB\xCD\xB7#-", "\xBF\xA8\xC5\xC6\xB8\xF8\xD3\xE8 #c#1x2#- \xB1\xB6\xC2\xCA", "\xBC\xC6\xB7\xD6\xCA\xB1", "", "", ""}},
+    { JOKER_TYPE_GIFT_CARD        ,"\xC0\xF1\xC8\xAF",             6, JOKER_RARITY_UNCOMMON, false, 3, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_TURTLE_BEAN      ,"\xB9\xEA\xB6\xB9",           6, JOKER_RARITY_UNCOMMON, false, 4, 13,{ "#5+5#- \xCA\xD6\xC5\xC6\xC9\xCF\xCF\xDE,", "\xBC\xF5\xC9\xD9 #21#-", "\xC3\xBF\xBB\xD8\xBA\xCF", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_EROSION          ,"\xC7\xD6\xCA\xB4",               6, JOKER_RARITY_UNCOMMON, false, 5, 13,{ "#2+4#- \xB1\xB6\xC2\xCA\xC3\xBF", "\xCF\xC2\xB7\xBD\xB5\xC4\xC5\xC6", "#5[\xC5\xC6\xD7\xE9\xB3\xF5\xCA\xBC\xD5\xC5\xCA\xFD]#-", "\xD4\xDA\xC4\xE3\xB5\xC4\xD5\xFB\xB8\xB1\xC5\xC6\xD7\xE9\xD6\xD0", "\xA3\xA8\xB5\xB1\xC7\xB0 #2+#j#- \xB1\xB6\xC2\xCA\xA3\xA9", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_RESERVED_PARKING ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_MAIL_IN_REBATE   ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_TO_THE_MOON      ,"\xB7\xC9\xCF\xF2\xD4\xC2\xC7\xF2",           5, JOKER_RARITY_UNCOMMON, true , 8, 13,{ "\xB6\xEE\xCD\xE2\xBB\xF1\xB5\xC3#5$1#-", "\xB5\xC4\xC0\xFB\xCF\xA2,\xC3\xBF", "\xC3\xBF\xD3\xB5\xD3\xD0 #5$5#-", "\xBB\xD8\xBA\xCF\xBD\xE1\xCA\xF8\xCA\xB1", "", ""}},
+    { JOKER_TYPE_HALLUCINATION    ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_FORTUNE_TELLER   ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_JUGGLER          ,"\xD4\xD3\xCB\xA3\xD5\xDF",               4, JOKER_RARITY_COMMON,   true , 0,  1,{ "#5+1#- \xCA\xD6\xC5\xC6\xC9\xCF\xCF\xDE", "", "", "", "", ""}},
+    { JOKER_TYPE_DRUNKARD         ,"\xD7\xED\xBA\xBA",              4, JOKER_RARITY_COMMON,   true , 1,  1,{ "#2+1#- \xC6\xFA\xC5\xC6", "\xC3\xBF\xBB\xD8\xBA\xCF", "", "", "", ""}},
+    { JOKER_TYPE_STONE_JOKER      ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_GOLDEN_JOKER     ,"\xBB\xC6\xBD\xF0\xD0\xA1\xB3\xF3",          6, JOKER_RARITY_COMMON,   true,  9,  2,{ "\xBB\xF1\xB5\xC3 #5$4#-", "\xBB\xD8\xBA\xCF\xBD\xE1\xCA\xF8\xCA\xB1", "", "", "", ""}},
+    { JOKER_TYPE_LUCKY_CAT        ,"\xD0\xD2\xD4\xCB\xC3\xA8",             6, JOKER_RARITY_UNCOMMON, false, 5, 14,{ "\xB1\xBE\xD0\xA1\xB3\xF3\xBB\xF1\xB5\xC3", "#c#1x0.25#- \xB1\xB6\xC2\xCA\xC3\xBF\xB4\xCE", "\xD2\xBB\xD5\xC5 #5\xD0\xD2\xD4\xCB#- \xBF\xA8\xC5\xC6", "#4\xB3\xC9\xB9\xA6#-\xB4\xA5\xB7\xA2", "(\xB5\xB1\xC7\xB0#c#1x#j#- \xB1\xB6\xC2\xCA)", ""}},
+    { JOKER_TYPE_BASEBALL_CARD    ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_BULL             ,"\xB9\xAB\xC5\xA3",                  6, JOKER_RARITY_UNCOMMON, true , 7, 14,{ "\xC3\xBF\xB8\xF6\xB5\xC3 #3+2#- \xB3\xEF\xC2\xEB", "\xC4\xE3\xD3\xD0 #5$1#-", "(\xB5\xB1\xC7\xB0 #3+#j#- \xB3\xEF\xC2\xEB)", "", "", ""}},
+    { JOKER_TYPE_DIET_COLA        ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_TRADING_CARD     ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_FLASH_CARD       ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_POPCORN          ,"\xB1\xAC\xC3\xD7\xBB\xA8",               5, JOKER_RARITY_COMMON,   true , 1, 15,{ "#2+#j#- \xB1\xB6\xC2\xCA", "#2-4#- \xB1\xB6\xC2\xCA\xC3\xBF", "\xB1\xBE\xBB\xD8\xBA\xCF\xD2\xD1\xB4\xF2\xB3\xF6", "", "", ""}},
+    { JOKER_TYPE_SPARE_TROUSERS   ,"\xB1\xB8\xD3\xC3\xBF\xE3\xD7\xD3",        6, JOKER_RARITY_UNCOMMON, true , 4, 15,{ "\xB1\xBE\xD0\xA1\xB3\xF3\xBB\xF1\xB5\xC3", "#2+2#- \xB1\xB6\xC2\xCA,\xC8\xF4\xB3\xF6\xC5\xC6", "\xBA\xAC #5\xC1\xBD\xB6\xD4#-", "\xA3\xA8\xB5\xB1\xC7\xB0 #2+#j#- \xB1\xB6\xC2\xCA\xA3\xA9", "", ""}},
+    { JOKER_TYPE_ANCIENT_JOKER    ,"\xD4\xB6\xB9\xC5\xD0\xA1\xB3\xF3",         8, JOKER_RARITY_RARE,     true , 7, 15,{ "\xC3\xBF\xD5\xC5\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xB4\xF8", "#5#j#- \xCC\xE1\xB9\xA9", "\xBC\xC6\xB7\xD6\xCA\xB1#c#1x1.5#- \xB1\xB6\xC2\xCA", "", "(\xBB\xA8\xC9\xAB\xB8\xC4\xB1\xE4\xD3\xDA", "\xBB\xD8\xBA\xCF\xBD\xE1\xCA\xF8\xCA\xB1)"}},
+    { JOKER_TYPE_RAMEN            ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_WALKIE_TALKIE    ,"\xB6\xD4\xBD\xB2\xBB\xFA",         4, JOKER_RARITY_COMMON,   true , 8, 15,{ "\xC3\xBF\xD5\xC5\xB4\xF2\xB3\xF6\xB5\xC4 #510#- \xBB\xF2 #54#-", "\xB8\xF8 #3+10#- \xB3\xEF\xC2\xEB\xBA\xCD", "\xBC\xC6\xB7\xD6\xCA\xB1 #2+4#- \xB1\xB6\xC2\xCA", "", "", ""}},
+    { JOKER_TYPE_SELTZER          ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_CASTLE           ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_SMILEY_FACE      ,"\xD0\xA6\xC1\xB3",           4, JOKER_RARITY_COMMON,   true,  6, 15,{ "\xB4\xF2\xB3\xF6\xB5\xC4 #5\xC8\xCB\xCD\xB7#- \xC5\xC6", "\xB8\xF8\xD3\xE8 #2+5#- \xB1\xB6\xC2\xCA", "\xBC\xC6\xB7\xD6\xCA\xB1", "", "", ""}},
+    { JOKER_TYPE_CAMPFIRE         ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_GOLDEN_TICKET    ,"\xBD\xF0\xC6\xB1",         5, JOKER_RARITY_COMMON,   false, 5,  3,{ "\xB4\xF2\xB3\xF6\xB5\xC4 #5\xBB\xC6\xBD\xF0#- \xBF\xA8\xC5\xC6", "\xBC\xC6\xB7\xD6\xCA\xB1\xBB\xF1\xB5\xC3 #5$4#-", "", "", "", ""}},
+    { JOKER_TYPE_MR_BONES         ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_ACROBAT          ,"\xD4\xD3\xBC\xBC\xD1\xDD\xD4\xB1",               6, JOKER_RARITY_UNCOMMON, true,  2,  1,{ "#1#cx3#- \xB1\xB6\xC2\xCA,\xB5\xB1", "#5\xD7\xEE\xBA\xF3\xCA\xD6\xC5\xC6#-", "\xBB\xD8\xBA\xCF\xB5\xC4", "", "", ""}},
+    { JOKER_TYPE_SOCK_AND_BUSKIN  ,"\xCF\xB2\xBE\xE7\xD3\xEB\xB1\xAF\xBE\xE7",       6, JOKER_RARITY_UNCOMMON, true,  3,  1,{ "\xD6\xD8\xD0\xC2\xB4\xA5\xB7\xA2\xCB\xF9\xD3\xD0\xB4\xF2\xB3\xF6\xB5\xC4", "#5\xC8\xCB\xCD\xB7#-\xC5\xC6", "", "", "", ""}},
+    { JOKER_TYPE_SWASHBUCKLER     ,"\xC0\xCB\xBD?\xCD",          4, JOKER_RARITY_COMMON,   true,  9,  5,{ "\xD4\xF6\xBC\xD3\xB3\xF6\xCA\xDB\xBC\xDB\xD6\xB5", "\xCB\xF9\xD3\xD0\xC6\xE4\xCB\xFB\xD3\xB5\xD3\xD0\xB5\xC4", "#5\xD0\xA1\xB3\xF3#- \xCC\xE1\xC9\xFD\xB1\xB6\xC2\xCA", "", "\xA3\xA8\xB5\xB1\xC7\xB0 #2+#j#- \xB1\xB6\xC2\xCA\xA3\xA9", ""}},
+    { JOKER_TYPE_TROUBADOUR       ,"\xD2\xF7\xD3\xCE\xCA\xAB\xC8\xCB",             6, JOKER_RARITY_UNCOMMON, true,  0,  2,{ "#5+2#- \xCA\xD6\xC5\xC6\xC9\xCF\xCF\xDE,", "#3-1#- \xCA\xD6\xC5\xC6\xC3\xBF\xBB\xD8\xBA\xCF", "", "", "", ""}},
+    { JOKER_TYPE_CERTIFICATE      ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_SMEARED_JOKER    ,"\xCD\xBF\xC4\xA8\xD0\xA1\xB3\xF3",         7, JOKER_RARITY_UNCOMMON, true , 4,  6,{ "#5\xBA\xEC\xD0\xC4#- \xBA\xCD #5\xB7\xBD\xBF\xE9#-", "\xCA\xD3\xCE\xAA\xCD\xAC\xD2\xBB\xBB\xA8\xC9\xAB,", "#5\xBA\xDA\xCC\xD2#- \xBA\xCD #5\xC3\xB7\xBB\xA8#-", "\xCA\xD3\xCE\xAA\xCD\xAC\xD2\xBB\xBB\xA8\xC9\xAB", "", ""}},
+    { JOKER_TYPE_THROWBACK        ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_HANGING_CHAD     ,"\xD0\xFC\xB9\xD2\xD6\xBD\xD0\xBC",          4, JOKER_RARITY_COMMON  , true , 9,  6,{ "\xD6\xD8\xD0\xC2\xB4\xA5\xB7\xA2 #5\xD7\xEE\xCF\xC8#- \xB4\xF2\xB3\xF6\xB5\xC4", "\xBC\xC6\xB7\xD6\xCA\xB1\xCA\xB9\xD3\xC3\xB5\xC4\xBF\xA8\xC5\xC6", "#52#- \xB4\xCE\xB6\xEE\xCD\xE2", "", "", ""}},
+    { JOKER_TYPE_ROUGH_GEM        ,"\xB4\xD6\xB2\xDA\xB1\xA6\xCA\xAF",             7, JOKER_RARITY_UNCOMMON, true , 9,  7,{ "\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xB4\xF8", "#5\xB7\xBD\xBF\xE9#-\xBB\xA8\xC9\xAB\xBB\xF1\xB5\xC3", "#5$1#- \xBC\xC6\xB7\xD6\xCA\xB1 ", "", "", ""}},
+    { JOKER_TYPE_BLOODSTONE       ,"\xD1\xAA\xCA\xAF",            7, JOKER_RARITY_UNCOMMON, true , 0,  8,{ "#4\xB6\xFE\xB7\xD6\xD6\xAE\xD2\xBB#- \xBC\xB8\xC2\xCA", "\xB4\xF2\xB3\xF6\xB5\xC4\xB4\xF8\xD3\xD0", "#5\xBA\xEC\xD0\xC4#- \xBB\xA8\xC9\xAB\xCC\xE1\xB9\xA9", "\xBC\xC6\xB7\xD6\xCA\xB1 #1#cx1.5#- \xB1\xB6\xC2\xCA", "", ""}},
+    { JOKER_TYPE_ARROWHEAD        ,"\xBC\xFD\xEF\xDF",             7, JOKER_RARITY_UNCOMMON, true , 1,  8,{ "\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xB4\xF8", "#5\xBA\xDA\xCC\xD2#- \xBB\xA8\xC9\xAB\xB8\xF8\xD3\xE8", "\xBC\xC6\xB7\xD6\xCA\xB1 #3+50#- \xB3\xEF\xC2\xEB", "", "", ""}},
+    { JOKER_TYPE_ONYX_AGATE       ,"\xBA\xDA\xC2\xEA\xE8\xA7",            7, JOKER_RARITY_UNCOMMON, true , 2,  8,{ "\xB4\xF2\xB3\xF6\xB5\xC4\xC5\xC6\xB4\xF8", "#5\xC3\xB7\xBB\xA8#- \xBB\xA8\xC9\xAB\xB8\xF8", "\xBC\xC6\xB7\xD6\xCA\xB1 #2+7#- \xB1\xB6\xC2\xCA", "", "", ""}},
+    { JOKER_TYPE_GLASS_JOKER      ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_SHOWMAN          ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_FLOWERPOT        ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_BLUEPRINT        ,"\xC0\xB6\xCD\xBC",            10, JOKER_RARITY_RARE,     true , 0,  3,{ "\xB8\xB4\xD6\xC6\xC6\xE4\xC4\xDC\xC1\xA6", "\xD3\xD2\xB2\xE0\xB5\xC4 #5\xD0\xA1\xB3\xF3#-", "", "", "", ""}},
+    { JOKER_TYPE_WEE_JOKER        ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_MERRY_ANDY       ,"\xBF\xEC\xC0\xD6\xB0\xB2\xB5\xCF",            7, JOKER_RARITY_UNCOMMON, false, 8,  0,{ "#2+3#- \xC6\xFA\xC5\xC6,\xC3\xBF", "\xBB\xD8\xBA\xCF,", "#2-1#- \xCA\xD6\xC5\xC6\xC9\xCF\xCF\xDE", "", "", ""}},
+    { JOKER_TYPE_OOPS_ALL_6S      ,"\xB0\xA5\xD1\xBD!\xC8\xAB\xCA\xC76",          4, JOKER_RARITY_UNCOMMON, true , 5,  6,{ "\xCB\xF9\xD3\xD0 #5\xC1\xD0\xB3\xF6#- \xB7\xAD\xB1\xB6", "\xB8\xC5\xC2\xCA", "", "", "", ""}},
+    { JOKER_TYPE_THE_IDOL         ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_SEEING_DOUBLE    ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_MATADOR          ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_HIT_THE_ROAD     ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_THE_DUO          ,"\xCB\xAB\xD7\xD3",               8, JOKER_RARITY_RARE,     true,  5,  4,{ "#1#cx2#- \xB1\xB6\xC2\xCA,\xC8\xF4\xB4\xF2\xB3\xF6", "\xCA\xD6\xC5\xC6\xBA\xAC #5\xB6\xD4\xD7\xD3#-", "", "", "", ""}},
+    { JOKER_TYPE_THE_TRIO         ,"\xC8\xFD\xC8\xCB\xD7\xE9",              8, JOKER_RARITY_RARE,     true,  6,  4,{ "\xC8\xF4\xB4\xF2\xB3\xF6\xD4\xF2 #1#cx3#- \xB1\xB6\xC2\xCA", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xC8\xFD\xCC\xF5#-", "", "", ""}},
+    { JOKER_TYPE_THE_FAMILY       ,"\xBC\xD2\xD7\xE5",            8, JOKER_RARITY_RARE,     true,  7,  4,{ "#1#cx4#- \xB1\xB6\xC2\xCA,\xC8\xF4\xB4\xF2\xB3\xF6", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xCB\xC4\xCC\xF5#-", "", "", ""}},
+    { JOKER_TYPE_THE_ORDER        ,"\xD6\xC8\xD0\xF2",             8, JOKER_RARITY_RARE,     true,  8,  4,{ "\xC8\xF4\xB4\xF2\xB3\xF6\xD4\xF2 #1#cx3#- \xB1\xB6\xC2\xCA", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xCB\xB3\xD7\xD3#-", "", "", ""}},
+    { JOKER_TYPE_THE_TRIBE        ,"\xB2\xBF\xC2\xE4",             8, JOKER_RARITY_RARE,     true,  9,  4,{ "#1#cx2#- \xB1\xB6\xC2\xCA,\xC8\xF4\xB4\xF2\xB3\xF6", "\xCA\xD6\xC5\xC6\xB0\xFC\xBA\xAC", "#5\xCD\xAC\xBB\xA8#-", "", "", ""}},
+    { JOKER_TYPE_STUNTMAN         ,"\xCC\xD8\xBC\xBC\xD1\xDD\xD4\xB1",              7, JOKER_RARITY_RARE,     true,  8,  6,{ "#3+250#- \xB3\xEF\xC2\xEB,", "#5-2#- \xCA\xD6\xC5\xC6\xC9\xCF\xCF\xDE", "", "", "", ""}},
+    { JOKER_TYPE_INVISIBLE_JOKER  ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_BRAINSTORM       ,"\xCD\xB7\xC4\xD4\xB7\xE7\xB1\xA9",           10, JOKER_RARITY_RARE,     true,  7,  7,{ "\xB8\xB4\xD6\xC6\xC6\xE4\xC4\xDC\xC1\xA6", "\xD7\xEE\xD7\xF3\xB5\xC4 #5\xD0\xA1\xB3\xF3#-", "", "", "", ""}},
+    { JOKER_TYPE_SATELLITE        ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_SHOOT_THE_MOON   ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_DRIVERS_LICENSE  ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_CARTOMANCER      ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_ASTRONOMER       ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_BURNT_JOKER      ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_BOOTSTRAPS       ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_CANIO            ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_TRIBOULET        ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_YORICK           ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_CHICOT           ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}, // NOT IMPLEMENTED
+    { JOKER_TYPE_PARKEO           ,"\xC3\xFB\xB3\xC6",                  5, JOKER_RARITY_UNCOMMON, false, 1, 13,{ "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "\xB2\xE2\xCA\xD4", "", "", ""}}  // NOT IMPLEMENTED
 };
 
 struct PlanetType g_planet_types[PLANET_TYPE_COUNT] = {
-    { PLANET_TYPE_PLUTO   , "Pluto",    GAME_POKER_HAND_HIGH_CARD,       1, 10, 8, 3},
-    { PLANET_TYPE_MERCURY , "Mercury",  GAME_POKER_HAND_PAIR,            1, 15, 0, 3},
-    { PLANET_TYPE_URANUS  , "Uranus",   GAME_POKER_HAND_TWO_PAIR,        1, 20, 6, 3},
-    { PLANET_TYPE_VENUS   , "Venus",    GAME_POKER_HAND_THREE_OF_A_KIND, 2, 20, 1, 3},
-    { PLANET_TYPE_SATURN  , "Saturn",   GAME_POKER_HAND_STRAIGHT,        4, 30, 5, 3},
-    { PLANET_TYPE_JUPITER , "Jupiter",  GAME_POKER_HAND_FLUSH,           2, 15, 4, 3},
-    { PLANET_TYPE_EARTH   , "Earth",    GAME_POKER_HAND_FULL_HOUSE,      2, 25, 2, 3},
-    { PLANET_TYPE_MARS    , "Mars",     GAME_POKER_HAND_FOUR_OF_A_KIND,  3, 30, 3, 3},
-    { PLANET_TYPE_NEPTUNE , "Neptune",  GAME_POKER_HAND_STRAIGHT_FLUSH,  4, 40, 7, 3},
-    { PLANET_TYPE_PLANET_X, "Planet X", GAME_POKER_HAND_FIVE_OF_A_KIND,  3, 35, 9, 2},
-    { PLANET_TYPE_CERES    ,"Ceres",    GAME_POKER_HAND_FLUSH_HOUSE,     4, 40, 8, 2},
-    { PLANET_TYPE_ERIS     ,"Eris",     GAME_POKER_HAND_FLUSH_FIVE,      3, 50, 3, 2}
+    { PLANET_TYPE_PLUTO   , "\xDA\xA4\xCD\xF5\xD0\xC7",    GAME_POKER_HAND_HIGH_CARD,       1, 10, 8, 3},
+    { PLANET_TYPE_MERCURY , "\xCB\xAE\xD0\xC7",  GAME_POKER_HAND_PAIR,            1, 15, 0, 3},
+    { PLANET_TYPE_URANUS  , "\xCC\xEC\xCD\xF5\xD0\xC7",   GAME_POKER_HAND_TWO_PAIR,        1, 20, 6, 3},
+    { PLANET_TYPE_VENUS   , "\xCE\xAC\xC4\xC9\xCB\xB9",    GAME_POKER_HAND_THREE_OF_A_KIND, 2, 20, 1, 3},
+    { PLANET_TYPE_SATURN  , "\xCD\xC1\xD0\xC7",   GAME_POKER_HAND_STRAIGHT,        4, 30, 5, 3},
+    { PLANET_TYPE_JUPITER , "\xC4\xBE\xD0\xC7",  GAME_POKER_HAND_FLUSH,           2, 15, 4, 3},
+    { PLANET_TYPE_EARTH   , "\xB5\xD8\xC7\xF2",    GAME_POKER_HAND_FULL_HOUSE,      2, 25, 2, 3},
+    { PLANET_TYPE_MARS    , "\xBB\xF0\xD0\xC7",     GAME_POKER_HAND_FOUR_OF_A_KIND,  3, 30, 3, 3},
+    { PLANET_TYPE_NEPTUNE , "\xBA\xA3\xCD\xF5\xD0\xC7",  GAME_POKER_HAND_STRAIGHT_FLUSH,  4, 40, 7, 3},
+    { PLANET_TYPE_PLANET_X, "X\xD0\xD0\xD0\xC7", GAME_POKER_HAND_FIVE_OF_A_KIND,  3, 35, 9, 2},
+    { PLANET_TYPE_CERES    ,"\xB9\xC8\xC9\xF1\xD0\xC7",    GAME_POKER_HAND_FLUSH_HOUSE,     4, 40, 8, 2},
+    { PLANET_TYPE_ERIS     ,"\xB6\xF2\xC0\xEF\xCB\xB9",     GAME_POKER_HAND_FLUSH_FIVE,      3, 50, 3, 2}
 };
 
 struct TarotType g_tarot_types[TAROT_TYPE_COUNT] = {
-    { TAROT_TYPE_FOOL         , "The Fool",             0, 0, 0, 0, { "Creates a copy of the", "last Tarot or", "Planet card used.", "(#5#t#-)" } },
-    { TAROT_TYPE_MAGICIAN     , "The Magician",         1, 2, 1, 0, { "Enhances #52#- selected", "cards to #5Lucky Cards#-", "", "" } },
-    { TAROT_TYPE_PRIESTESS    , "The High Priestess",   0, 0, 2, 0, { "Creates up to #52#- random", "Planet cards", "", "" } },
-    { TAROT_TYPE_EMPRESS      , "The Empress",          1, 2, 3, 0, { "Enhances #52#- selected", "cards to Mult Cards", "", "" } },
-    { TAROT_TYPE_EMPEROR      , "The Emperor",          0, 0, 4, 0, { "Creates up to", "#52#- random #6Tarot#- cards", "", "" } },
-    { TAROT_TYPE_HIEROPHANT   , "The Hierophant",       1, 2, 5, 0, { "Enhances #52#- selected", "cards to #5Bonus Cards#-", "", "" } },
-    { TAROT_TYPE_LOVERS       , "The Lovers",           1, 1, 6, 0, { "Enhances #51#- selected", "card into a #5Wild Card#-", "", "" } },
-    { TAROT_TYPE_CHARIOT      , "The Chariot",          1, 1, 7, 0, { "Enhances #51#- selected", "card into a #5Steel Card#-", "", "" } },
-    { TAROT_TYPE_JUSTICE      , "Justice",              1, 1, 8, 0, { "Enhances #51#- selected", "card into a #5Glass Card#-", "", "" } },
-    { TAROT_TYPE_HERMIT       , "The Hermit",           0, 0, 9, 0, { "Doubles money", "", "(Max of #5$20#-)", "" } },
-    { TAROT_TYPE_WHEEL_FORTUNE, "The Wheel Fortune",    0, 0, 0, 1, { "#41 in 4#- chance to add", "Foil, Holographic,", "or Polychrome edition", "to a random #5Joker#-" } },
-    { TAROT_TYPE_STRENGTH     , "Strength",             1, 2, 1, 1, { "Increases rank of up", "to #52#- selected cards by #51#-", "", "" } },
-    { TAROT_TYPE_HANGED_MAN   , "Hanged Man",           1, 2, 2, 1, { "Destroys up to", "#52#- selected cards", "", "" } },
-    { TAROT_TYPE_DEATH        , "Death",                2, 2, 3, 1, { "Select #52#- cards,", "convert the #5left#- card", "into the #5right#- card", "" } },
-    { TAROT_TYPE_TEMPERANCE   , "Temperance",           0, 0, 4, 1, { "Gives the total", "sell value of all", "current #5Jokers#-", "(Max of #5$50#-)" } },
-    { TAROT_TYPE_DEVIL        , "The Devil",            1, 1, 5, 1, { "Enhances #51#- selected", "card into a #5Gold Card#-", "", "" } },
-    { TAROT_TYPE_TOWER        , "The Tower",            1, 1, 6, 1, { "Enhances #51#- selected", "card into a #5Stone Card#-", "", "" } },
-    { TAROT_TYPE_STAR         , "The Star",             1, 3, 7, 1, { "Converts up to #53#-", "selected cards", "to #5Diamonds#-", "" } },
-    { TAROT_TYPE_MOON         , "The Moon",             1, 3, 8, 1, { "Converts up to #53#-", "selected cards", "to #5Clubs#-", "" } },
-    { TAROT_TYPE_SUN          , "The Sun",              1, 3, 9, 1, { "Converts up to #53#-", "selected cards", "to #5Hearts#-", "" } },
-    { TAROT_TYPE_JUDGEMENT    , "Judgement",            0, 0, 0, 2, { "Creates a random", "#5Joker#- card", "", "" } },
-    { TAROT_TYPE_WORLD        , "The World",            1, 3, 1, 2, { "Converts up to #53#-", "selected cards", "to #5Spades#-", "" } }
+    { TAROT_TYPE_FOOL         , "\xD3\xDE\xD5\xDF",             0, 0, 0, 0, { "\xB8\xB4\xD6\xC6\xD2\xBB\xD5\xC5", "\xC9\xCF\xD2\xBB\xD5\xC5\xCB\xFE\xC2\xDE\xBB\xF2", "\xCA\xB9\xD3\xC3\xD0\xC7\xC7\xF2\xC5\xC6\xCA\xB1.", "(#5#t#-)" } },
+    { TAROT_TYPE_MAGICIAN     , "\xC4\xA7\xCA\xF5\xCA\xA6",         1, 2, 1, 0, { "\xC7\xBF\xBB\xAF #52#- \xD5\xC5\xD1\xA1\xB6\xA8", "\xC5\xC6\xB1\xE4\xCE\xAA #5\xD0\xD2\xD4\xCB\xC5\xC6#-", "", "" } },
+    { TAROT_TYPE_PRIESTESS    , "\xC5\xAE\xBC\xC0\xCB\xBE",   0, 0, 2, 0, { "\xC9\xFA\xB3\xC9\xD6\xC1\xB6\xE0 #52#- \xD5\xC5\xCB\xE6\xBB\xFA", "\xD0\xC7\xC7\xF2\xBF\xA8", "", "" } },
+    { TAROT_TYPE_EMPRESS      , "\xC5\xAE\xBB\xCA",          1, 2, 3, 0, { "\xC7\xBF\xBB\xAF #52#- \xD5\xC5\xD1\xA1\xB6\xA8", "\xBF\xA8\xC5\xC6\xB1\xE4\xB3\xC9\xB1\xB6\xC2\xCA\xC5\xC6", "", "" } },
+    { TAROT_TYPE_EMPEROR      , "\xBB\xCA\xB5\xDB",          0, 0, 4, 0, { "\xD7\xEE\xB6\xE0\xC9\xFA\xB3\xC9", "#52#- \xD5\xC5\xCB\xE6\xBB\xFA #6\xCB\xFE\xC2\xDE#- \xC5\xC6", "", "" } },
+    { TAROT_TYPE_HIEROPHANT   , "\xBD\xCC\xBB\xCA",       1, 2, 5, 0, { "\xC7\xBF\xBB\xAF #52#- \xD5\xC5\xD1\xA1\xB6\xA8", "\xBF\xA8\xC5\xC6\xD7\xAA\xCE\xAA #5\xBD\xB1\xC0\xF8\xC5\xC6#-", "", "" } },
+    { TAROT_TYPE_LOVERS       , "\xC1\xB5\xC8\xCB",           1, 1, 6, 0, { "\xD4\xF6\xC7\xBF#51#-\xD5\xC5\xD1\xA1\xD6\xD0\xB5\xC4", "\xBF\xA8\xB1\xE4\xCE\xAA #5\xCD\xF2\xC4\xDC\xC5\xC6#-", "", "" } },
+    { TAROT_TYPE_CHARIOT      , "\xD5\xBD\xB3\xB5",          1, 1, 7, 0, { "\xD4\xF6\xC7\xBF#51#-\xD5\xC5\xD1\xA1\xD6\xD0\xB5\xC4", "\xC5\xC6\xB1\xE4\xCE\xAA #5\xB8\xD6\xCC\xFA\xC5\xC6#-", "", "" } },
+    { TAROT_TYPE_JUSTICE      , "\xD5\xFD\xD2\xE5",              1, 1, 8, 0, { "\xD4\xF6\xC7\xBF#51#-\xD5\xC5\xD1\xA1\xD6\xD0\xB5\xC4", "\xBF\xA8\xC5\xC6\xB1\xE4\xCE\xAA #5\xB2\xA3\xC1\xA7\xC5\xC6#-", "", "" } },
+    { TAROT_TYPE_HERMIT       , "\xD2\xFE\xCA\xBF",           0, 0, 9, 0, { "\xBD\xF0\xC7\xAE\xB7\xAD\xB1\xB6", "", "\xA3\xA8\xD7\xEE\xB6\xE0 #5$20#-\xA3\xA9", "" } },
+    { TAROT_TYPE_WHEEL_FORTUNE, "\xC3\xFC\xD4\xCB\xD6\xAE\xC2\xD6",    0, 0, 0, 1, { "#41/4#- \xB8\xC5\xC2\xCA\xD4\xF6\xBC\xD3", "\xC9\xC1\xB2\xAD\xA1\xA2\xC8\xAB\xCF\xA2\xA1\xA2", "\xBB\xF2\xB2\xCA\xBA\xE7\xB0\xE6\xB1\xBE", "\xB8\xF8\xCB\xE6\xBB\xFA #5\xD0\xA1\xB3\xF3#-" } },
+    { TAROT_TYPE_STRENGTH     , "\xC1\xA6\xC1\xBF",             1, 2, 1, 1, { "\xD7\xEE\xB6\xE0\xCC\xE1\xC9\xFD\xB5\xE3\xCA\xFD", "\xB8\xF8 #52#- \xD5\xC5\xD1\xA1\xD6\xD0\xC5\xC6\xBC\xD3 #51#-", "", "" } },
+    { TAROT_TYPE_HANGED_MAN   , "\xB5\xB9\xB5\xF5\xC8\xCB",           1, 2, 2, 1, { "\xD7\xEE\xB6\xE0\xB4\xDD\xBB\xD9", "\xD1\xA1\xD6\xD0 #52#- \xD5\xC5\xBF\xA8\xC5\xC6", "", "" } },
+    { TAROT_TYPE_DEATH        , "\xCB\xC0\xC9\xF1",                2, 2, 3, 1, { "\xD1\xA1\xD4\xF1 #52#- \xD5\xC5\xC5\xC6,", "\xBD\xAB #5\xD7\xF3\xB2\xE0#- \xC5\xC6\xD7\xAA\xBB\xBB", "\xB7\xC5\xC8\xEB #5\xD3\xD2\xB2\xE0#- \xBF\xA8\xC5\xC6", "" } },
+    { TAROT_TYPE_TEMPERANCE   , "\xBD\xDA\xD6\xC6",           0, 0, 4, 1, { "\xCC\xE1\xB9\xA9\xD7\xDC", "\xCB\xF9\xD3\xD0\xB3\xF6\xCA\xDB\xBC\xDB\xD6\xB5", "\xB5\xB1\xC7\xB0 #5\xD0\xA1\xB3\xF3#-", "(\xD7\xEE\xB6\xE0 #5$50#-)" } },
+    { TAROT_TYPE_DEVIL        , "\xB6\xF1\xC4\xA7",            1, 1, 5, 1, { "\xD4\xF6\xC7\xBF#51#-\xD5\xC5\xD1\xA1\xD6\xD0\xB5\xC4", "\xBF\xA8\xC5\xC6\xB1\xE4\xCE\xAA #5\xBB\xC6\xBD\xF0\xC5\xC6#-", "", "" } },
+    { TAROT_TYPE_TOWER        , "\xB8\xDF\xCB\xFE",            1, 1, 6, 1, { "\xD4\xF6\xC7\xBF#51#-\xD5\xC5\xD1\xA1\xD6\xD0\xB5\xC4", "\xBF\xA8\xC5\xC6\xB1\xE4\xCE\xAA #5\xCA\xAF\xCD\xB7\xC5\xC6#-", "", "" } },
+    { TAROT_TYPE_STAR         , "\xD0\xC7\xD0\xC7",             1, 3, 7, 1, { "\xD7\xEE\xB6\xE0\xD7\xAA\xBB\xAF #53#-", "\xD1\xA1\xD6\xD0\xB5\xC4\xBF\xA8\xC5\xC6", "\xD6\xC1 #5\xB7\xBD\xBF\xE9#-", "" } },
+    { TAROT_TYPE_MOON         , "\xD4\xC2\xC1\xC1",             1, 3, 8, 1, { "\xD7\xEE\xB6\xE0\xD7\xAA\xBB\xAF #53#-", "\xD1\xA1\xD6\xD0\xB5\xC4\xBF\xA8\xC5\xC6", "\xD6\xC1 #5\xC3\xB7\xBB\xA8#-", "" } },
+    { TAROT_TYPE_SUN          , "\xCC\xAB\xD1\xF4",              1, 3, 9, 1, { "\xD7\xEE\xB6\xE0\xD7\xAA\xBB\xAF #53#-", "\xD1\xA1\xD6\xD0\xB5\xC4\xBF\xA8\xC5\xC6", "\xD7\xAA\xCE\xAA #5\xBA\xEC\xD0\xC4#-", "" } },
+    { TAROT_TYPE_JUDGEMENT    , "\xC9\xF3\xC5\xD0",            0, 0, 0, 2, { "\xC9\xFA\xB3\xC9\xD2\xBB\xB8\xF6\xCB\xE6\xBB\xFA", "#5\xD0\xA1\xB3\xF3#-\xBF\xA8\xC5\xC6", "", "" } },
+    { TAROT_TYPE_WORLD        , "\xCA\xC0\xBD\xE7",            1, 3, 1, 2, { "\xD7\xEE\xB6\xE0\xD7\xAA\xBB\xAF #53#-", "\xD1\xA1\xD6\xD0\xB5\xC4\xBF\xA8\xC5\xC6", "\xD6\xC1 #5\xBA\xDA\xCC\xD2#-", "" } }
 };
 
 struct SpectralType g_spectral_types[SPECTRAL_TYPE_COUNT] = {
-    { SPECTRAL_TYPE_FAMILIAR   , "Familiar",     0, 0, 0, 4, { "Destroy #51#- random card", "add #53#- random Enhanced", "face cards to your hand", "" } },
-    { SPECTRAL_TYPE_GRIM       , "Grim",         0, 0, 1, 4, { "Destroy #51#- random card", "add #52#- random Enhanced", "Aces to your hand", "" } },
-    { SPECTRAL_TYPE_INCANTATION, "Incantation",  0, 0, 2, 4, { "Destroy #51#- random card", "add #54#- random Enhanced", "numbered cards to your hand", "" } },
-    { SPECTRAL_TYPE_TALISMAN   , "Talisman",     1, 1, 3, 4, { "Add a #5Gold Seal#-", "to #51#- selected card", "in your hand", "" } },
-    { SPECTRAL_TYPE_AURA       , "Aura",         1, 1, 4, 4, { "Add Foil, Holographic", "or Polychrome edition", "to #51#- selected card", "" } },
-    { SPECTRAL_TYPE_WRAITH     , "Wraith",       0, 0, 5, 4, { "Creates a random", "#5Rare Joker#-", "sets money to #5$0#-", "" } },
-    { SPECTRAL_TYPE_SIGIL      , "Sigil",        0, 0, 6, 4, { "Converts all cards", "in hand to a single", "random #5suit#-", "" } },
-    { SPECTRAL_TYPE_OUIJA      , "Ouija",        0, 0, 7, 4, { "Converts all cards", "in hand to a single", "random #5rank#-", "#2-1#- hand size" } },
-    { SPECTRAL_TYPE_ECTOPLASM  , "Ectoplasm",    0, 0, 8, 4, { "Add #5Negative#- to", "a random Joker,", "#2-1#- hand size", "" } },
-    { SPECTRAL_TYPE_IMMOLATE   , "Immolate",     0, 0, 9, 4, { "Destroys #55#- random", "cards in hand,", "gain #5$20#-", "" } },
-    { SPECTRAL_TYPE_ANKH       , "Ankh",         0, 0, 0, 5, { "Create a copy of a", "random #5Joker#-, destroy", "all other Jokers", "" } },
-    { SPECTRAL_TYPE_DEJA_VU    , "Deja Vu",      1, 1, 1, 5, { "Add a #5Red Seal#-", "to #51#- selected card", "in your hand", "" } },
-    { SPECTRAL_TYPE_HEX        , "Hex",          0, 0, 2, 5, { "Add #5Polychrome#- to", "a random Joker, destroy", "all other Jokers", "" } },
-    { SPECTRAL_TYPE_TRANCE     , "Trance",       1, 1, 3, 5, { "Add a #5Blue Seal#-", "to #51#- selected card", "in your hand", "" } },
-    { SPECTRAL_TYPE_MEDIUM     , "Medium",       1, 1, 4, 5, { "Add a #5Purple Seal#-", "to #51#- selected card", "in your hand", "" } },
-    { SPECTRAL_TYPE_CRYPTID    , "Cryptid",      1, 1, 5, 5, { "Create #52#- copies of", "#51#- selected card", "in your hand", "" } },
-    { SPECTRAL_TYPE_SOUL       , "The Soul",     0, 0, 2, 2, { "Creates a", "#5Legendary Joker#-", "(Must have room)", "" } },
-    { SPECTRAL_TYPE_BLACK_HOLE , "Black Hole",   0, 0, 9, 3, { "Upgrade every", "#5poker hand#-", "by #51#- level", "" } }
+    { SPECTRAL_TYPE_FAMILIAR   , "\xCA\xB9\xC4\xA7",     0, 0, 0, 4, { "\xB4\xDD\xBB\xD9 #51#- \xD5\xC5\xCB\xE6\xBB\xFA\xBF\xA8\xC5\xC6", "\xCC\xED\xBC\xD3#53#-\xD5\xC5\xCB\xE6\xBB\xFA\xC7\xBF\xBB\xAF", "\xC8\xCB\xCD\xB7\xC5\xC6\xBC\xD3\xC8\xEB\xCA\xD6\xC5\xC6", "" } },
+    { SPECTRAL_TYPE_GRIM       , "\xC0\xE4\xBF\xE1",         0, 0, 1, 4, { "\xB4\xDD\xBB\xD9 #51#- \xD5\xC5\xCB\xE6\xBB\xFA\xBF\xA8\xC5\xC6", "\xCC\xED\xBC\xD3 #52#- \xD5\xC5\xCB\xE6\xBB\xFA\xC7\xBF\xBB\xAF", "A\xBC\xD3\xC8\xEB\xCA\xD6\xC5\xC6", "" } },
+    { SPECTRAL_TYPE_INCANTATION, "\xD6\xE4\xD3\xEF",  0, 0, 2, 4, { "\xB4\xDD\xBB\xD9 #51#- \xD5\xC5\xCB\xE6\xBB\xFA\xBF\xA8\xC5\xC6", "\xCC\xED\xBC\xD3 #54#- \xD5\xC5\xCB\xE6\xBB\xFA\xD4\xF6\xC7\xBF", "\xCA\xFD\xD7\xD6\xC5\xC6\xBC\xD3\xC8\xEB\xCA\xD6\xC5\xC6", "" } },
+    { SPECTRAL_TYPE_TALISMAN   , "\xBB\xA4\xC9\xED\xB7\xFB",     1, 1, 3, 4, { "\xCC\xED\xBC\xD3 #5\xBB\xC6\xBD\xF0\xC0\xAF\xB7\xE2#-", "\xB8\xF8 #51#- \xD5\xC5\xD1\xA1\xB6\xA8\xBF\xA8\xC5\xC6", "\xD4\xDA\xC4\xE3\xCA\xD6\xD6\xD0", "" } },
+    { SPECTRAL_TYPE_AURA       , "\xB9\xE2\xBB\xB7",         1, 1, 4, 4, { "\xCC\xED\xBC\xD3\xC9\xC1\xB2\xAD\xA1\xA2\xC8\xAB\xCF\xA2", "\xBB\xF2\xB2\xCA\xBA\xE7\xB0\xE6\xB1\xBE", "\xB8\xF8 #51#- \xD5\xC5\xD1\xA1\xB6\xA8\xBF\xA8\xC5\xC6", "" } },
+    { SPECTRAL_TYPE_WRAITH     , "\xD3\xC4\xC1\xE9",       0, 0, 5, 4, { "\xC9\xFA\xB3\xC9\xD2\xBB\xB8\xF6\xCB\xE6\xBB\xFA", "#5\xCF\xA1\xD3\xD0\xD0\xA1\xB3\xF3#-", "\xBD\xF0\xC7\xAE\xC9\xE8\xCE\xAA#5$0#-", "" } },
+    { SPECTRAL_TYPE_SIGIL      , "\xB7\xFB\xD3\xA1",        0, 0, 6, 4, { "\xD7\xAA\xBB\xBB\xCB\xF9\xD3\xD0\xBF\xA8\xC5\xC6", "\xCA\xD6\xC5\xC6\xD6\xD0\xB5\xBD\xB5\xA5\xD5\xC5", "\xCB\xE6\xBB\xFA #5\xBB\xA8\xC9\xAB#-", "" } },
+    { SPECTRAL_TYPE_OUIJA      , "\xCD\xA8\xC1\xE9\xB0\xE5",        0, 0, 7, 4, { "\xD7\xAA\xBB\xBB\xCB\xF9\xD3\xD0\xBF\xA8\xC5\xC6", "\xCA\xD6\xC5\xC6\xD6\xD0\xB5\xBD\xB5\xA5\xD5\xC5", "\xCB\xE6\xBB\xFA #5\xB5\xE3\xCA\xFD#-", "#2-1#- \xCA\xD6\xC5\xC6\xC9\xCF\xCF\xDE" } },
+    { SPECTRAL_TYPE_ECTOPLASM  , "\xC1\xE9\xD6\xCA",    0, 0, 8, 4, { "\xBD\xAB#5\xB8\xBA\xC6\xAC#-\xCC\xED\xBC\xD3\xB5\xBD", "\xCB\xE6\xBB\xFA\xD2\xBB\xD5\xC5\xD0\xA1\xB3\xF3,", "#2-1#- \xCA\xD6\xC5\xC6\xC9\xCF\xCF\xDE", "" } },
+    { SPECTRAL_TYPE_IMMOLATE   , "\xCF\xD7\xBC\xC0",     0, 0, 9, 4, { "\xB4\xDD\xBB\xD9 #55#- \xD5\xC5\xCB\xE6\xBB\xFA", "\xCA\xD6\xC5\xC6\xD6\xD0\xB5\xC4,", "\xBB\xF1\xB5\xC3 #5$20#-", "" } },
+    { SPECTRAL_TYPE_ANKH       , "\xB0\xB2\xBF\xA8",         0, 0, 0, 5, { "\xB4\xB4\xBD\xA8\xD2\xBB\xD5\xC5\xB8\xB1\xB1\xBE", "\xCB\xE6\xBB\xFA #5\xD0\xA1\xB3\xF3#-,\xB4\xDD\xBB\xD9", "\xCB\xF9\xD3\xD0\xC6\xE4\xCB\xFB\xD0\xA1\xB3\xF3", "" } },
+    { SPECTRAL_TYPE_DEJA_VU    , "\xBC\xC8\xCA\xD3\xB8\xD0",      1, 1, 1, 5, { "\xCC\xED\xBC\xD3\xD2\xBB\xB8\xF6#5\xBA\xEC\xC9\xAB\xC0\xAF\xB7\xE2#-", "\xB8\xF8 #51#- \xD5\xC5\xD1\xA1\xB6\xA8\xBF\xA8\xC5\xC6", "\xD4\xDA\xC4\xE3\xCA\xD6\xD6\xD0", "" } },
+    { SPECTRAL_TYPE_HEX        , "\xD1\xFD\xCA\xF5",          0, 0, 2, 5, { "\xCC\xED\xBC\xD3 #5\xB6\xE0\xB2\xCA#- \xB5\xBD", "\xCB\xE6\xBB\xFA\xD0\xA1\xB3\xF3,\xB4\xDD\xBB\xD9", "\xCB\xF9\xD3\xD0\xC6\xE4\xCB\xFB\xD0\xA1\xB3\xF3", "" } },
+    { SPECTRAL_TYPE_TRANCE     , "\xBB\xD0\xE3\xB1",       1, 1, 3, 5, { "\xCC\xED\xBC\xD3\xD2\xBB\xB8\xF6 #5\xC0\xB6\xC9\xAB\xC0\xAF\xB7\xE2#-", "\xB8\xF8 #51#- \xD5\xC5\xD1\xA1\xB6\xA8\xBF\xA8\xC5\xC6", "\xD4\xDA\xC4\xE3\xCA\xD6\xD6\xD0", "" } },
+    { SPECTRAL_TYPE_MEDIUM     , "\xC1\xE9\xC3\xBD",       1, 1, 4, 5, { "\xCC\xED\xBC\xD3 #5\xD7\xCF\xC9\xAB\xC0\xAF\xB7\xE2#-", "\xB8\xF8 #51#- \xD5\xC5\xD1\xA1\xB6\xA8\xBF\xA8\xC5\xC6", "\xD4\xDA\xC4\xE3\xCA\xD6\xD6\xD0", "" } },
+    { SPECTRAL_TYPE_CRYPTID    , "\xC9\xF1\xC3\xD8\xC9\xFA\xCE\xEF",      1, 1, 5, 5, { "\xC9\xFA\xB3\xC9#52#-\xB7\xDD\xB8\xB4\xD6\xC6", "#51#- \xD5\xC5\xD1\xA1\xD6\xD0\xC5\xC6", "\xD4\xDA\xC4\xE3\xCA\xD6\xD6\xD0", "" } },
+    { SPECTRAL_TYPE_SOUL       , "\xC1\xE9\xBB\xEA",     0, 0, 2, 2, { "\xC9\xFA\xB3\xC9\xD2\xBB\xD5\xC5", "#5\xB4\xAB\xC6\xE6\xD0\xA1\xB3\xF3#-", "(\xD0\xE8\xD3\xD0\xBF\xD5\xCE\xBB)", "" } },
+    { SPECTRAL_TYPE_BLACK_HOLE , "\xBA\xDA\xB6\xB4",   0, 0, 9, 3, { "\xC9\xFD\xBC\xB6\xC3\xBF\xD5\xC5", "#5\xC5\xC6\xD0\xCD#-", "\xCC\xE1\xC9\xFD #51#- \xBC\xB6", "" } }
 };
 
 struct BoosterPackType g_booster_types[BOOSTER_PACK_TYPE_COUNT][BOOSTER_PACK_SIZE_COUNT][BOOSTER_PACK_MAX_IMAGES] = {
